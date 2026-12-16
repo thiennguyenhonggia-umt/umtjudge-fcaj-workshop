@@ -30,6 +30,6 @@ pre: " <b> 1.10. </b> "
 
 ## Minh chứng thực hiện
 
-![Kiểm chứng Heartbeat bắt Reboot trên AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+![Giám sát Heartbeat phát hiện ngắt kết nối trên AWS Live Monitor](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-![Cảnh báo dán mã dị thường trên Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
+![Cảnh báo dán mã dị thường và nhãn Vừa dán code trên Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)

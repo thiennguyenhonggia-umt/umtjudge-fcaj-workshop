@@ -33,4 +33,4 @@ Tuần cuối tập trung hoàn thiện phần trình bày: gỡ các tệp mẫ
 
 ![Sơ đồ kiến trúc chuẩn AWS4 hoàn chỉnh](/images/5-Workshop/architecture.png)
 
-![Bảng Vàng 3D và Biểu đồ phân bố điểm 3D](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+![Trung tâm Thống kê & Báo cáo Kỳ thi thực tế trên AWS (142 bài chính thức / 198 tổng bài nộp)](/images/5-Workshop/demo-06-3d-stats-halloffame.png)

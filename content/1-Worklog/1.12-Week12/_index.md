@@ -33,4 +33,4 @@ Finished cleaning unused theme boilerplate, embedded 22 AWS Console screenshots 
 
 ![Final UMTJudge AWS4 Architecture Diagram](/images/5-Workshop/architecture.png)
 
-![Hall of Fame 3D and Score Distribution Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+![Live Production Statistics Dashboard (142 Official / 198 Total Submissions)](/images/5-Workshop/demo-06-3d-stats-halloffame.png)

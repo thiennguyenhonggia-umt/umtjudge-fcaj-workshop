@@ -31,7 +31,7 @@ Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (umtjudge-prod
 | **Objective 3 - Paste Burst, Blur & Plagiarism** | >150 chars / >15 lines paste burst (117ms) & window blur flagged live + 3-gram diff |
 | **Objective 4 - 0s Exam Lock & Gate Closure** | Instant 0s lock (29ms) + submission gate returns HTTP 403 |
 | **Concurrency Load Test (VN -> SG)** | 30 concurrent requests -> **100% success**, median latency **p50 = 198ms** |
-| **Data Parity (Local / EC2 / S3)** | 35 users, 248 problems (225 with 1,475 real testcases / 2,969 files), 21 contests, 189 submissions |
+| **Data Parity (Local / EC2 / S3)** | 35 users, 248 problems (225 with 1,475 real testcases / 2,969 files), 21 contests, 189+ submissions (198 total / 142 official on live dashboard) |
 
 ## 3. Live Production & Video Demo Proof
 
@@ -52,30 +52,30 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
   Your browser does not support inline HTML5 video. <a href="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4">Download the MP4 demo video directly</a>.
 </video>
 
-### Live Production Demo Captures (Student CloudFront | Proctor EC2)
-1. **CloudFront Edge (182ms) & EC2 Caddy Auto-SSL (51ms) Dual Login:**
-![CloudFront and EC2 HTTPS Dual Login](/images/5-Workshop/demo-01-cdn-https-login.png)
+### Live Production Screenshots (Captured Directly from AWS CloudFront & EC2)
+1. **Live Student Login via Amazon CloudFront CDN (di62f176wx93d.cloudfront.net, 219ms):**
+![Live Student Login via Amazon CloudFront CDN](/images/5-Workshop/demo-01-cdn-https-login.png)
 
-2. **Verified .inp / .out Testcase Parity (test01 across EC2 EBS & S3):**
+2. **Live Problem Manager - Real .inp / .out Content for test01 (PS6_TL_1 on AWS EBS & S3):**
 ![Live AWS Testcase INP and OUT Modal](/images/5-Workshop/demo-02-testcase-inp-out.png)
 
-3. **Live C++17 Sandbox Grading (g++ 12.2.0) & Proctor Queue Monitor:**
-![Live C++17 Sandbox Judge Queue](/images/5-Workshop/demo-03-cpp17-judge-live.png)
+3. **Live C++17 Grading on AWS Sandbox (ACCEPTED 100/100, 12/12 Tests, 83ms Runtime):**
+![Live C++17 Sandbox Grading ACCEPTED 100/100 on AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-4. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (33ms):**
-![Server-Side Heartbeat Reboot Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+4. **Objective 1 - Live Monitor Detecting Student Disconnect via Server-Side Heartbeat (Active: 0, Attention Tab):**
+![Server-Side Heartbeat Disconnect Detection on AWS Live Monitor](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-5. **Objective 3A - Paste Burst Alert (>150 chars / >15 lines) Triggering Red Burst Border (29ms):**
+5. **Objective 3A - Red Alert Border & Paste Burst Badge Triggered Live on Proctor Monitor (>15 lines):**
 ![Paste Burst Alert on Proctor Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-6. **Real-Time Window Blur (2/3) & Paste Burst Alert on Proctor Live Monitor:**
-![Real-Time Window Blur and Live Monitor Red Border](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
+6. **Objective 3B - In-App Window Blur Warning Modal on Student Screen (2 / 3 Signals):**
+![Student Window Blur Warning Modal 2 of 3](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-7. **Zero-Second Submission Gate Closure (HTTP 403) & Unlock Rescue Request:**
-![Submission Gate HTTP 403 and Unlock Rescue Banner](/images/5-Workshop/demo-05-gate403-unlock.png)
+7. **Objective 4 - Room Locked, Submission Gate Closed (Cổng: KHÓA), and Unlock Rescue Banner (Cứu hộ 1):**
+![Room Locked Gate Closed and Unlock Rescue Banner](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-8. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (141 Official Submissions):**
-![Hall of Fame 3D Stage and 3D Score Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+8. **Live Production Exam Analytics Dashboard (142 Official / 198 Total Submissions, 3D Isometric Charts):**
+![Live Production Statistics Dashboard and 3D Score Charts](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
 ## 4. Cost Estimation & Optimization (ap-southeast-1 Singapore)
 

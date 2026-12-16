@@ -30,6 +30,6 @@ pre: " <b> 1.10. </b> "
 
 ## Execution Evidence
 
-![Live Heartbeat Disconnect Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+![Live Heartbeat Disconnect Detection on AWS Proctor Monitor](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-![Live Paste Burst Red Border Alert on AWS](/images/5-Workshop/demo-08-paste-burst-alert.png)
+![Live Paste Burst Red Alert Border on Proctor Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)

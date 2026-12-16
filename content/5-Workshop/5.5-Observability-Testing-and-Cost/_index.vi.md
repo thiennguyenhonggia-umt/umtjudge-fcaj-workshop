@@ -31,7 +31,7 @@ Cả hai cảnh báo đang giám sát liên tục EC2 và nối trực tiếp t�
 | **Mục tiêu 3 - Dán mã, Rời cửa sổ & Đạo văn** | Bắt dán mã >150 ký tự / >15 dòng (117ms) & rời tab thời gian thực + diff 3-gram |
 | **Mục tiêu 4 - Khóa 0 giây & Đóng cổng** | Phát lệnh khóa tức thời 0 giây (29ms) + đóng cổng nộp bài trả HTTP 403 |
 | **Kiểm thử chịu tải (VN -> SG)** | 30 request đồng thời -> **100% thành công**, trung vị **p50 = 198ms** |
-| **Đồng bộ dữ liệu (Local / EC2 / S3)** | 35 tài khoản | 248 bài tập (225 bài có 1,475 testcases / 2,969 tệp) | 21 kỳ thi | 189 bài nộp |
+| **Đồng bộ dữ liệu (Local / EC2 / S3)** | 35 tài khoản, 248 bài tập (225 bài có 1,475 testcases / 2,969 tệp), 21 kỳ thi, 189+ bài nộp (198 tổng / 142 chính thức trên Dashboard live) |
 
 ## 3. Minh chứng Production & Video Demo
 
@@ -52,30 +52,30 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
   Trình duyệt không hỗ trợ phát video HTML5 trực tiếp. <a href="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4">Tải trực tiếp tệp MP4 demo</a>.
 </video>
 
-### Ảnh minh chứng chạy thật trên AWS Production (Thí sinh CloudFront | Giám thị EC2)
-1. **Đăng nhập đồng thời qua CloudFront CDN (182ms) và EC2 Caddy Auto-SSL (51ms):**
-![Đăng nhập CloudFront và EC2 HTTPS trên AWS](/images/5-Workshop/demo-01-cdn-https-login.png)
+### Ảnh chụp trực tiếp từ hệ thống thật trên AWS (CloudFront & EC2)
+1. **Màn hình đăng nhập Thí sinh thực tế qua Amazon CloudFront CDN (di62f176wx93d.cloudfront.net, 219ms):**
+![Màn hình đăng nhập CloudFront trực tiếp trên AWS](/images/5-Workshop/demo-01-cdn-https-login.png)
 
-2. **Kiểm chứng .inp / .out thật của test01 (đồng bộ EBS + S3):**
+2. **Quản lý Bộ Test - Nội dung tệp .inp / .out thật của test01 (PS6_TL_1 trên AWS EBS & S3):**
 ![Nội dung Test Case INP và OUT trên AWS](/images/5-Workshop/demo-02-testcase-inp-out.png)
 
-3. **Chấm C++17 thật trên AWS g++ 12.2.0 & hàng đợi Live Monitor (Đợi: 1):**
-![Chấm bài C++17 trực tiếp trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
+3. **Chấm bài C++17 trực tiếp trên AWS Sandbox (ACCEPTED 100/100 điểm, 12/12 test, 83ms):**
+![Chấm bài C++17 trực tiếp đạt 100 điểm trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-4. **Mục tiêu 1 - Server-Side Heartbeat bắt rớt mạng / Reboot & khôi phục kết nối (33ms):**
-![Server-Side Heartbeat phát hiện Reboot trên AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+4. **Mục tiêu 1 - Giám sát Live Monitor phát hiện mất kết nối qua Server-Side Heartbeat (Đang làm bài: 0, thẻ Cần chú ý):**
+![Server-Side Heartbeat phát hiện mất kết nối trên Live Monitor](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-5. **Mục tiêu 3A - Cảnh báo Dán mã dị thường (>150 ký tự) bật viền đỏ Live Monitor (29ms):**
+5. **Mục tiêu 3A - Viền đỏ cảnh báo và nhãn VỪA DÁN CODE bật trực tiếp khi dán khối mã >15 dòng:**
 ![Cảnh báo Dán mã dị thường trên Giám thị Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-6. **Bắt tín hiệu Rời cửa sổ (2/3) & viền đỏ cảnh báo trên Giám thị Live Monitor:**
-![Cảnh báo rời cửa sổ và viền đỏ trên Live Monitor](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
+6. **Mục tiêu 3B - Hộp cảnh báo Tín Hiệu Rời Cửa Sổ Làm Bài trên màn hình Thí sinh (2 / 3 tín hiệu):**
+![Cảnh báo rời cửa sổ làm bài 2 trên 3 tín hiệu](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-7. **Đóng cổng nộp bài 0 giây (HTTP 403) & banner Yêu cầu mở khóa (Cứu hộ 1):**
-![Cổng nộp bài đóng HTTP 403 và Yêu cầu mở khóa](/images/5-Workshop/demo-05-gate403-unlock.png)
+7. **Mục tiêu 4 - Khóa toàn phòng, đóng cổng nộp bài (Cổng: KHÓA) và banner Yêu Cầu Mở Khóa (Cứu hộ 1):**
+![Khóa phòng thi đóng cổng nộp bài và Yêu cầu mở khóa](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-8. **Bảng Vàng 3D (Hall of Fame) & Biểu đồ phân bố điểm 3D Isometric (141 bài chính thức):**
-![Bảng Vàng 3D và Biểu đồ thống kê 3D trên AWS](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+8. **Trung tâm Thống kê & Báo cáo Kỳ thi trực tuyến (142 bài chính thức / 198 tổng bài nộp, biểu đồ 3D Isometric):**
+![Trung tâm Thống kê Báo cáo Kỳ thi và Biểu đồ 3D trên AWS](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
 ## 4. Dự toán & Tối ưu Chi phí (ap-southeast-1 Singapore)
 
