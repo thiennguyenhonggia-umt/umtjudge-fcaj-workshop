@@ -1,6 +1,6 @@
 ---
 title: "Week 9: Database Migration & Cross-Platform Testcase Parity"
-date: 2026-12-02
+date: 2026-11-30
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.9. </b> "
 
 ## Daily Tasks & Hands-On Activities
 
-| Day | Task & Hands-On Activities | Deliverables / Verification |
+| Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1** | Debug `(Trống)` testcase modal on AWS; identify Windows `\` path strings in `test_cases.input_path` | Root cause localized in `problems.cjs` |
-| **Day 2** | Patch `resolveTestcasePath` & `setProblemTestCases` in `server/database/repos/problems.cjs` to normalize `\` → `/` | Cross-platform path handling fixed cleanly |
-| **Day 3** | Fix `PS6_ON_2` generator `EPIPE` issue via file descriptor stdin and hydrate 19 Topic-6 + 106 Roadmap problems | 225/248 problems hydrated with 1,475 testcases |
-| **Day 4** | Implement clean SQLite `PRAGMA wal_checkpoint(TRUNCATE)` & `-wal/-shm` cleanup in `deploy-to-ec2.ps1` | Zero DB corruption across transfers verified |
-| **Day 5** | Sync all `2,969` `.inp/.out` files to EC2 EBS and S3; verify `35u / 248p / 21c / 189s` parity | 100% parity confirmed (`2,972` S3 objects, `~197.4 MB`) |
+| **Day 1**<br>30/11/2026 | Debug `(Trống)` testcase modal on AWS; identify Windows `\` path strings in `test_cases.input_path` | Root cause localized in `problems.cjs` |
+| **Day 2**<br>30/11/2026 | Patch `resolveTestcasePath` & `setProblemTestCases` in `server/database/repos/problems.cjs` to normalize `\` → `/` | Cross-platform path handling fixed cleanly |
+| **Day 3**<br>01/12/2026 | Fix `PS6_ON_2` generator `EPIPE` issue via file descriptor stdin and hydrate 19 Topic-6 + 106 Roadmap problems | 225/248 problems hydrated with 1,475 testcases |
+| **Day 4**<br>02/12/2026 | Implement clean SQLite `PRAGMA wal_checkpoint(TRUNCATE)` & `-wal/-shm` cleanup in `deploy-to-ec2.ps1` | Zero DB corruption across transfers verified |
+| **Day 5**<br>03/12/2026 | Sync all `2,969` `.inp/.out` files to EC2 EBS and S3; verify `35u / 248p / 21c / 189s` parity | 100% parity confirmed (`2,972` S3 objects, `~197.4 MB`) |
 
 ## Key Week 9 Notes & Outcomes
 - Root-caused empty testcases on Linux (`(Trống)`) to Windows `\` separators in `schooljudge.db` and normalized `\` -> `/` in `server/database/repos/problems.cjs`.

@@ -1,6 +1,6 @@
 ---
 title: "Tuần 6: Hạ Tầng Bằng Mã Với AWS CloudFormation (IaC)"
-date: 2026-11-18
+date: 2026-11-17
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.6. </b> "
 
 ## Bảng Công Việc Chi Tiết Theo Ngày
 
-| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+| Ngày / Thời gian | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
 |---|---|---|
-| **Ngày 1** | Thiết kế template CloudFormation tham số hóa (`KeyName`, `InstanceType`, `VolumeSizeGB`, `SSHAllowedCidr`) | Tái sử dụng linh hoạt ở mọi AWS Region |
-| **Ngày 2** | Tích hợp tham số SSM AMI tự động và IAM Role + Instance Profile quyền tối thiểu | Triển khai sạch không phụ thuộc AMI thủ công |
-| **Ngày 3** | Xử lý lỗi ký tự nháy đơn ở mô tả SecurityGroup (`Let's Encrypt` → `Lets Encrypt`) | Template vượt qua kiểm tra cú pháp CloudFormation |
-| **Ngày 4** | Chạy stack `umtjudge-prod`, kiểm chứng toàn bộ Outputs và 14 tài nguyên được tạo | 100% tài nguyên vận hành đồng bộ |
-| **Ngày 5** | Hoàn thiện script 1-click `deploy-to-ec2.ps1` (sửa pipe bash stdin & `--env-file`) | Triển khai code và dữ liệu chỉ với 1 câu lệnh |
+| **Ngày 1**<br>17/11/2026 | Thiết kế template CloudFormation tham số hóa (`KeyName`, `InstanceType`, `VolumeSizeGB`, `SSHAllowedCidr`) | Tái sử dụng linh hoạt ở mọi AWS Region |
+| **Ngày 2**<br>17/11/2026 | Tích hợp tham số SSM AMI tự động và IAM Role + Instance Profile quyền tối thiểu | Triển khai sạch không phụ thuộc AMI thủ công |
+| **Ngày 3**<br>18/11/2026 | Xử lý lỗi ký tự nháy đơn ở mô tả SecurityGroup (`Let's Encrypt` → `Lets Encrypt`) | Template vượt qua kiểm tra cú pháp CloudFormation |
+| **Ngày 4**<br>19/11/2026 | Chạy stack `umtjudge-prod`, kiểm chứng toàn bộ Outputs và 14 tài nguyên được tạo | 100% tài nguyên vận hành đồng bộ |
+| **Ngày 5**<br>20/11/2026 | Hoàn thiện script 1-click `deploy-to-ec2.ps1` (sửa pipe bash stdin & `--env-file`) | Triển khai code và dữ liệu chỉ với 1 câu lệnh |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 6
 - Xử lý lỗi kiểm tra cú pháp CloudFormation ở SecurityGroup do ký tự nháy đơn trong `Let's Encrypt` (đổi sang `Lets Encrypt`).

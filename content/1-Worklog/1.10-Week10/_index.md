@@ -1,6 +1,6 @@
 ---
 title: "Week 10: Live Anti-Cheat Forensics Verification (4 Objectives)"
-date: 2026-12-07
+date: 2026-12-04
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.10. </b> "
 
 ## Daily Tasks & Hands-On Activities
 
-| Day | Task & Hands-On Activities | Deliverables / Verification |
+| Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1** | Verify Objective 1: Server-side Heartbeat detects disconnect/Reboot/Live-USB & reconnect (`33ms` latency) | Live Monitor flags attention badge instantaneously |
-| **Day 2** | Verify Objective 2: IP Subnet Guard blocks simulated external 4G/non-allowlist traffic (`403 IP_NOT_ALLOWED`) | Unauthorized access blocked at server (`104ms`) |
-| **Day 3** | Verify Objective 3: Paste burst (`>150 chars / >15 lines`), Window Blur (`2/3` warning), & 3-gram Plagiarism diff | Red burst border + side-by-side code diff verified |
-| **Day 4** | Verify Objective 4: `0s` Exam Lock (`29ms`), Submission Gate closure (`403`), and proctor unlock rescue banner | Zero-second exam freeze verified live |
-| **Day 5** | Verify C++17 Sandbox (`g++ 12.2.0`): Custom Run (`9ms`), `AC` (`506ms`), `WA` (`498ms`), `CE` (`510ms`), `TLE` (`4986ms`) | All compiler/runtime verdicts & hidden test masking passed |
+| **Day 1**<br>04/12/2026 | Verify Objective 1: Server-side Heartbeat detects disconnect/Reboot/Live-USB & reconnect (`33ms` latency) | Live Monitor flags attention badge instantaneously |
+| **Day 2**<br>05/12/2026 | Verify Objective 2: IP Subnet Guard blocks simulated external 4G/non-allowlist traffic (`403 IP_NOT_ALLOWED`) | Unauthorized access blocked at server (`104ms`) |
+| **Day 3**<br>06/12/2026 | Verify Objective 3: Paste burst (`>150 chars / >15 lines`), Window Blur (`2/3` warning), & 3-gram Plagiarism diff | Red burst border + side-by-side code diff verified |
+| **Day 4**<br>06/12/2026 | Verify Objective 4: `0s` Exam Lock (`29ms`), Submission Gate closure (`403`), and proctor unlock rescue banner | Zero-second exam freeze verified live |
+| **Day 5**<br>07/12/2026 | Verify C++17 Sandbox (`g++ 12.2.0`): Custom Run (`9ms`), `AC` (`506ms`), `WA` (`498ms`), `CE` (`510ms`), `TLE` (`4986ms`) | All compiler/runtime verdicts & hidden test masking passed |
 
 ## Key Week 10 Notes & Outcomes
 - Validated live Socket.IO WSS events for Objective 1 (`33ms` disconnect/reconnect) and Objective 3 (paste burst >150 chars & blur alerts on Proctor Live Monitor).

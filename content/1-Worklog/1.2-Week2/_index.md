@@ -13,13 +13,13 @@ pre: " <b> 1.2. </b> "
 
 ## Daily Tasks & Hands-On Activities
 
-| Day | Task & Hands-On Activities | Deliverables / Verification |
+| Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1** | Create `umtjudge-key` RSA `.pem` key pair in `ap-southeast-1` and set strict local ACL permissions | Key pair ready for OpenSSH automation |
-| **Day 2** | Design VPC Security Group `umtjudge-prod-sg` ingress rules for TCP `22, 80, 443, 4000` | SG rule matrix documented with least-port exposure |
-| **Day 3** | Allocate VPC Elastic IP (`13.229.194.139`) and map DNS failover behavior | Static IPv4 reserved for origin & wildcard DNS |
-| **Day 4** | Analyze Origin security trade-offs (`SSHAllowedCidr` `/32`, SSM Session Manager & CloudFront Prefix List) | Production hardening checklist drafted |
-| **Day 5** | Verify SSH connectivity, latency baseline, and TCP port reachability across `ap-southeast-1a` | Baseline network tests passed cleanly |
+| **Day 1**<br>30/10/2026 | Create `umtjudge-key` RSA `.pem` key pair in `ap-southeast-1` and set strict local ACL permissions | Key pair ready for OpenSSH automation |
+| **Day 2**<br>31/10/2026 | Design VPC Security Group `umtjudge-prod-sg` ingress rules for TCP `22, 80, 443, 4000` | SG rule matrix documented with least-port exposure |
+| **Day 3**<br>01/11/2026 | Allocate VPC Elastic IP (`13.229.194.139`) and map DNS failover behavior | Static IPv4 reserved for origin & wildcard DNS |
+| **Day 4**<br>02/11/2026 | Analyze Origin security trade-offs (`SSHAllowedCidr` `/32`, SSM Session Manager & CloudFront Prefix List) | Production hardening checklist drafted |
+| **Day 5**<br>03/11/2026 | Verify SSH connectivity, latency baseline, and TCP port reachability across `ap-southeast-1a` | Baseline network tests passed cleanly |
 
 ## Key Week 2 Notes & Outcomes
 - Restricted `.pem` file NTFS permissions (`icacls`) so Windows OpenSSH accepted `umtjudge-key.pem` without permission warnings.

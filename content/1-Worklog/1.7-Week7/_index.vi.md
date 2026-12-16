@@ -1,6 +1,6 @@
 ---
 title: "Tuần 7: Amazon CloudFront, AWS Shield Std & Caddy Auto-SSL"
-date: 2026-11-23
+date: 2026-11-21
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.7. </b> "
 
 ## Bảng Công Việc Chi Tiết Theo Ngày
 
-| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+| Ngày / Thời gian | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
 |---|---|---|
-| **Ngày 1** | Khởi tạo CloudFront `E25KKW7LMYN62D` (`PriceClass_200`, `http2and3`, ép HTTPS, nén Gzip/Brotli) | Tên miền CDN `di62f176wx93d.cloudfront.net` hoạt động |
-| **Ngày 2** | Gắn `CachingDisabled` + `AllViewer` giữ nguyên header xác thực và WebSocket upgrade | Đăng nhập và phòng thi WSS chạy mượt qua CDN |
-| **Ngày 3** | Cấu hình Caddy Auto-SSL cho `umtjudge.13-229-194-139.sslip.io` proxy `:443` → `app:4000` | Cấp chứng chỉ Let's Encrypt TLS 1.3 hợp lệ |
-| **Ngày 4** | Kiểm tra lớp bảo vệ AWS Shield Standard và đo độ trễ phản hồi cả 2 URL HTTPS (`51ms` / `182ms`) | Cả 2 đường vào HTTPS ổn định và bảo mật |
-| **Ngày 5** | Lập phương án hardening nâng cao (ACM + Managed Prefix List khóa cổng `4000` trên SG) | Sẵn sàng áp dụng cho kỳ thi quy mô lớn |
+| **Ngày 1**<br>21/11/2026 | Khởi tạo CloudFront `E25KKW7LMYN62D` (`PriceClass_200`, `http2and3`, ép HTTPS, nén Gzip/Brotli) | Tên miền CDN `di62f176wx93d.cloudfront.net` hoạt động |
+| **Ngày 2**<br>22/11/2026 | Gắn `CachingDisabled` + `AllViewer` giữ nguyên header xác thực và WebSocket upgrade | Đăng nhập và phòng thi WSS chạy mượt qua CDN |
+| **Ngày 3**<br>23/11/2026 | Cấu hình Caddy Auto-SSL cho `umtjudge.13-229-194-139.sslip.io` proxy `:443` → `app:4000` | Cấp chứng chỉ Let's Encrypt TLS 1.3 hợp lệ |
+| **Ngày 4**<br>24/11/2026 | Kiểm tra lớp bảo vệ AWS Shield Standard và đo độ trễ phản hồi cả 2 URL HTTPS (`51ms` / `182ms`) | Cả 2 đường vào HTTPS ổn định và bảo mật |
+| **Ngày 5**<br>24/11/2026 | Lập phương án hardening nâng cao (ACM + Managed Prefix List khóa cổng `4000` trên SG) | Sẵn sàng áp dụng cho kỳ thi quy mô lớn |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 7
 - Chọn cặp chính sách CloudFront `CachingDisabled` + `AllViewer` để không bị cache nhầm header Bearer Token và kết nối WebSocket thời gian thực.

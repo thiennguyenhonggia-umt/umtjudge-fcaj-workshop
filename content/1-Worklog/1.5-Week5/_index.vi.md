@@ -1,6 +1,6 @@
 ---
 title: "Tuần 5: Đóng Gói Docker Multi-Stage & Kho Chứa Amazon ECR"
-date: 2026-11-13
+date: 2026-11-12
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.5. </b> "
 
 ## Bảng Công Việc Chi Tiết Theo Ngày
 
-| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+| Ngày / Thời gian | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
 |---|---|---|
-| **Ngày 1** | Sửa lỗi `Dockerfile` Tầng 1 (`vite.config.*`, `--ignore-scripts`) và build native `better-sqlite3` ở Tầng 2 | Build Docker image thành công không lỗi |
-| **Ngày 2** | Viết `docker-compose.aws.yml` chạy `umtjudge_app` (:4000) và `caddy:2-alpine` (~12 MB) | Container đạt trạng thái `Up (healthy)` |
-| **Ngày 3** | Tạo kho Amazon ECR `umtjudge-app` bật `ScanOnPush: true` và giữ 5 image gần nhất | Kiểm soát dung lượng và quét lỗ hổng CVE tự động |
-| **Ngày 4** | Đăng nhập ECR bằng IAM Role (không Access Key) và đẩy tag `1.9.0` + `latest` | Image lưu trữ và kiểm tra CVE thành công trên ECR |
-| **Ngày 5** | Ghi chép quy trình rollback về phiên bản image cũ từ ECR khi cần | Sẵn sàng phục hồi phiên bản trong vài phút |
+| **Ngày 1**<br>12/11/2026 | Sửa lỗi `Dockerfile` Tầng 1 (`vite.config.*`, `--ignore-scripts`) và build native `better-sqlite3` ở Tầng 2 | Build Docker image thành công không lỗi |
+| **Ngày 2**<br>13/11/2026 | Viết `docker-compose.aws.yml` chạy `umtjudge_app` (:4000) và `caddy:2-alpine` (~12 MB) | Container đạt trạng thái `Up (healthy)` |
+| **Ngày 3**<br>14/11/2026 | Tạo kho Amazon ECR `umtjudge-app` bật `ScanOnPush: true` và giữ 5 image gần nhất | Kiểm soát dung lượng và quét lỗ hổng CVE tự động |
+| **Ngày 4**<br>15/11/2026 | Đăng nhập ECR bằng IAM Role (không Access Key) và đẩy tag `1.9.0` + `latest` | Image lưu trữ và kiểm tra CVE thành công trên ECR |
+| **Ngày 5**<br>16/11/2026 | Ghi chép quy trình rollback về phiên bản image cũ từ ECR khi cần | Sẵn sàng phục hồi phiên bản trong vài phút |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 5
 - Khắc phục lỗi build `Dockerfile` Tầng 1 do tệp cấu hình là `vite.config.mjs` (sửa thành `vite.config.*`) và thêm `--ignore-scripts` ở Tầng 1.

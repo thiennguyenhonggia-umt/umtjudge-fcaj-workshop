@@ -1,6 +1,6 @@
 ---
 title: "Week 8: CloudWatch Logs, Alarms, SNS & SSM Parameter Store"
-date: 2026-11-27
+date: 2026-11-25
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.8. </b> "
 
 ## Daily Tasks & Hands-On Activities
 
-| Day | Task & Hands-On Activities | Deliverables / Verification |
+| Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1** | Create Log Group `/umtjudge/prod/app` (14-day retention) and log stream `ec2-i-014928a180ca1d165` | Centralized CloudWatch log retention configured |
-| **Day 2** | Build `/usr/local/bin/umtjudge-cw-ship.sh` 5-min cron shipping ping, RAM, disk, load & Docker log tail | Verified `PutLogEvents` returns valid sequence token |
-| **Day 3** | Verify least-privilege write-only audit protection (`GetLogEvents` returns `AccessDeniedException` from EC2) | EC2 cannot tamper with or erase historical logs |
-| **Day 4** | Configure `umtjudge-prod-HighCPU` (>80% for 5m) and `umtjudge-prod-StatusCheckFailed` (>0 for 2m) → SNS | Both alarms active in `OK` state with SNS actions |
-| **Day 5** | Bind `/umtjudge/prod/backup-bucket` & `/umtjudge/prod/public-ip` in SSM Parameter Store for cron dynamic lookup | Cron dynamically resolves bucket ARN via IAM + SSM |
+| **Day 1**<br>25/11/2026 | Create Log Group `/umtjudge/prod/app` (14-day retention) and log stream `ec2-i-014928a180ca1d165` | Centralized CloudWatch log retention configured |
+| **Day 2**<br>26/11/2026 | Build `/usr/local/bin/umtjudge-cw-ship.sh` 5-min cron shipping ping, RAM, disk, load & Docker log tail | Verified `PutLogEvents` returns valid sequence token |
+| **Day 3**<br>27/11/2026 | Verify least-privilege write-only audit protection (`GetLogEvents` returns `AccessDeniedException` from EC2) | EC2 cannot tamper with or erase historical logs |
+| **Day 4**<br>28/11/2026 | Configure `umtjudge-prod-HighCPU` (>80% for 5m) and `umtjudge-prod-StatusCheckFailed` (>0 for 2m) → SNS | Both alarms active in `OK` state with SNS actions |
+| **Day 5**<br>29/11/2026 | Bind `/umtjudge/prod/backup-bucket` & `/umtjudge/prod/public-ip` in SSM Parameter Store for cron dynamic lookup | Cron dynamically resolves bucket ARN via IAM + SSM |
 
 ## Key Week 8 Notes & Outcomes
 - Tested EC2 IAM Role permissions directly from the instance and confirmed `logs:PutLogEvents` succeeds while `logs:GetLogEvents` fails with `AccessDeniedException` (tamper-resistant audit trail).

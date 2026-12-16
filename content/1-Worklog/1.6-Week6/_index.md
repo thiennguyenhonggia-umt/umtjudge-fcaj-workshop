@@ -1,6 +1,6 @@
 ---
 title: "Week 6: Infrastructure as Code with AWS CloudFormation"
-date: 2026-11-18
+date: 2026-11-17
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
@@ -13,13 +13,13 @@ pre: " <b> 1.6. </b> "
 
 ## Daily Tasks & Hands-On Activities
 
-| Day | Task & Hands-On Activities | Deliverables / Verification |
+| Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1** | Draft parameterized CloudFormation template (`KeyName`, `InstanceType`, `VolumeSizeGB`, `SSHAllowedCidr`) | Template supports instant cross-region reuse |
-| **Day 2** | Add Dynamic SSM Parameter `LatestUbuntu2404Ami` and least-privilege IAM Role + Instance Profile | Zero static credentials & zero stale AMIs |
-| **Day 3** | Resolve CloudFormation SecurityGroup description apostrophe error (`Let's Encrypt` → `Lets Encrypt`) | Template passes `cfn validate-template` cleanly |
-| **Day 4** | Deploy stack `umtjudge-prod`, verify Outputs (`PublicIP`, `CloudFrontHTTPSUrl`, `S3BackupBucket`, `ECRRepositoryUri`) | All 14 AWS resources created automatically |
-| **Day 5** | Build 1-click PowerShell script `deploy-to-ec2.ps1` (pipe bash via stdin, `--env-file` fix) | Reproducible zero-touch deploy verified |
+| **Day 1**<br>17/11/2026 | Draft parameterized CloudFormation template (`KeyName`, `InstanceType`, `VolumeSizeGB`, `SSHAllowedCidr`) | Template supports instant cross-region reuse |
+| **Day 2**<br>17/11/2026 | Add Dynamic SSM Parameter `LatestUbuntu2404Ami` and least-privilege IAM Role + Instance Profile | Zero static credentials & zero stale AMIs |
+| **Day 3**<br>18/11/2026 | Resolve CloudFormation SecurityGroup description apostrophe error (`Let's Encrypt` → `Lets Encrypt`) | Template passes `cfn validate-template` cleanly |
+| **Day 4**<br>19/11/2026 | Deploy stack `umtjudge-prod`, verify Outputs (`PublicIP`, `CloudFrontHTTPSUrl`, `S3BackupBucket`, `ECRRepositoryUri`) | All 14 AWS resources created automatically |
+| **Day 5**<br>20/11/2026 | Build 1-click PowerShell script `deploy-to-ec2.ps1` (pipe bash via stdin, `--env-file` fix) | Reproducible zero-touch deploy verified |
 
 ## Key Week 6 Notes & Outcomes
 - Fixed the CloudFormation SecurityGroup description validation rejection caused by an apostrophe in `Let's Encrypt` (`Lets Encrypt`).

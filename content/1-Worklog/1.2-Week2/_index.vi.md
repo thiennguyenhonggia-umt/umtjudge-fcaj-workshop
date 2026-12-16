@@ -13,13 +13,13 @@ pre: " <b> 1.2. </b> "
 
 ## Bảng Công Việc Chi Tiết Theo Ngày
 
-| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+| Ngày / Thời gian | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
 |---|---|---|
-| **Ngày 1** | Tạo EC2 Key Pair `umtjudge-key` tại `ap-southeast-1` và phân quyền file khóa an toàn | Khóa `.pem` sẵn sàng cho kết nối OpenSSH |
-| **Ngày 2** | Thiết kế Security Group `umtjudge-prod-sg` mở đúng các cổng TCP `22, 80, 443, 4000` | Chốt ma trận cổng Inbound/Outbound hợp lý |
-| **Ngày 3** | Cấp phát Elastic IP (`13.229.194.139`) và kiểm thử gắn cố định vào ENI | Cố định IP công khai cho Origin và DNS |
-| **Ngày 4** | Đánh giá rủi ro cổng 22 & cổng 4000 và lập lộ trình hardening (Prefix List + SSM) | Hoàn thành checklist tăng cường bảo mật mạng |
-| **Ngày 5** | Kiểm tra thông luồng SSH, độ trễ mạng và khả năng kết nối từng cổng tại `ap-southeast-1a` | Thông suốt toàn bộ luồng mạng cơ bản |
+| **Ngày 1**<br>30/10/2026 | Tạo EC2 Key Pair `umtjudge-key` tại `ap-southeast-1` và phân quyền file khóa an toàn | Khóa `.pem` sẵn sàng cho kết nối OpenSSH |
+| **Ngày 2**<br>31/10/2026 | Thiết kế Security Group `umtjudge-prod-sg` mở đúng các cổng TCP `22, 80, 443, 4000` | Chốt ma trận cổng Inbound/Outbound hợp lý |
+| **Ngày 3**<br>01/11/2026 | Cấp phát Elastic IP (`13.229.194.139`) và kiểm thử gắn cố định vào ENI | Cố định IP công khai cho Origin và DNS |
+| **Ngày 4**<br>02/11/2026 | Đánh giá rủi ro cổng 22 & cổng 4000 và lập lộ trình hardening (Prefix List + SSM) | Hoàn thành checklist tăng cường bảo mật mạng |
+| **Ngày 5**<br>03/11/2026 | Kiểm tra thông luồng SSH, độ trễ mạng và khả năng kết nối từng cổng tại `ap-southeast-1a` | Thông suốt toàn bộ luồng mạng cơ bản |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 2
 - Phân quyền chặt tệp `.pem` bằng `icacls` để OpenSSH trên Windows kết nối không báo lỗi cảnh báo khóa công khai.
