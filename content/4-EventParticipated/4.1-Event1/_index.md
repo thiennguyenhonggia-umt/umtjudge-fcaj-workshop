@@ -6,16 +6,26 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-## FCAJ Community Day
+## AWS First Cloud AI Journey Community Day 2026 (FCAJ Community Day)
 
-- **Date & Time:** 09:00, October 31, 2026
-- **Location:** AWS Vietnam Office, Bitexco Financial Tower, Ho Chi Minh City
-- **Role:** Attendee (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
+- **Date & Time:** Saturday, October 31, 2026 (09:00 AM - 12:00 PM)
+- **Location:** AWS Vietnam Office, 26th Floor, Bitexco Financial Tower, 2 Hai Trieu Street, District 1, Ho Chi Minh City
+- **Organizer:** AWS First Cloud AI Journey (FCAJ / AWS Study Group VN)
+- **Attendee:** Nguyễn Hồng Gia Thiên - MSSV: `2605700265`
+
+### Verified Agenda & Speakers
+
+Six speakers from industry partners and FCAJ shared talks on the morning program: **Thinh Nguyen** (STYL Solutions), **Henry Duc Bui** (CloudThinker), **Hung Tran** (NAB), **Dao Luong** (FCAJ), **Khang Duong** (FCAJ), and **Tuan Tran** (FCAJ).
+
+1. `09:00 - 09:25`: **Lessons Learned from Building Software Factories** (real-world pitfalls and practices when building software delivery workflows at scale).
+2. `09:30 - 09:55`: **Education** (bridging university coursework and enterprise cloud engineering expectations).
+3. `10:00 - 10:25`: **AWS Lambda Web Functions: Rethinking Serverless Web Architecture** (native HTTP handling, 128-request concurrency, Active CPU Billing, and live benchmarks against Docker on EC2/ECS).
+4. `10:30 - 11:00`: **Amazon SQS: Building Asynchronous Systems** (using queues to decouple services and handle burst workloads).
+5. `11:00 - 11:25`: **My 3-Month AWS Internship Journey** (applying AWS services to a real student project and lessons learned for interns).
+6. `11:30 - 12:00`: **Start & Maintain Consistency with Open Source Contributing** (first contributions, habits, and steady skill growth).
 
 ### Notes from the Session
-It was my first in-person morning session at the AWS Vietnam office. I arrived around 9:00 AM, checked in with the QR pass, and sat through the walkthrough with other FCAJ students.
-
-What helped me most was seeing how the speaker laid out AWS architecture diagrams in Draw.io by grouping network, compute, storage, and IAM security into separate boxes rather than mixing EC2 containers with AWS service icons. Talking with mentors after the slide demo also convinced me not to hardcode AWS access keys inside `.env` files on EC2 and use an IAM Instance Profile instead.
+The two sessions I paid closest attention to were **AWS Lambda Web Functions** vs Docker on EC2/ECS, and **Amazon SQS**. Comparing native HTTP serverless functions against EC2 containers gave me a clear reference point for **UMTJudge**: because our C++17 sandbox needs persistent WebSocket (`Socket.IO`) rooms and long-running `g++` subprocess compilation, keeping the core judge in Docker on EC2 makes more sense right now, while moving heavier grading workers behind an **Amazon SQS** queue is the logical step when scaling above single-host capacity. I also picked up useful practical perspective from the **3-Month AWS Internship Journey** session on scoping an MVP before presentation week.
 
 ### Check-in & Event Proof Photos
 
@@ -23,7 +33,7 @@ What helped me most was seeing how the speaker laid out AWS architecture diagram
 ![Personal check-in at AWS Vietnam Office during FCAJ Community Day](/images/4-EventParticipated/event1-checkin.jpg)
 
 #### 2. Technical Session in the Main Hall
-![FCAJ Community Day technical session on AWS architecture design](/images/4-EventParticipated/event1-session.jpg)
+![Technical session in the auditorium at FCAJ Community Day](/images/4-EventParticipated/event1-session.jpg)
 
 #### 3. Official Event Registration QR Pass
 ![Official FCAJ Community Day QR pass for NGUYEN HONG GIA THIEN on Oct 31, 2026](/images/4-EventParticipated/event1-ticket.jpg)

@@ -6,23 +6,31 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-## FPT x FCAJ : MASTERY CLOUD
+## FCAJ x FPTU: Cloud Mastery 1 - AI in Enterprise
 
-- **Date:** November 14, 2026
-- **Location:** AWS Vietnam Office, Bitexco Financial Tower, Ho Chi Minh City
-- **Role:** Attendee (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
+- **Date & Time:** Saturday morning, November 14, 2026
+- **Location:** AWS Vietnam Office, 26th Floor, Bitexco Financial Tower, Ho Chi Minh City
+- **Organizers:** First Cloud AI Journey (FCAJ / AWS Study Group VN) in collaboration with FPT University
+- **Attendee:** Nguyễn Hồng Gia Thiên - MSSV: `2605700265`
+
+### Verified Sessions & Speakers
+
+1. **Session 1 - `From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud`** (**Khang Duong**, FCAJ): Focused on why local AI prototypes fail in real deployments and how to manage cost efficiency, security, and reliability on AWS.
+2. **Session 2 - `From prototype to production - CASE STUDY`** (**Phuong Huyen**, AI Engineer Fresher, FPT Software): Compared building one shared agent platform against every team reinventing the same setup, covering live data access, observability, security, and moving onto **Amazon Bedrock AgentCore**.
+3. **Session 3 - `The Core of Agent`** (**Khuong Huynh** & **Bao Nguyen**): Deep dive into **Amazon Bedrock AgentCore** (AgentCore Memory, Inbound Auth & Outbound Auth / AgentCore Identity), a Multi-AZ AWS architecture pairing `Amazon ECS` / Fargate (`Strands Agent`) with `ALB`, `NAT Gateway`, `Amazon ECR`, `Amazon Bedrock`, `DynamoDB`, and `CloudWatch`, plus a live IT Support Assistant demo (`Trợ lý IT`).
+4. **Closing Activity:** Extended group Q&A followed by an interactive `AI In Enterprise` Quiz on `QUIZ.com`.
 
 ### Technical Highlights from the Slides
-1. **Multi-AZ Agent Stack:** The speaker walked through a diagram placing `Amazon ECS` (`Strands Agent`) behind an `ALB` and `NAT Gateway` across two Availability Zones, backed by `Amazon ECR`, `Amazon Bedrock`, `DynamoDB`, and `CloudWatch`. Putting `AWS IAM`, `AWS Secrets Manager`, `Cost Explorer`, and `AWS Budgets` on the right side of the same diagram showed clearly how security and billing checks should sit next to the workload from day one.
-2. **5-Step Agent Authorization:** The session also broke down AI agent security into two separate gates: **Inbound Auth** (verifying caller `JWT` or `IAM` credentials before hitting the agent) and **Outbound Auth** (restricting which external tools or API gateways the agent can call). That mental model matched closely with the least-privilege policy verification work I had been exploring in **Spec2IAM** and RBAC isolation in **UMTJudge**.
+1. **Production Architecture Context:** In the Multi-AZ diagram shown during the talk, `AWS IAM`, `AWS Secrets Manager`, `AWS Cost Explorer`, and `AWS Budgets` sat right next to the compute tier rather than as an afterthought. That matched how I organized **UMTJudge** around a CloudFormation stack with IAM Role boundaries and budget tracking from the start.
+2. **Inbound Auth vs Outbound Auth:** Seeing the 5-step authorization flow split **Inbound Auth** (validating `JWT` or `IAM` credentials before hitting the agent) from **Outbound Auth** (scoped access when an agent calls downstream tools and gateways) tied directly into my work on **Spec2IAM** for checking IAM policy rules before deployment.
 
 ### Check-in & Event Proof Photos
 
 #### 1. Personal Check-in at AWS Vietnam Office (Bitexco Financial Tower)
-![Personal check-in at FPT x FCAJ : MASTERY CLOUD on Nov 14, 2026](/images/4-EventParticipated/event3-checkin.jpg)
+![Personal check-in at FCAJ x FPTU: Cloud Mastery 1 on Nov 14, 2026](/images/4-EventParticipated/event3-checkin.jpg)
 
 #### 2. Multi-AZ AWS Architecture & Cost Governance Session
-![AWS Architecture diagram presented at FPT x FCAJ : MASTERY CLOUD](/images/4-EventParticipated/event3-aws-architecture.jpg)
+![AWS Architecture diagram presented at FCAJ x FPTU: Cloud Mastery 1](/images/4-EventParticipated/event3-aws-architecture.jpg)
 
 #### 3. Agent Authentication Model (Inbound Auth & Outbound Auth)
-![The universal 5-step skeleton for Inbound and Outbound Auth presented at FPT x FCAJ : MASTERY CLOUD](/images/4-EventParticipated/event3-agent-auth.jpg)
+![The universal 5-step skeleton for Inbound and Outbound Auth presented at FCAJ x FPTU: Cloud Mastery 1](/images/4-EventParticipated/event3-agent-auth.jpg)
