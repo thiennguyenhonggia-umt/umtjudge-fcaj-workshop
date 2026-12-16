@@ -10,13 +10,17 @@ pre: " <b> 5.3. </b> "
 
 1. Mở **AWS CloudFormation Console** tại vùng **ap-southeast-1 (Singapore)** -> **Create stack -> With new resources (standard)**.
 2. Chọn **Upload a template file** và tải lên tệp [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml).
-3. Điền tham số triển khai:
- - **Stack name:** umtjudge-prod
- - **KeyName:** umtjudge-key
- - **InstanceType:** t3.small
- - **VolumeSizeGB:** 30
- - **SSHAllowedCidr:** 0.0.0.0/0 *(khuyến nghị giới hạn về &lt;IP-của-bạn&gt;/32 sau khi cài xong)*
- - **LatestUbuntu2404Ami:** /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+3. Điền các tham số triển khai theo bảng dưới đây:
+
+| Tham số | Giá trị |
+|---|---|
+| **Stack name** | umtjudge-prod |
+| **KeyName** | umtjudge-key |
+| **InstanceType** | t3.small |
+| **VolumeSizeGB** | 30 |
+| **SSHAllowedCidr** | 0.0.0.0/0 *(khuyến nghị giới hạn về &lt;IP-của-bạn&gt;/32 sau khi cài xong)* |
+| **LatestUbuntu2404Ami** | /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id |
+
 4. Tích xác nhận **"I acknowledge that AWS CloudFormation might create IAM resources with custom names"** và nhấn **Submit**.
 
 ### Ảnh chụp AWS Console - CloudFormation Stack (14 Tài nguyên AWS)
@@ -28,7 +32,7 @@ Chờ ~3-5 phút đến khi trạng thái đạt **CREATE_COMPLETE / UPDATE_COMP
 
 ## Bước 2: Kiểm chứng IAM Role Quyền Tối Thiểu (Zero Static Keys)
 
-Mở **IAM Console -> Roles -> umtjudge-prod-ec2-role**. Xác nhận chính sách UMTJudgeBackupAndObservabilityPolicy chỉ cấp đúng quyền tới ARN của S3 backup bucket, CloudWatch Log Group /umtjudge/prod/app, SSM /umtjudge/\* và kho ECR umtjudge-app - **tuyệt đối không dùng Access Key tĩnh**:
+Mở **IAM Console -> Roles -> umtjudge-prod-ec2-role**. Xác nhận chính sách UMTJudgeBackupAndObservabilityPolicy chỉ cấp đúng quyền tới ARN của S3 backup bucket, CloudWatch Log Group /umtjudge/prod/app, SSM /umtjudge/\* và kho ECR umtjudge-app, **không sử dụng Access Key tĩnh** trên EC2:
 
 ![IAM Role umtjudge-prod-ec2-role Quyền tối thiểu](/images/5-Workshop/10-iam-role.png)
 

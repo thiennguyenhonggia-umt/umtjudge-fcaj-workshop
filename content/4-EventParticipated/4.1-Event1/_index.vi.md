@@ -8,10 +8,12 @@ pre: " <b> 4.1. </b> "
 
 ## AWS First Cloud AI Journey Community Day 2026 (FCAJ Community Day)
 
-- **Thời gian:** Thứ Bảy, ngày 31/10/2026 (09:00 - 12:00)
-- **Địa điểm:** Văn phòng AWS Việt Nam, Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Quận 1, TP. Hồ Chí Minh
-- **Đơn vị tổ chức:** AWS First Cloud AI Journey (FCAJ / AWS Study Group VN)
-- **Người tham dự:** Nguyễn Hồng Gia Thiên - MSSV: 2605700265
+| Thông tin | Chi tiết |
+|---|---|
+| **Thời gian** | Thứ Bảy, ngày 31/10/2026 (09:00 - 12:00) |
+| **Địa điểm** | Văn phòng AWS Việt Nam, Tầng 26, Bitexco Financial Tower, số 2 Hải Triều, Quận 1, TP. Hồ Chí Minh |
+| **Đơn vị tổ chức** | AWS First Cloud AI Journey (FCAJ / AWS Study Group VN) |
+| **Người tham dự** | Nguyễn Hồng Gia Thiên - MSSV: 2605700265 |
 
 ### Chương trình & Diễn giả
 

@@ -15,17 +15,17 @@ pre: " <b> 2. </b> "
 ## 2. Tuyên bố vấn đề & Giải pháp đề xuất
 
 ### Các vấn đề thực tế cần giải quyết
-1. **Lỗ hổng Reboot / Live-USB:** Công cụ giám sát cài phía máy trạm dễ bị vô hiệu hóa khi thí sinh khởi động lại máy vào Live-USB hoặc ngắt mạng cục bộ tạm thời.
-2. **Vượt rào bằng mạng 4G/5G ngoài:** Không có bộ lọc dải IP phía máy chủ khiến thí sinh dễ chuyển sang phát Wi-Fi 4G/5G để tra cứu công cụ AI hoặc nhắn tin ra ngoài.
-3. **Dán mã dị thường & Đạo văn không bị phát hiện kịp thời:** Các hệ thống chấm bài truyền thống chỉ chấm kết quả cuối, bỏ sót hành vi dán khối code lớn (> 15 dòng / > 150 ký tự), rời cửa sổ liên tục hay sao chép mã giữa các thí sinh.
-4. **Thu bài thủ công chậm & Hạ tầng cục bộ thiếu ổn định:** Thu bài thủ công tốn tới 90 phút/ca thi; máy chủ cài rời rạc thiếu HTTPS tự động, thiếu sao lưu mã hóa, thiếu giám sát tập trung và khó tái dựng khi gặp sự cố.
+1. Công cụ giám sát cài phía máy trạm dễ bị vô hiệu hóa khi thí sinh khởi động lại máy vào Live-USB hoặc ngắt mạng cục bộ tạm thời.
+2. Khi máy chủ chưa lọc dải IP, thí sinh có thể chuyển từ Wi-Fi phòng máy sang phát 4G/5G cá nhân để tra cứu tài liệu hoặc công cụ AI bên ngoài.
+3. Những hệ thống chấm bài truyền thống chỉ kiểm tra file nộp cuối, nên không bắt kịp hành vi dán khối code lớn (> 15 dòng / > 150 ký tự), chuyển tab liên tục hay chép code giữa hai máy.
+4. Việc thu bài thủ công ở phòng máy tốn tới 90 phút mỗi ca thi; các máy chủ dựng rời rạc tại trường cũng thiếu HTTPS tự động, sao lưu mã hóa ngoài máy chủ và log tập trung để dựng lại khi có sự cố.
 
 ### Giải pháp UMTJudge trên AWS
-Chuyển từ *kiểm tra máy trạm sau khi thi xong* sang **Giám sát mạng thời gian thực từ máy chủ (Live Server-Side Network Forensics)** kết hợp **C++17 Sandbox Judge**:
-- **Mục tiêu 1 - Server-side Heartbeat:** Phát hiện 100% hành vi ngắt kết nối / Reboot / Live-USB (33ms).
-- **Mục tiêu 2 - IP Subnet Guard:** Chặn tức thì kết nối 4G/mạng ngoài bằng HTTP 403 IP_NOT_ALLOWED.
-- **Mục tiêu 3 - Giám sát Dán mã, Rời cửa sổ & Quét đạo văn 3-gram:** Bật cảnh báo viền đỏ trực tiếp trên Live Monitor khi dán > 15 dòng / > 150 ký tự hoặc chuyển tab, kèm công cụ so sánh đạo văn 2 bên.
-- **Mục tiêu 4 - Khóa máy & Thu bài 0 giây:** Rút ngắn thời gian thu bài từ 90 phút xuống **0 giây** (29ms phát lệnh khóa + đóng cổng nộp bài HTTP 403).
+UMTJudge chuyển trọng tâm giám sát từ kiểm tra sau giờ thi trên máy trạm sang giám sát kết nối trực tiếp từ phía máy chủ, đi kèm bộ chấm C++17 tự động:
+- Heartbeat qua WebSocket phía server (33ms) tự động bắt 100% các trường hợp rớt mạng, khởi động lại máy hay dùng Live-USB.
+- Bộ lọc IP Subnet Guard chặn ngay kết nối 4G/mạng ngoài bằng mã HTTP 403 IP_NOT_ALLOWED.
+- Mọi thao tác dán mã lớn (> 15 dòng / > 150 ký tự) và rời cửa sổ thi đều hiện cảnh báo viền đỏ trực tiếp trên Live Monitor, kèm công cụ so sánh đạo văn 3-gram hai bên.
+- Giám thị có thể khóa toàn bộ phòng thi trong 0 giây (29ms truyền lệnh) và đóng cổng nộp bài (HTTP 403) thay cho quy trình thu bài thủ công 90 phút.
 
 ## 3. Kiến trúc giải pháp
 
@@ -42,7 +42,7 @@ Chuyển từ *kiểm tra máy trạm sau khi thi xong* sang **Giám sát mạng
 | 4 | **VPC Security Group** | Tường lửa stateful ở cấp ENI kiểm soát cổng 22, 80, 443, 4000. |
 | 5 | **Amazon EC2 (t3.small)** | Máy chủ Ubuntu 24.04 LTS chạy Docker Compose (caddy:2-alpine + umtjudge-app Node 22, Express 5, React 19, Socket.IO, g++ 12.2.0). |
 | 6 | **Amazon EBS (gp3 30 GB)** | Ổ đĩa SSD mã hóa AES-256 (3,000 IOPS, DeleteOnTermination: false) lưu SQLite WAL và 2,969 tệp testcase. |
-| 7 | **AWS IAM** | Instance Profile quyền tối thiểu (umtjudge-prod-ec2-role, IMDSv2 - tuyệt đối không lưu Access Key tĩnh). |
+| 7 | **AWS IAM** | Instance Profile quyền tối thiểu (umtjudge-prod-ec2-role, IMDSv2 - không lưu Access Key tĩnh). |
 | 8 | **AWS Systems Manager (SSM)** | Parameter Store (/umtjudge/prod/backup-bucket, /public-ip) và tự động lấy Dynamic Ubuntu 24.04 AMI. |
 | 9 | **Amazon S3** | Kho sao lưu mã hóa AES-256, bật Versioning, chặn công khai 4/4, DeletionPolicy: Retain, vòng đời 30 ngày. |
 | 10 | **Amazon ECR** | Kho Docker Image riêng tư (umtjudge-app:1.9.0, ScanOnPush: true, giữ 5 bản gần nhất). |
@@ -50,9 +50,9 @@ Chuyển từ *kiểm tra máy trạm sau khi thi xong* sang **Giám sát mạng
 | 12 | **Amazon SNS & CloudFormation** | Chủ đề cảnh báo sự cố (umtjudge-prod-alerts) và IaC khởi tạo đồng bộ toàn bộ 14 tài nguyên (umtjudge-prod). |
 
 ## 4. Lộ trình & Mốc triển khai
-1. **Giai đoạn 1 (Tuần 1-4) - Nền tảng Cloud & Lưu trữ:** Thiết lập phân quyền tối thiểu IAM, mạng VPC/SG, EBS gp3 mã hóa, S3 Versioning & Lifecycle.
-2. **Giai đoạn 2 (Tuần 5-8) - Container hóa, IaC & Phân phối biên:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
-3. **Giai đoạn 3 (Tuần 9-12) - Đồng bộ dữ liệu, Kiểm thử & Vận hành:** Đồng bộ 225 bài / 1,475 testcases, chạy kiểm thử E2E 19/19, thử tải 30x, rà soát Well-Architected, quay demo & xuất bản Workshop.
+1. Tuần 1-4 (Nền tảng Cloud & Lưu trữ): cấu hình IAM quyền tối thiểu, mạng VPC/SG, EBS gp3 mã hóa và kho sao lưu S3 có Versioning.
+2. Tuần 5-8 (Container hóa, IaC & Phân phối biên): đóng gói Docker multi-stage lên ECR, dựng stack umtjudge-prod qua CloudFormation, gắn CloudFront CDN, Caddy Auto-SSL và CloudWatch/SNS/SSM.
+3. Tuần 9-12 (Đồng bộ dữ liệu, Kiểm thử & Vận hành): đồng bộ 225 bài / 1,475 testcases, chạy kiểm thử E2E 19/19, thử tải 30x, rà soát Well-Architected, quay demo và hoàn thiện tài liệu Workshop.
 
 ## 5. Dự toán ngân sách & Tối ưu chi phí (ap-southeast-1 Singapore)
 
@@ -70,13 +70,10 @@ Dự toán theo đơn giá On-Demand chính thức trên [AWS Pricing Calculator
 | **Tổng chi phí vận hành 24/7** | | | **~$25.91 / tháng** *(~650,000 VNĐ)* |
 
 ### Chiến lược tối ưu chi phí (Tiết kiệm 60-75%)
-- **Bật/Tắt theo lịch học & thi (Scheduled Start/Stop):** Chỉ bật EC2 ~80 giờ/tháng (4 giờ/ngày x 20 ngày) bằng EventBridge Scheduler giúp giảm chi phí EC2 từ $19.27 xuống **~$2.11/tháng** (tổng hệ thống còn **~$8.75/tháng**).
-- **Chuyển sang AWS Graviton ARM64 (t4g.small):** Giảm ~20% chi phí compute (~$0.0211/giờ) và tiết kiệm điện năng hơn.
-- **AWS Budgets:** Đặt cảnh báo ngân sách miễn phí ($15 / $25 / $30) gửi về SNS umtjudge-prod-alerts.
+Khi chỉ bật EC2 trong giờ học và ca thi thực tế (~80 giờ/tháng qua EventBridge Scheduler), tiền máy ảo giảm từ $19.27 xuống **~$2.11/tháng**, đưa tổng chi phí toàn hệ thống về mức **~$8.75/tháng**. Nếu chuyển sang chip ARM64 AWS Graviton (t4g.small, ~$0.0211/giờ), chi phí compute giảm thêm ~20%, kết hợp cài đặt cảnh báo miễn phí trên **AWS Budgets** ($15 / $25 / $30) gửi về SNS umtjudge-prod-alerts.
 
 ### Minh chứng AWS Billing thực tế (Tài khoản 049986643022, 16/12/2026)
-- **Số dư thực phát sinh đầu tháng đến hiện tại (MTD):** (USD 0.00) sau khi khấu trừ Free Tier / Credits; **Dự báo cả tháng hiện tại (Forecast):** USD 6.56.
-- **Đối chiếu đơn giá thật trên hóa đơn vùng ap-southeast-1 (Singapore):** EC2 t3.small đúng $0.0264/giờ (3 Hrs = USD 0.08) và EBS gp3 đúng $0.096/GB-tháng (0.121 GB-Month = USD 0.01), tổng trước khấu trừ USD 0.09; các dịch vụ CloudFront, S3, ECR, CloudWatch, SNS, VPC, CloudFormation đều ghi nhận ròng USD 0.00.
+Số dư ròng phát sinh từ đầu tháng tới hiện tại (MTD) là USD 0.00 sau khi khấu trừ Free Tier / Credits (dự báo cuối tháng USD 6.56). Chi tiết hóa đơn tại vùng ap-southeast-1 (Singapore) khớp hoàn toàn với bảng dự toán: EC2 t3.small tính $0.0264/giờ (3 giờ = USD 0.08) và EBS gp3 tính $0.096/GB-tháng (0.121 GB-Month = USD 0.01), còn CloudFront, S3, ECR, CloudWatch, SNS, VPC và CloudFormation đều ghi nhận ròng USD 0.00.
 
 ![AWS Billing Dashboard Home - Tài khoản 049986643022](/images/2-Proposal/11-aws-billing-home.png)
 
@@ -91,6 +88,6 @@ Dự toán theo đơn giá On-Demand chính thức trên [AWS Pricing Calculator
 | Quét brute-force SSH :22 hoặc truy cập thẳng :4000 | Trung bình | Trung bình | Tắt SSH mật khẩu (chỉ dùng .pem); lộ trình hardening production chuyển sang SSM Session Manager và khóa SG chỉ nhận CloudFront HTTPS :443 + Managed Prefix List. |
 
 ## 7. Kết quả kỳ vọng & Đã kiểm chứng
-- **19/19 bài kiểm thử tự động E2E PASS (100%)** trên AWS HTTPS & CloudFront (C++17 AC 506ms, Custom Run 9ms, đủ 4 mục tiêu chống gian lận).
-- **Kiểm thử chịu tải 30x đồng thời VN->SG:** Đạt 100% thành công, độ trễ trung vị p50 = 198ms.
-- **Đồng bộ dữ liệu 100%** giữa Local, EC2 EBS và Amazon S3 (225/248 bài tập có 1,475 testcases chính thức).
+- Bộ kiểm thử tự động đạt 19/19 tình huống (100%) trên AWS HTTPS và CloudFront (C++17 AC 506ms, Custom Run 9ms, đủ 4 mục tiêu chống gian lận).
+- Kiểm thử chịu tải 30 request đồng thời từ Việt Nam tới Singapore đạt 100% thành công với độ trễ trung vị p50 = 198ms.
+- Cơ sở dữ liệu Local, EC2 EBS và Amazon S3 đồng bộ 100% qua 225/248 bài tập và 1,475 testcases chính thức.

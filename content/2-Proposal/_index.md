@@ -6,26 +6,26 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-## UMTJudge - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS
+## UMTJudge - Real-Time Exam Forensics & C++17 Sandbox Judge on AWS
 
 ## 1. Executive Summary
 
-**UMTJudge** is a cloud-native online programming assessment and live exam forensics platform built for university programming exams. Deployed on **Amazon Web Services (ap-southeast-1 Singapore)** via **AWS CloudFormation**, it combines **12 AWS services (14 managed resources)** for real-time C++17 code compilation and grading (GNU g++ 12.2.0), WebSocket-based live proctoring, automated anti-cheat tracking across four objectives, TLS 1.3 edge-to-origin encryption, and atomic off-host encrypted backups - operating at **~$25.91/month** (reducible to **~$8.75/month** when scheduled only for lab/exam hours).
+**UMTJudge** is an online programming assessment and live exam forensics platform hosted on **Amazon Web Services (ap-southeast-1 Singapore)**. Provisioned with **AWS CloudFormation**, the system combines **12 AWS services (14 managed resources)** for automated C++17 compilation and grading (GNU g++ 12.2.0), WebSocket-based proctoring, anti-cheat detection across four objectives, TLS 1.3 encryption, and encrypted off-host backups at **~$25.91/month** (dropping to **~$8.75/month** when scheduled only for class and exam hours).
 
 ## 2. Problem Statement & Proposed Solution
 
 ### Problems in Existing Lab Exams
-1. **Reboot & Live-USB Bypass:** Host-based exam clients can be bypassed when examinees reboot lab machines into Live-USB environments or drop network connections temporarily.
-2. **4G/5G External Network Cheating:** Without server-enforced IP subnet guards, students switch to personal hotspots to access external resources or AI assistants.
-3. **Undetected Paste Bursts & Plagiarism:** Traditional judges only inspect final outputs and miss large clipboard pastes (> 15 lines / > 150 chars), repeated window blur events, or cross-student code copying.
-4. **Manual Exam Collection & Fragile Infrastructure:** Manually collecting submissions across labs takes up to 90 minutes, while local single-machine setups lack HTTPS, off-host backups, centralized logs, and reproducible deployment.
+1. Host-based exam clients can be bypassed when examinees reboot lab machines into Live-USB systems or temporarily drop local network access.
+2. Without server-side IP subnet filtering, students can switch from lab LAN/Wi-Fi to personal 4G/5G hotspots mid-exam to look up AI tools or external chats.
+3. Traditional online judges only check final outputs, missing large clipboard pastes (> 15 lines / > 150 chars), repeated window focus loss, or code copied between seats.
+4. Collecting submissions across lab computers by hand takes up to 90 minutes per exam shift, while local one-off setups lack HTTPS, off-host backups, centralized logs, and repeatable deployment.
 
 ### Proposed Solution
-UMTJudge moves exam proctoring from *Post-mortem Host Forensics* to **Live Server-Side Network Forensics** paired with an automated **C++17 Sandbox Judge**:
-- **Objective 1 - Server-Side Heartbeat:** Detects 100% of unexpected disconnects/reboots (33ms telemetry).
-- **Objective 2 - IP Subnet Guard:** Immediately blocks unauthorized external IPs with HTTP 403 IP_NOT_ALLOWED.
-- **Objective 3 - Live Paste, Window Blur & 3-Gram Plagiarism:** Flags abnormal clipboard bursts and tab switches in real time on the Proctor Live Monitor, plus side-by-side 3-gram Jaccard plagiarism diffing.
-- **Objective 4 - Zero-Second (0s) Exam Lock & Gate Closure:** Cuts submission collection from 90 minutes to 0 seconds (29ms lock broadcast + HTTP 403 submission gate).
+UMTJudge moves exam monitoring from post-mortem workstation checks to server-side network telemetry paired with a **C++17 Sandbox Judge**:
+- Server-side WebSocket heartbeat telemetry (33ms) detects unexpected disconnects, reboots, and Live-USB attempts directly from the backend.
+- IP Subnet Guard middleware filters exam API traffic on the server and blocks unauthorized external IPs immediately with HTTP 403 IP_NOT_ALLOWED.
+- Real-time paste burst (> 15 lines / > 150 chars) and window blur alerts surface directly on the Proctor Live Monitor, backed by side-by-side 3-gram Jaccard plagiarism diffing.
+- Proctors can lock every seat in the room in 0 seconds (29ms broadcast) and close the submission gate (HTTP 403) instead of collecting files manually for 90 minutes.
 
 ## 3. Solution Architecture
 
@@ -50,9 +50,9 @@ UMTJudge moves exam proctoring from *Post-mortem Host Forensics* to **Live Serve
 | 12 | **Amazon SNS & CloudFormation** | Incident alerts topic (umtjudge-prod-alerts) + Infrastructure as Code (umtjudge-prod - 14 resources). |
 
 ## 4. Implementation Roadmap & Timeline
-1. **Phase 1 (Weeks 1-4) - Cloud Foundations & Storage Design:** IAM least-privilege policies, VPC/SG rules, encrypted EBS gp3, versioned S3 backup bucket.
-2. **Phase 2 (Weeks 5-8) - Containerization, IaC & Edge Delivery:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
-3. **Phase 3 (Weeks 9-12) - Data Parity, Anti-Cheat Validation & Operations:** Cross-platform testcase hydration (225 problems / 1,475 tests), 19/19 E2E verification, 30x load testing, Well-Architected review, live demo & Workshop documentation.
+1. Weeks 1-4 (Cloud Foundations & Storage): set up IAM least-privilege roles, VPC/SG rules, encrypted EBS gp3 storage, and versioned S3 backups.
+2. Weeks 5-8 (Containers, IaC & Edge Delivery): package multi-stage Docker images to ECR, provision umtjudge-prod with CloudFormation, attach CloudFront CDN and Caddy Auto-SSL, and wire CloudWatch/SNS/SSM.
+3. Weeks 9-12 (Data Parity, Validation & Operations): sync 225 problems / 1,475 testcases across local, EC2, and S3, pass 19/19 E2E checks, run 30x concurrency tests, and complete the Well-Architected review and Workshop write-up.
 
 ## 5. Budget & Cost Estimation (ap-southeast-1 Singapore)
 
@@ -70,13 +70,10 @@ Estimated using official on-demand rates on the [AWS Pricing Calculator](https:/
 | **Total (24/7 On-Demand)** | | | **~$25.91 / month** |
 
 ### Cost Optimization Strategy (60-75% Savings)
-- **Scheduled Start/Stop (Lab/Exam Hours Only):** Running EC2 ~80 hrs/month (4h/day x 20 days) via EventBridge Scheduler cuts EC2 cost from $19.27 to **~$2.11/month** (total system cost **~$8.75/month**).
-- **AWS Graviton ARM64 (t4g.small):** ~20% cheaper compute (~$0.0211/hr) with better energy efficiency.
-- **AWS Budgets:** Free budget alerts ($15 / $25 / $30) routed to SNS umtjudge-prod-alerts.
+Running EC2 only during scheduled classes and exams (~80 hours/month via EventBridge Scheduler) cuts compute spend from $19.27 to **~$2.11/month** (lowering total system cost to **~$8.75/month**). Moving from x86 t3.small to ARM64 Graviton t4g.small (~$0.0211/hr) trims compute cost by another ~20%, and free **AWS Budgets** alerts ($15 / $25 / $30) route threshold warnings directly to SNS umtjudge-prod-alerts.
 
 ### Actual AWS Billing Console Evidence (Account 049986643022, Dec 16, 2026)
-- **Current Month-to-Date (MTD) Net Balance:** (USD 0.00) (offset by AWS Free Tier / Credits; **Forecasted month total:** USD 6.56).
-- **Verified Region Rates (ap-southeast-1 Singapore Bill Breakdown):** t3.small billed at $0.0264 / hr (3 Hrs = USD 0.08) and EBS gp3 billed at $0.096 / GB-month (0.121 GB-Month = USD 0.01), total USD 0.09 before credits. CloudFront, S3, ECR, CloudWatch, SNS, VPC, and CloudFormation all show USD 0.00 net.
+Billing checks on Account 049986643022 show a month-to-date net balance of USD 0.00 after Free Tier / Credits (with a forecasted month total of USD 6.56). Looking at the ap-southeast-1 bill breakdown, unit charges match the estimate exactly: t3.small at $0.0264/hr (3 hrs = USD 0.08) and EBS gp3 at $0.096/GB-month (0.121 GB-month = USD 0.01), while CloudFront, S3, ECR, CloudWatch, SNS, VPC, and CloudFormation all show USD 0.00 net.
 
 ![AWS Billing Dashboard Home - Account 049986643022](/images/2-Proposal/11-aws-billing-home.png)
 
@@ -91,6 +88,6 @@ Estimated using official on-demand rates on the [AWS Pricing Calculator](https:/
 | Unauthorized SSH or direct port 4000 access | Medium | Medium | Key-only SSH (.pem); next security improvements replace :22 with SSM Session Manager and restrict Origin to CloudFront HTTPS :443 + Managed Prefix List. |
 
 ## 7. Expected & Verified Outcomes
-- **19/19 automated E2E tests PASS (100%)** over live AWS HTTPS & CloudFront (C++17 AC 506ms, Custom Run 9ms, all 4 anti-cheat objectives verified).
-- **30x concurrent VN->SG load test:** 100% success rate with p50 = 198ms.
-- **100% data parity** across Local, EC2 EBS, and Amazon S3 (225/248 problems hydrated with 1,475 non-empty testcases).
+- Automated test suite passed 19/19 checks (100%) over live AWS HTTPS and CloudFront (C++17 AC 506ms, Custom Run 9ms, and all 4 anti-cheat objectives verified).
+- Under 30x concurrent requests from Vietnam to Singapore, production achieved 100% success with p50 = 198ms.
+- Local SQLite, EC2 EBS, and Amazon S3 match 100% across 225/248 problems and 1,475 non-empty testcases.

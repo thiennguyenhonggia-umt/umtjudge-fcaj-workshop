@@ -41,9 +41,11 @@ curl -sI https://umtjudge.13-229-194-139.sslip.io | head -n 5
 curl -s https://di62f176wx93d.cloudfront.net/api/ping
 ```
 
-- **Tên miền HTTPS Live 24/7:** https://umtjudge.13-229-194-139.sslip.io
-- **Link CloudFront CDN Live:** https://di62f176wx93d.cloudfront.net
-- **Video Demo màn hình đôi chi tiết (04:22, 14 phân cảnh Học sinh | Giáo viên trên AWS thật):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (1604x720, 25 fps, H.264, 12.15 MB).
+| Tài nguyên / Video | Liên kết |
+|---|---|
+| **Tên miền HTTPS Live 24/7** | https://umtjudge.13-229-194-139.sslip.io |
+| **Link CloudFront CDN Live** | https://di62f176wx93d.cloudfront.net |
+| **Video Demo (04:22, 14 phân cảnh)** | [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (1604x720, 25 fps, H.264, 12.15 MB) |
 
 ### Video Demo Trực Tiếp Trên AWS Production (04:22, 14 Phân Cảnh)
 
@@ -53,36 +55,34 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 </video>
 
 ### Ảnh chụp trực tiếp từ hệ thống thật trên AWS (CloudFront & EC2)
-1. **Màn hình đăng nhập Thí sinh thực tế qua Amazon CloudFront CDN (di62f176wx93d.cloudfront.net, 219ms):**
+#### 1. Màn hình đăng nhập Thí sinh thực tế qua Amazon CloudFront CDN (di62f176wx93d.cloudfront.net, 219ms)
 ![Màn hình đăng nhập CloudFront trực tiếp trên AWS](/images/5-Workshop/demo-01-cdn-https-login.png)
 
-2. **Quản lý Bộ Test - Nội dung tệp .inp / .out thật của test01 (PS6_TL_1 trên AWS EBS & S3):**
+#### 2. Quản lý Bộ Test - Nội dung tệp .inp / .out thật của test01 (PS6_TL_1 trên AWS EBS & S3)
 ![Nội dung Test Case INP và OUT trên AWS](/images/5-Workshop/demo-02-testcase-inp-out.png)
 
-3. **Chấm bài C++17 trực tiếp trên AWS Sandbox (ACCEPTED 100/100 điểm, 12/12 test, 83ms):**
+#### 3. Chấm bài C++17 trực tiếp trên AWS Sandbox (ACCEPTED 100/100 điểm, 12/12 test, 83ms)
 ![Chấm bài C++17 trực tiếp đạt 100 điểm trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-4. **Mục tiêu 1 - Giám sát Live Monitor phát hiện mất kết nối qua Server-Side Heartbeat (Đang làm bài: 0, thẻ Cần chú ý):**
+#### 4. Mục tiêu 1 - Giám sát Live Monitor phát hiện mất kết nối qua Server-Side Heartbeat (Đang làm bài: 0, thẻ Cần chú ý)
 ![Server-Side Heartbeat phát hiện mất kết nối trên Live Monitor](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-5. **Mục tiêu 3A - Viền đỏ cảnh báo và nhãn VỪA DÁN CODE bật trực tiếp khi dán khối mã >15 dòng:**
+#### 5. Mục tiêu 3A - Viền đỏ cảnh báo và nhãn VỪA DÁN CODE bật trực tiếp khi dán khối mã >15 dòng
 ![Cảnh báo Dán mã dị thường trên Giám thị Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-6. **Mục tiêu 3B - Hộp cảnh báo Tín Hiệu Rời Cửa Sổ Làm Bài trên màn hình Thí sinh (2 / 3 tín hiệu):**
+#### 6. Mục tiêu 3B - Hộp cảnh báo Tín Hiệu Rời Cửa Sổ Làm Bài trên màn hình Thí sinh (2 / 3 tín hiệu)
 ![Cảnh báo rời cửa sổ làm bài 2 trên 3 tín hiệu](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-7. **Mục tiêu 4 - Khóa toàn phòng, đóng cổng nộp bài (Cổng: KHÓA) và banner Yêu Cầu Mở Khóa (Cứu hộ 1):**
+#### 7. Mục tiêu 4 - Khóa toàn phòng, đóng cổng nộp bài (Cổng: KHÓA) và banner Yêu Cầu Mở Khóa (Cứu hộ 1)
 ![Khóa phòng thi đóng cổng nộp bài và Yêu cầu mở khóa](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-8. **Trung tâm Thống kê & Báo cáo Kỳ thi trực tuyến (142 bài chính thức / 198 tổng bài nộp, biểu đồ 3D Isometric):**
+#### 8. Trung tâm Thống kê & Báo cáo Kỳ thi trực tuyến (142 bài chính thức / 198 tổng bài nộp, biểu đồ 3D Isometric)
 ![Trung tâm Thống kê Báo cáo Kỳ thi và Biểu đồ 3D trên AWS](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
 ## 4. Dự toán & Tối ưu Chi phí (ap-southeast-1 Singapore)
 
 ### Minh chứng AWS Billing & Free Tier thực tế trên Console (16/12/2026)
-- **AWS Billing Dashboard (049986643022):** Số dư ròng đầu tháng đến hiện tại (USD 0.00), dự báo cả tháng hiện tại USD 6.56, tổng 21 dịch vụ đang hoạt động.
-- **Chi tiết hóa đơn (ap-southeast-1 Singapore):** Khớp chính xác đơn giá dự toán: EC2 t3.small $0.0264/giờ (3 Hrs = USD 0.08) và EBS gp3 $0.096/GB-tháng (0.121 GB-Month = USD 0.01, ròng (USD 0.00) sau khấu trừ Free Tier/Credit); CloudFront, CloudWatch, SNS, VPC, S3, ECR và CloudFormation đều đạt ròng USD 0.00.
-- **AWS Free Tier Usage:** 16 gói Free Tier đang sử dụng, **0 / 16** dịch vụ chạm hoặc vượt ngưỡng (Amazon SNS 1.10% hiện tại / 2.13% dự báo, CloudWatch Alarms 0.15%, KMS 0.10%).
+Trên tài khoản 049986643022, AWS Billing Dashboard ghi nhận số dư ròng từ đầu tháng tới hiện tại là USD 0.00 trên 21 dịch vụ hoạt động (dự báo cuối tháng USD 6.56). Bảng chi tiết hóa đơn tại ap-southeast-1 (Singapore) khớp với dự toán: EC2 t3.small tính $0.0264/giờ (3 giờ = USD 0.08) và EBS gp3 tính $0.096/GB-tháng (0.121 GB-Month = USD 0.01, ròng USD 0.00 sau khấu trừ Free Tier/Credit), còn CloudFront, CloudWatch, SNS, VPC, S3, ECR và CloudFormation đều là USD 0.00. Ở mục Free Tier Usage, **0 / 16** gói miễn phí bị vượt ngưỡng (Amazon SNS 1.10% hiện tại / 2.13% dự báo, CloudWatch Alarms 0.15%, KMS 0.10%).
 
 ![AWS Billing Dashboard Home - Tài khoản 049986643022](/images/5-Workshop/11-aws-billing-home.png)
 
@@ -102,10 +102,7 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 | **Tổng chi phí 24/7 (On-Demand)** | | | **~$25.91 / tháng** *(~650,000 VNĐ)* |
 
 ### Các biện pháp tối ưu chi phí đã áp dụng & đề xuất
-1. **Chọn đúng cấu hình t3.small + EBS gp3:** Tránh cấp phát thừa (m5.large tốn $70+/tháng), trong khi gp3 đạt 3,000 IOPS (gấp 33x so với gp2 ở mức 30 GB) mà rẻ hơn ~20%.
-2. **Tự động dọn dữ liệu cũ bằng Lifecycle:** S3 tự xóa sau 30 ngày (phiên bản cũ 14 ngày), ECR giữ tối đa 5 bản, CloudWatch Logs giữ 14 ngày.
-3. **Bật/Tắt theo lịch thi (Giảm 60-75%):** Tắt EC2 ngoài giờ học/thi (~80 giờ/tháng qua EventBridge Scheduler) giúp chi phí EC2 chỉ còn **~$2.11/tháng**, tổng hệ thống còn **~$8.75/tháng**.
-4. **AWS Graviton (t4g.small) & AWS Budgets:** Chuyển sang ARM64 tiết kiệm thêm ~20%; đặt **AWS Budgets** miễn phí ở ngưỡng $15 / $25 / $30 báo về SNS umtjudge-prod-alerts.
+Việc chọn máy ảo t3.small kèm ổ đĩa 30 GB EBS gp3 giúp tránh lãng phí như m5.large ($70+/tháng), đồng thời vẫn đạt 3,000 IOPS (cao gấp 33 lần gp2 ở mức 30 GB) với chi phí thấp hơn ~20%. Về lưu trữ, S3 tự động xóa bản sao lưu sau 30 ngày (phiên bản cũ sau 14 ngày), ECR chỉ giữ tối đa 5 image gần nhất và CloudWatch Logs giữ log trong 14 ngày. Nếu chỉ bật EC2 theo lịch học và thi (~80 giờ/tháng qua EventBridge Scheduler), tiền máy ảo giảm còn **~$2.11/tháng**, đưa tổng chi phí hệ thống về **~$8.75/tháng**; ngoài ra có thể chuyển sang Graviton ARM64 (t4g.small) để tiết kiệm thêm ~20% và cài **AWS Budgets** miễn phí ($15 / $25 / $30) báo qua SNS umtjudge-prod-alerts.
 
 ### Minh chứng Lifecycle Tự Xóa Giảm Phí Lưu Trữ (ExpireOldBackupsAfter30Days)
 ![Amazon S3 Lifecycle 30 ngày kiểm soát chi phí](/images/5-Workshop/20-s3-lifecycle-rule.png)

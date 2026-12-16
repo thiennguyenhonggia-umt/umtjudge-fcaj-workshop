@@ -8,7 +8,7 @@ chapter: false
 # First Cloud AI Journey - Internship Report
 
 <div class="fcaj-lead">
-  <strong>UMTJudge</strong> is a cloud-native automated C++17 grading and real-time proctoring platform deployed on <strong>Amazon Web Services (ap-southeast-1, Singapore)</strong> with AWS CloudFormation, combining live server-side network forensics with automated edge delivery and encrypted S3 WAL backups.
+  <strong>UMTJudge</strong> is an AWS-hosted automated C++17 grading and real-time proctoring platform deployed on <strong>Amazon Web Services (ap-southeast-1, Singapore)</strong> with AWS CloudFormation, combining live server-side network forensics with automated edge delivery and encrypted S3 WAL backups.
 </div>
 
 <div class="fcaj-kpi-grid">
@@ -42,7 +42,7 @@ chapter: false
 | **Major** | Information Technology / Computer Science |
 | **Program** | AWS First Cloud AI Journey (FCAJ) |
 | **Internship Duration** | 26/10/2026 - 16/12/2026 |
-| **Project Title** | UMTJudge - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS (ap-southeast-1) |
+| **Project Title** | UMTJudge - AWS-Hosted Real-Time Exam Forensics & C++17 Sandbox Judge (ap-southeast-1) |
 
 ## Live Production, Source Code & Artifacts
 
@@ -57,7 +57,7 @@ chapter: false
 ## System Architecture Overview
 
 ![UMTJudge AWS Production Architecture](/images/5-Workshop/architecture.png)
-<p class="fcaj-arch-caption">End-to-end production architecture of UMTJudge across 12 AWS services in ap-southeast-1 (Singapore).</p>
+<p class="fcaj-arch-caption">Production architecture of UMTJudge across 12 AWS services in ap-southeast-1 (Singapore).</p>
 
 ## Report Contents
 

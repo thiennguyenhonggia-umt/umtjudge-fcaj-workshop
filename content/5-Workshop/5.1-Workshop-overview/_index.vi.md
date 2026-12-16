@@ -10,13 +10,13 @@ pre: " <b> 5.1. </b> "
 
 ![Kiến trúc Production AWS của UMTJudge](/images/5-Workshop/architecture.png)
 
-### Luồng dữ liệu và điều khiển từ đầu đến cuối
-1. **Truy cập CDN HTTPS:** Người dùng (Web / .EXE) kết nối qua TLS 1.3 (HTTP/2 & HTTP/3), đi qua **AWS Shield Standard** và **Amazon CloudFront** (di62f176wx93d.cloudfront.net) vào **Amazon VPC** (13.229.194.139, Security Group umtjudge-prod-sg).
-2. **Truy cập Tên miền chính HTTPS/WSS:** Người dùng qua https://umtjudge.13-229-194-139.sslip.io đi vào cổng 443 của container caddy:2-alpine (tự cấp chứng chỉ Let's Encrypt TLS 1.3) rồi Reverse Proxy nội bộ tới umtjudge-app:4000.
-3. **Chấm C++17 & Giám sát trực tuyến:** Bên trong **Amazon EC2 (t3.small)**, umtjudge-app (Node 22 + Express 5 + React 19) đẩy bài nộp qua hàng đợi GNU g++ 12.2.0, vận hành phòng thi thời gian thực Socket.IO WSS + động cơ chống gian lận 4 mục tiêu và lưu SQLite WAL cùng 2,969 file testcases trên **Amazon EBS gp3** mã hóa AES-256.
-4. **Định danh, Cấu hình, Image & Sao lưu không khóa tĩnh:** EC2 dùng **AWS IAM Role (umtjudge-prod-ec2-role)** qua IMDSv2 để đọc /umtjudge/prod/backup-bucket từ **SSM Parameter Store**, đẩy container image (1.9.0) lên **Amazon ECR** và sao lưu nguyên tử SQLite .backup() lúc 02:00 UTC lên **Amazon S3** (--sse AES256, Versioning).
-5. **Giám sát & Cảnh báo sự cố:** Cron mỗi 5 phút đẩy tình trạng sức khỏe & log container (quyền IAM write-only) lên **Amazon CloudWatch Logs** (/umtjudge/prod/app, lưu 14 ngày). Hai **CloudWatch Alarms** (HighCPU > 80%, StatusCheckFailed > 0) tự động gửi cảnh báo qua **Amazon SNS** (umtjudge-prod-alerts).
-6. **Hạ tầng bằng mã (IaC):** **AWS CloudFormation** (umtjudge-prod) khởi tạo đồng nhất toàn bộ 14 tài nguyên AWS.
+### 6 luồng dữ liệu và điều khiển chính
+1. Người dùng (Web / .EXE) kết nối qua TLS 1.3 (HTTP/2 & HTTP/3), đi qua **AWS Shield Standard** và **Amazon CloudFront** (di62f176wx93d.cloudfront.net) vào **Amazon VPC** (13.229.194.139, Security Group umtjudge-prod-sg).
+2. Truy cập trực tiếp qua tên miền https://umtjudge.13-229-194-139.sslip.io đi vào cổng 443 của caddy:2-alpine (tự cấp chứng chỉ Let's Encrypt TLS 1.3) rồi Reverse Proxy nội bộ tới umtjudge-app:4000.
+3. Bên trong **Amazon EC2 (t3.small)**, umtjudge-app (Node 22 + Express 5 + React 19) xếp hàng đợi biên dịch C++17 bằng GNU g++ 12.2.0, vận hành phòng thi Socket.IO WSS với 4 mục tiêu chống gian lận và ghi SQLite WAL cùng 2,969 file testcases vào **Amazon EBS gp3** mã hóa AES-256.
+4. EC2 dùng **AWS IAM Role (umtjudge-prod-ec2-role)** qua IMDSv2 để lấy tên bucket từ **SSM Parameter Store** (/umtjudge/prod/backup-bucket), đẩy container image (1.9.0) lên **Amazon ECR** và sao lưu nguyên tử SQLite .backup() lúc 02:00 UTC lên **Amazon S3** (--sse AES256, Versioning).
+5. Mỗi 5 phút, cron đẩy tình trạng máy chủ và log container (quyền IAM write-only) lên **Amazon CloudWatch Logs** (/umtjudge/prod/app, lưu 14 ngày); khi có sự cố, hai **CloudWatch Alarms** (HighCPU > 80%, StatusCheckFailed > 0) gửi cảnh báo qua **Amazon SNS** (umtjudge-prod-alerts).
+6. Toàn bộ 14 tài nguyên AWS được khởi tạo và cập nhật đồng nhất từ một template **AWS CloudFormation** (umtjudge-prod).
 
 ## 2. Đối chiếu 6 Trụ Cột AWS Well-Architected Framework
 

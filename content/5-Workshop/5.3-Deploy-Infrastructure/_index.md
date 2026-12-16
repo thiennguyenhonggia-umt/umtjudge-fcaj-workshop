@@ -10,13 +10,17 @@ pre: " <b> 5.3. </b> "
 
 1. Open **AWS CloudFormation Console** in **ap-southeast-1 (Singapore)** -> **Create stack -> With new resources (standard)**.
 2. Choose **Upload a template file** and upload [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml).
-3. Configure stack parameters:
- - **Stack name:** umtjudge-prod
- - **KeyName:** umtjudge-key
- - **InstanceType:** t3.small
- - **VolumeSizeGB:** 30
- - **SSHAllowedCidr:** 0.0.0.0/0 *(recommended to restrict to &lt;Your-IP&gt;/32 after setup)*
- - **LatestUbuntu2404Ami:** /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+3. Configure the stack parameters as shown below:
+
+| Parameter | Value |
+|---|---|
+| **Stack name** | umtjudge-prod |
+| **KeyName** | umtjudge-key |
+| **InstanceType** | t3.small |
+| **VolumeSizeGB** | 30 |
+| **SSHAllowedCidr** | 0.0.0.0/0 *(recommended to restrict to &lt;Your-IP&gt;/32 after setup)* |
+| **LatestUbuntu2404Ami** | /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id |
+
 4. Check **"I acknowledge that AWS CloudFormation might create IAM resources with custom names"** and click **Submit**.
 
 ### AWS Console Verification - CloudFormation Stack (14 Managed Resources)

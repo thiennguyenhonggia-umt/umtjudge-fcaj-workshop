@@ -10,13 +10,13 @@ pre: " <b> 5.1. </b> "
 
 ![UMTJudge AWS Cloud Production Architecture](/images/5-Workshop/architecture.png)
 
-### Full Request & Control Flows
-1. **CDN HTTPS Ingress:** Users (Web / .EXE) connect over TLS 1.3 (HTTP/2 & HTTP/3) through **AWS Shield Standard** and **Amazon CloudFront** (di62f176wx93d.cloudfront.net) into **Amazon VPC** (13.229.194.139, Security Group umtjudge-prod-sg).
-2. **Primary Domain HTTPS/WSS:** Users on https://umtjudge.13-229-194-139.sslip.io connect via port 443 to caddy:2-alpine (automatic Let's Encrypt TLS 1.3), proxying internally to umtjudge-app:4000.
-3. **C++17 Sandbox Judge & Live Forensics:** Inside **Amazon EC2 (t3.small)**, umtjudge-app (Node 22 + Express 5 + React 19) enqueues C++17 submissions for GNU g++ 12.2.0, runs Socket.IO WSS live rooms + the 4-Objective Anti-Cheat Engine, and persists SQLite WAL + 2,969 testcase files to AES-256 encrypted **Amazon EBS gp3**.
-4. **Zero-Static-Key Identity, Config, Registry & Backups:** EC2 assumes **AWS IAM Role (umtjudge-prod-ec2-role)** via IMDSv2 to read /umtjudge/prod/backup-bucket from **SSM Parameter Store**, push versioned container images (1.9.0) to **Amazon ECR**, and upload daily 02:00 UTC atomic SQLite .backup() snapshots to versioned **Amazon S3** (--sse AES256).
-5. **Observability & Incident Alerting:** A 5-minute cron ships live container health & logs (write-only IAM) to **Amazon CloudWatch Logs** (/umtjudge/prod/app, 14-day retention). **CloudWatch Alarms** (HighCPU > 80%, StatusCheckFailed > 0) trigger **Amazon SNS** (umtjudge-prod-alerts).
-6. **Infrastructure as Code:** **AWS CloudFormation** (umtjudge-prod) creates and updates all 14 resources from a single template.
+### Request & Control Flows
+1. Users (Web / .EXE) connect over TLS 1.3 (HTTP/2 & HTTP/3) through **AWS Shield Standard** and **Amazon CloudFront** (di62f176wx93d.cloudfront.net) into **Amazon VPC** (13.229.194.139, Security Group umtjudge-prod-sg).
+2. Traffic on https://umtjudge.13-229-194-139.sslip.io hits port 443 on caddy:2-alpine (automatic Let's Encrypt TLS 1.3), which proxies internally to umtjudge-app:4000.
+3. Inside **Amazon EC2 (t3.small)**, umtjudge-app (Node 22 + Express 5 + React 19) queues C++17 submissions for GNU g++ 12.2.0, runs Socket.IO WSS live rooms with the 4-Objective Anti-Cheat Engine, and persists SQLite WAL plus 2,969 testcase files to AES-256 encrypted **Amazon EBS gp3**.
+4. EC2 assumes **AWS IAM Role (umtjudge-prod-ec2-role)** via IMDSv2 to read /umtjudge/prod/backup-bucket from **SSM Parameter Store**, push versioned container images (1.9.0) to **Amazon ECR**, and upload daily 02:00 UTC atomic SQLite .backup() snapshots to versioned **Amazon S3** (--sse AES256).
+5. A 5-minute cron ships live container health and logs (write-only IAM) to **Amazon CloudWatch Logs** (/umtjudge/prod/app, 14-day retention), while **CloudWatch Alarms** (HighCPU > 80%, StatusCheckFailed > 0) publish alerts to **Amazon SNS** (umtjudge-prod-alerts).
+6. **AWS CloudFormation** (umtjudge-prod) provisions and updates all 14 resources from a single template.
 
 ## 2. AWS Well-Architected Framework Alignment
 

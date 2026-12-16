@@ -12,18 +12,19 @@ pre: " <b> 5.2. </b> "
 - Máy cá nhân có sẵn **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (hoặc Bash), **Git** và **tar**.
 
 ## 2. Mã nguồn dự án & Tệp cấu hình đính kèm
-- **Kho mã nguồn đầy đủ (Ứng dụng + CloudFormation/Docker AWS):** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
+Toàn bộ mã nguồn ứng dụng cùng cấu hình CloudFormation và Docker được lưu tại https://github.com/thiennguyenhonggia-umt/umtjudge-aws:
 
 ```bash
 git clone https://github.com/thiennguyenhonggia-umt/umtjudge-aws.git
 cd umtjudge-aws
 ```
 
-Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Production cũng được đính kèm trực tiếp bên dưới:
-- **Template CloudFormation IaC (14 tài nguyên AWS):** [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
-- **Cấu hình Docker Compose (App + Caddy Auto-SSL):** [docker-compose.aws.yml](/attachments/docker-compose.aws.yml)
-- **Script triển khai 1 lệnh PowerShell:** [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
-- **Sơ đồ kiến trúc nguồn Draw.io XML:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml)
+| Tệp đính kèm | Mô tả |
+|---|---|
+| [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) | Template AWS CloudFormation IaC khởi tạo 14 tài nguyên AWS |
+| [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) | Cấu hình Docker Compose chạy Production (umtjudge-app + Caddy Auto-SSL) |
+| [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1) | Script PowerShell đóng gói mã nguồn, SQLite và testcases lên EC2 |
+| [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | Tệp nguồn sơ đồ kiến trúc Draw.io AWS4 |
 
 ## 3. Tạo EC2 Key Pair (nếu chưa có)
 1. Mở **Amazon EC2 Console** tại vùng **ap-southeast-1 (Singapore)**.

@@ -22,10 +22,8 @@ pre: " <b> 5.6. </b> "
 
 ### Bước 2: Xóa 2 Tài nguyên Lưu trữ Được Bảo vệ (Retain)
 Do **UMTJudge** bật cơ chế chống mất dữ liệu thi khi xóa nhầm stack, bạn cần xóa thủ công 2 tài nguyên lưu trữ nếu không còn nhu cầu giữ dữ liệu:
-1. **Ổ đĩa EBS gp3 30 GB (DeleteOnTermination: false):**
- - Vào **EC2 Console -> Elastic Block Store -> Volumes**, tìm ổ 30 GB đang ở trạng thái available -> chọn **Actions -> Delete volume**.
-2. **S3 Bucket sao lưu (umtjudge-backups-049986643022-ap-southeast-1, DeletionPolicy: Retain):**
- - Vào **Amazon S3 Console**, chọn bucket -> nhấn **Empty** (xóa toàn bộ phiên bản Versioning) -> sau đó nhấn **Delete**.
+1. Với ổ đĩa EBS gp3 30 GB (DeleteOnTermination: false), vào **EC2 Console -> Elastic Block Store -> Volumes**, tìm ổ 30 GB đang ở trạng thái available rồi chọn **Actions -> Delete volume**.
+2. Với S3 Bucket sao lưu (umtjudge-backups-049986643022-ap-southeast-1, DeletionPolicy: Retain), vào **Amazon S3 Console**, chọn bucket, nhấn **Empty** (xóa toàn bộ phiên bản Versioning) rồi nhấn **Delete**.
 
 ### Bước 3: Xác nhận không còn phát sinh phí
 Kiểm tra mục **AWS Billing and Cost Management -> Bills** sau 24 giờ (tại màn hình Bills như đã kiểm chứng ở mục 5.5) để đảm bảo không còn tài nguyên EC2, IPv4 hay EBS đang tính phí.

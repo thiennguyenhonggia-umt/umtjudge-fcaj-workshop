@@ -12,18 +12,19 @@ pre: " <b> 5.2. </b> "
 - Local workstation with **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (or Bash), **Git**, and **tar**.
 
 ## 2. Source Code Repository & Downloadable Attachments
-- **Full Application & AWS Infrastructure Source Code:** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
+The complete application source code alongside the CloudFormation and Docker files lives at https://github.com/thiennguyenhonggia-umt/umtjudge-aws:
 
 ```bash
 git clone https://github.com/thiennguyenhonggia-umt/umtjudge-aws.git
 cd umtjudge-aws
 ```
 
-All exact production templates used in this workshop are also attached below:
-- **CloudFormation IaC Template (14 AWS resources):** [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
-- **Docker Compose Production Stack (App + Caddy Auto-SSL):** [docker-compose.aws.yml](/attachments/docker-compose.aws.yml)
-- **1-Click Windows PowerShell Deployment Script:** [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
-- **Editable Draw.io AWS4 Architecture XML:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml)
+| File | Description |
+|---|---|
+| [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) | AWS CloudFormation IaC template provisioning 14 AWS resources |
+| [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) | Production Docker Compose stack (umtjudge-app + Caddy Auto-SSL) |
+| [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1) | Windows PowerShell deployment script syncing app, DB, and testcases |
+| [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | Editable Draw.io AWS4 architecture diagram source |
 
 ## 3. Create EC2 Key Pair (If Not Already Created)
 1. Open the **Amazon EC2 Console** in region **ap-southeast-1 (Singapore)**.

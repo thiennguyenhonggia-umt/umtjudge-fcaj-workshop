@@ -6,15 +6,17 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-## Deploying UMTJudge: Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS
+## Deploying UMTJudge: Real-Time Exam Forensics & C++17 Sandbox Judge on AWS
 
 #### Overview
 
-In this hands-on workshop, you will build, deploy, observe, and validate **UMTJudge** - a production-grade online programming examination and live anti-cheat forensics platform running on **12 AWS services (14 CloudFormation-managed resources)** in ap-southeast-1 (Singapore).
+In this hands-on workshop, you will build, deploy, observe, and test **UMTJudge**, an online programming examination and live anti-cheat monitoring platform running across **12 AWS services (14 CloudFormation-managed resources)** in ap-southeast-1 (Singapore).
 
-- **Live Production HTTPS (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
-- **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3):** https://di62f176wx93d.cloudfront.net
-- **Architecture Source & IaC Templates:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) | [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) | [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
+| Resource | Link |
+|---|---|
+| **Live Production HTTPS (Caddy Auto-SSL + WSS)** | https://umtjudge.13-229-194-139.sslip.io |
+| **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3)** | https://di62f176wx93d.cloudfront.net |
+| **Architecture & IaC Files** | [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) , [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) , [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) , [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1) |
 
 ![UMTJudge AWS Cloud Production Architecture](/images/5-Workshop/architecture.png)
 
