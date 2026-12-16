@@ -11,8 +11,15 @@ pre: " <b> 5.2. </b> "
 - An existing EC2 Key Pair created in ap-southeast-1 (e.g., umtjudge-key.pem).
 - Local workstation with **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (or Bash), **Git**, and **tar**.
 
-## 2. Downloadable Workshop Attachments
-All exact production templates used in this workshop are attached below:
+## 2. Source Code Repository & Downloadable Attachments
+- **Full Application & AWS Infrastructure Source Code:** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
+
+```bash
+git clone https://github.com/thiennguyenhonggia-umt/umtjudge-aws.git
+cd umtjudge-aws
+```
+
+All exact production templates used in this workshop are also attached below:
 - **CloudFormation IaC Template (14 AWS resources):** [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 - **Docker Compose Production Stack (App + Caddy Auto-SSL):** [docker-compose.aws.yml](/attachments/docker-compose.aws.yml)
 - **1-Click Windows PowerShell Deployment Script:** [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)

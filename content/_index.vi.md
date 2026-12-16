@@ -21,6 +21,7 @@ chapter: false
 ### Liên kết Production & Tài nguyên đính kèm
 - **Tên miền HTTPS chính (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **CDN biên toàn cầu (Amazon CloudFront HTTP/2 & HTTP/3 + AWS Shield Std):** https://di62f176wx93d.cloudfront.net
+- **Mã nguồn dự án (GitHub Repository):** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
 - **Tải tệp nguồn hạ tầng:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 
 ### Nội dung báo cáo

@@ -12,6 +12,7 @@
 
 - **Workshop Website (English):** https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/
 - **Workshop Website (Tiếng Việt):** https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/vi/
+- **Application Source Code (GitHub):** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
 - **Live AWS Production (HTTPS Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3 + AWS Shield Std):** https://di62f176wx93d.cloudfront.net
 

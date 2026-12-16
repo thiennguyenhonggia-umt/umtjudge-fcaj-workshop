@@ -21,6 +21,7 @@ chapter: false
 ### Live Production & Architecture Links
 - **Primary HTTPS Domain (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3 + AWS Shield Std):** https://di62f176wx93d.cloudfront.net
+- **Source Code Repository (GitHub):** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
 - **Download Architecture Source:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 
 ### Report Contents

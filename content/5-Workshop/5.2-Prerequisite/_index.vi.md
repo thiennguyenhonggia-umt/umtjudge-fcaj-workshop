@@ -11,8 +11,15 @@ pre: " <b> 5.2. </b> "
 - Một cặp khóa **EC2 Key Pair** tạo sẵn tại ap-southeast-1 (ví dụ: umtjudge-key.pem).
 - Máy cá nhân có sẵn **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (hoặc Bash), **Git** và **tar**.
 
-## 2. Tệp cấu hình đính kèm của Workshop
-Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Production:
+## 2. Mã nguồn dự án & Tệp cấu hình đính kèm
+- **Kho mã nguồn đầy đủ (Ứng dụng + CloudFormation/Docker AWS):** https://github.com/thiennguyenhonggia-umt/umtjudge-aws
+
+```bash
+git clone https://github.com/thiennguyenhonggia-umt/umtjudge-aws.git
+cd umtjudge-aws
+```
+
+Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Production cũng được đính kèm trực tiếp bên dưới:
 - **Template CloudFormation IaC (14 tài nguyên AWS):** [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 - **Cấu hình Docker Compose (App + Caddy Auto-SSL):** [docker-compose.aws.yml](/attachments/docker-compose.aws.yml)
 - **Script triển khai 1 lệnh PowerShell:** [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
