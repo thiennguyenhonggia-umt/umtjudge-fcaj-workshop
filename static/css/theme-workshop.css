@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
   --MAIN-TEXT-color: #323235; /* Color of text by default */
   --MAIN-TITLES-TEXT-color: #778ba5; /* Color of titles h2-h3-h4-h5 */
@@ -168,9 +170,27 @@ div.notices p:first-child:before {
   left: 10px;
 }
 
+body,
+#sidebar,
+p,
+li,
+td,
+th,
+blockquote,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+#chapter h1,
+#chapter h3 {
+  font-family: "Inter", "Work Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
 body {
   color: var(--MAIN-TEXT-color) !important;
-  font-family: "Amazon Ember", "Work Sans", sans-serif;
   text-align: left;
 }
 
@@ -180,7 +200,6 @@ h3,
 h4,
 h5 {
   color: var(--MAIN-TITLES-TEXT-color) !important;
-  font-family: "Amazon Ember", "Montserrat", sans-serif;
 }
 
 .ui-state-default,
@@ -225,4 +244,29 @@ pre {
 div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
+}
+
+:not(pre) > code {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  color: inherit !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  white-space: normal !important;
+  font-weight: 500;
+}
+
+:not(pre) > code + span.copy-to-clipboard,
+code + .copy-to-clipboard {
+  display: none !important;
+}
+
+pre code,
+pre code * {
+  font-family: "Consolas", "Menlo", "Monaco", monospace !important;
+}
+
+pre .copy-to-clipboard {
+  display: inline-block !important;
 }

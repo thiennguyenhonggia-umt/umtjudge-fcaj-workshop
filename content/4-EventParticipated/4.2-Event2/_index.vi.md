@@ -25,7 +25,7 @@ Sau khi nhận email xác nhận, mình có mặt từ sáng sớm theo khung gi
 
 ### Ảnh Check-in & Minh Chứng Tham Dự
 
-#### 1. Ảnh Check-in cá nhân cùng thẻ tên sự kiện (`Ng Hong G Thien`)
+#### 1. Ảnh Check-in cá nhân cùng thẻ tên sự kiện (Ng Hong G Thien)
 ![Ảnh check-in cá nhân cùng thẻ đeo AWS Cloud and AI Day](/images/4-EventParticipated/event2-checkin-badge.jpg)
 
 #### 2. Khu vực làm thủ tục check-in tại Văn phòng AWS (Tầng 26)
@@ -37,5 +37,5 @@ Sau khi nhận email xác nhận, mình có mặt từ sáng sớm theo khung gi
 #### 4. Phiên bế mạc & Giao lưu hỏi đáp cuối sự kiện
 ![Phiên bế mạc và giao lưu hỏi đáp tại sự kiện AWS Cloud and AI Day Watch Party](/images/4-EventParticipated/event2-closing-qa.jpg)
 
-#### 5. Email xác nhận duyệt đăng ký chính thức từ AWS (`29/09/2026`)
+#### 5. Email xác nhận duyệt đăng ký chính thức từ AWS (29/09/2026)
 ![Email xác nhận đăng ký thành công AWS Cloud and AI Day Hanoi Watch Party HCMC](/images/4-EventParticipated/event2-registration-email.jpg)

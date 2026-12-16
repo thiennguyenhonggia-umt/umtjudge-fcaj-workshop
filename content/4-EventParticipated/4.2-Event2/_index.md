@@ -25,7 +25,7 @@ Since the confirmation email cleared me for the 8:00 AM - 5:00 PM schedule, I go
 
 ### Check-in & Event Proof Photos
 
-#### 1. Personal Check-in with AWS Event Badge (`Ng Hong G Thien`)
+#### 1. Personal Check-in with AWS Event Badge (Ng Hong G Thien)
 ![Personal check-in with handwritten AWS Cloud and AI Day badge](/images/4-EventParticipated/event2-checkin-badge.jpg)
 
 #### 2. Registration Queue & AWS Vietnam Lounge Area (26th Floor)
@@ -37,5 +37,5 @@ Since the confirmation email cleared me for the 8:00 AM - 5:00 PM schedule, I go
 #### 4. Closing Session & Community Q&A
 ![Closing session and Q&A at AWS Cloud and AI Day Watch Party HCMC](/images/4-EventParticipated/event2-closing-qa.jpg)
 
-#### 5. Official AWS Registration Approval Email (`Tuesday, September 29, 2026`)
+#### 5. Official AWS Registration Approval Email (Tuesday, September 29, 2026)
 ![Official AWS Cloud and AI Day Hanoi Watch Party HCMC approval email](/images/4-EventParticipated/event2-registration-email.jpg)
