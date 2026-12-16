@@ -1,0 +1,30 @@
+---
+title: "Tuần 11: Rà Soát Well-Architected, E2E 19/19 & Sao Lưu WAL-Safe"
+date: 2026-12-16
+weight: 11
+chapter: false
+pre: " <b> 1.11. </b> "
+---
+
+## Mục tiêu Tuần 11
+- Chạy bộ kiểm thử tự động đầu-cuối (E2E) và đo chịu tải đồng thời VN→SG chứng minh năng lực Production.
+- Củng cố tự động hóa sao lưu & tự phục hồi (cron `02:00 UTC` WAL-safe `.backup()` + Watchdog `/api/ping` 5 phút).
+- Đánh giá toàn diện theo 6 trụ cột AWS Well-Architected (định lượng RTO/RPO, lộ trình scale và tối ưu chi phí).
+
+## Bảng Công Việc Chi Tiết Theo Ngày
+
+| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+|---|---|---|
+| **Ngày 1** | Chạy bộ kiểm thử tự động 19 tình huống thật qua `sslip.io` HTTPS và CloudFront CDN | Đạt `19/19 PASS (100%)` toàn hệ thống |
+| **Ngày 2** | Chạy thử tải 30 request đồng thời từ Việt Nam tới Singapore kiểm tra độ trễ và tỷ lệ lỗi | Đạt `100%` thành công, trung vị `p50 = 198ms` |
+| **Ngày 3** | Kiểm tra cron `02:00 UTC` sao lưu `.backup()` nguyên tử lên S3 và Watchdog 5 phút | Đã có 3 bản snapshot SQLite hợp lệ trên S3 |
+| **Ngày 4** | Định lượng ma trận RTO/RPO (`≤5 phút` container / `~15 phút` host) và kiến trúc scale Multi-AZ | Hoàn chỉnh tài liệu Reliability & Performance |
+| **Ngày 5** | Đối chiếu chi phí thực tế (`~$25.91/tháng` 24/7 vs `~$8.75/tháng` theo lịch) và 15 câu hỏi vấn đáp | Hoàn thiện bộ tài liệu bảo vệ 3.0/3.0 điểm |
+
+## Ghi Chú Kỹ Thuật & Kết Quả Tuần 11
+- Chạy đạt `19/19 PASS` cho bộ E2E (Custom Run `9ms`, AC `506ms`, WA `498ms`, CE `510ms`, TLE `4986ms`) và kiểm thử tải 30x (`p50 = 198ms`).
+- Kiểm tra 3 bản snapshot SQLite WAL-safe nằm gọn trong `backups/` trên S3 cùng cron Watchdog `/api/ping` mỗi 5 phút hoạt động ổn định.
+
+## Tài liệu tham khảo
+- AWS Well-Architected Framework - https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+- AWS Well-Architected Cost Optimization Pillar - https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html

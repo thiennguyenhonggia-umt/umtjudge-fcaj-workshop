@@ -1,0 +1,82 @@
+baseURL = "/"
+relativeURLs = true
+canonifyURLs = false
+defaultContentLanguage = "en"
+
+theme = "hugo-theme-learn"
+
+[outputs]
+home = [ "HTML", "RSS", "JSON" ]
+
+[params]
+  themeVariant = "workshop"
+  editURL = ""
+  description = "UMTJudge - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS (First Cloud AI Journey Internship Report & Workshop)"
+  author = "Nguyễn Hồng Gia Thiên (MSSV: 2605700265 - thien.2605700265@st.umt.edu.vn)"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+
+[Languages]
+[Languages.en]
+title = "Internship Report - UMTJudge AWS"
+weight = 1
+label = "English"
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fas fa-globe'></i> Live Production (HTTPS)"
+identifier = "UMTJudge HTTPS"
+url = "https://umtjudge.13-229-194-139.sslip.io"
+weight = 10
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fas fa-bolt'></i> CloudFront Edge CDN"
+identifier = "UMTJudge CloudFront"
+url = "https://di62f176wx93d.cloudfront.net"
+weight = 15
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 25
+
+[Languages.vi]
+title = "Báo cáo thực tập - UMTJudge AWS"
+weight = 2
+label = "Tiếng Việt"
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fas fa-globe'></i> Live Production (HTTPS)"
+identifier = "UMTJudge HTTPS"
+url = "https://umtjudge.13-229-194-139.sslip.io"
+weight = 10
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fas fa-bolt'></i> CloudFront Edge CDN"
+identifier = "UMTJudge CloudFront"
+url = "https://di62f176wx93d.cloudfront.net"
+weight = 15
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 25
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

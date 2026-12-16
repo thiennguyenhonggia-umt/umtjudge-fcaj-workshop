@@ -1,0 +1,396 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  UMTJudge (Manager_Student Rust/C++ Sandbox Judge) - Multi-Service AWS Production Stack
+  (EC2 + EBS + VPC/SG/EIP + IAM + S3 Backups + CloudWatch Logs/Alarms + SNS + SSM + ECR + CloudFront HTTPS CDN)
+
+Parameters:
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: Ten EC2 Key Pair (.pem) da tao truoc trong AWS Console de ket noi SSH.
+
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues:
+      - t3.micro
+      - t3.small
+      - t3.medium
+      - t3.large
+    Description: Cau hinh EC2 (Khuyen nghi t3.small 2vCPU/2GB RAM cho Node.js + g++ + Socket.IO).
+
+  VolumeSizeGB:
+    Type: Number
+    Default: 30
+    MinValue: 20
+    MaxValue: 200
+    Description: Dung luong o cung EBS gp3 (GB) luu SQLite, testcases, uploads va Docker images.
+
+  SSHAllowedCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: Dai IP duoc phep SSH cong 22 (Khuyen nghi doi thanh <IP-cua-ban>/32 sau khi cai xong).
+
+  LatestUbuntu2404Ami:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+    Description: Tu dong lay AMI Ubuntu 24.04 LTS moi nhat tai bat ky AWS Region nao.
+
+Resources:
+  # 1. IAM Role & Instance Profile (Least-privilege access to S3, CloudWatch, SSM, ECR)
+  UMTJudgeEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${AWS::StackName}-ec2-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: UMTJudgeBackupAndObservabilityPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:ListBucket
+                  - s3:DeleteObject
+                Resource:
+                  - !GetAtt UMTJudgeBackupBucket.Arn
+                  - !Sub '${UMTJudgeBackupBucket.Arn}/*'
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                  - logs:DescribeLogStreams
+                  - logs:DescribeLogGroups
+                Resource:
+                  - !GetAtt UMTJudgeAppLogGroup.Arn
+                  - !Sub '${UMTJudgeAppLogGroup.Arn}:*'
+              - Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                  - ssm:GetParameters
+                  - ssm:PutParameter
+                Resource:
+                  - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/umtjudge/*'
+              - Effect: Allow
+                Action:
+                  - ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:BatchGetImage
+                  - ecr:PutImage
+                  - ecr:InitiateLayerUpload
+                  - ecr:UploadLayerPart
+                  - ecr:CompleteLayerUpload
+                Resource: !GetAtt UMTJudgeECRRepo.Arn
+
+  UMTJudgeInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: !Sub '${AWS::StackName}-ec2-profile'
+      Roles:
+        - !Ref UMTJudgeEC2Role
+
+  # 2. Amazon S3 — Encrypted, Versioned Off-Host Backup Bucket (SQLite + Testcases + Uploads)
+  UMTJudgeBackupBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub 'umtjudge-backups-${AWS::AccountId}-${AWS::Region}'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireOldBackupsAfter30Days
+            Status: Enabled
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 14
+      Tags:
+        - Key: Application
+          Value: UMTJudge
+
+  # 3. Amazon ECR — Private Container Image Registry
+  UMTJudgeECRRepo:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: umtjudge-app
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"Keep last 5 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":5},"action":{"type":"expire"}}]}
+      Tags:
+        - Key: Application
+          Value: UMTJudge
+
+  # 4. Amazon CloudWatch Log Group (14-day retention)
+  UMTJudgeAppLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /umtjudge/prod/app
+      RetentionInDays: 14
+
+  # 5. Amazon SNS Alert Topic
+  UMTJudgeAlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub '${AWS::StackName}-alerts'
+      DisplayName: UMTJudge AWS Alerts
+
+  # 6. VPC Security Group (Ports 22, 80, 443, 4000)
+  UMTJudgeSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security Group cho may chu UMTJudge (HTTP 80, HTTPS 443, App 4000, SSH 22)
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref SSHAllowedCidr
+          Description: SSH quan tri tu xa
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: HTTP Reverse Proxy (Caddy)
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS SSL (Caddy Lets Encrypt khi gan ten mien)
+        - IpProtocol: tcp
+          FromPort: 4000
+          ToPort: 4000
+          CidrIp: 0.0.0.0/0
+          Description: UMTJudge Backend & Socket.IO truc tiep (tuy chon)
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-sg'
+
+  # 7. Amazon EC2 Instance + Encrypted EBS gp3 + IAM Instance Profile
+  UMTJudgeInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestUbuntu2404Ami
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      IamInstanceProfile: !Ref UMTJudgeInstanceProfile
+      SecurityGroupIds:
+        - !Ref UMTJudgeSecurityGroup
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: !Ref VolumeSizeGB
+            VolumeType: gp3
+            DeleteOnTermination: false
+            Encrypted: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-ec2'
+        - Key: Application
+          Value: UMTJudge
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+
+          # 1. Tao 2GB Swap de bien dich g++ & npm build khong bao gio bi thieu RAM tren t3.small
+          if [ ! -f /swapfile ]; then
+            fallocate -l 2G /swapfile
+            chmod 600 /swapfile
+            mkswap /swapfile
+            swapon /swapfile
+            echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          fi
+
+          # 2. Cai dat Docker Engine + Docker Compose plugin chinh thuc
+          apt-get update
+          apt-get install -y ca-certificates curl gnupg tar unzip
+          install -m 0755 -d /etc/apt/keyrings
+          curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+          chmod a+r /etc/apt/keyrings/docker.gpg
+          echo \
+            "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+            $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+            tee /etc/apt/sources.list.d/docker.list > /dev/null
+          apt-get update
+          apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+          usermod -aG docker ubuntu
+          systemctl enable --now docker
+
+          # 3. Chuan bi thu muc trien khai /opt/umtjudge
+          mkdir -p /opt/umtjudge/data/backups /opt/umtjudge/storage/testcases /opt/umtjudge/uploads/pdfs /opt/umtjudge/uploads/statements
+          chown -R ubuntu:ubuntu /opt/umtjudge
+
+          # 4. Tao cron sao luu SQLite tu dong moi ngay luc 02:00 sang (giu 14 ban gan nhat)
+          cat << 'CRON' > /etc/cron.d/umtjudge-sqlite-backup
+          0 2 * * * ubuntu [ -f /opt/umtjudge/data/schooljudge.db ] && cp /opt/umtjudge/data/schooljudge.db /opt/umtjudge/data/backups/schooljudge_$(date +\%Y\%m\%d_\%H\%M).db && ls -1t /opt/umtjudge/data/backups/schooljudge_*.db | tail -n +15 | xargs -r rm -f
+          CRON
+          chmod 644 /etc/cron.d/umtjudge-sqlite-backup
+
+          echo "UMTJUDGE_EC2_READY" > /opt/umtjudge/.ec2_bootstrap_done
+
+  # 8. Elastic IP (Static IPv4)
+  UMTJudgeEIP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref UMTJudgeInstance
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-eip'
+
+  # 9. AWS Systems Manager (SSM) Parameter Store — Centralized Configuration
+  UMTJudgeConfigParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /umtjudge/prod/backup-bucket
+      Type: String
+      Value: !Ref UMTJudgeBackupBucket
+      Description: Ten S3 Bucket sao luu tu dong cho UMTJudge Production
+
+  UMTJudgeRegionParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /umtjudge/prod/public-ip
+      Type: String
+      Value: !Ref UMTJudgeEIP
+      Description: Elastic IP cong khai cua UMTJudge EC2
+
+  # 10. Amazon CloudWatch Alarms -> Amazon SNS
+  UMTJudgeHighCPUAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-HighCPU'
+      AlarmDescription: Canh bao khi CPU EC2 UMTJudge vuot qua 80% trong 5 phut lien tiep
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref UMTJudgeInstance
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 80
+      ComparisonOperator: GreaterThanThreshold
+      AlarmActions:
+        - !Ref UMTJudgeAlertTopic
+
+  UMTJudgeStatusCheckAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-StatusCheckFailed'
+      AlarmDescription: Canh bao khi EC2 UMTJudge bi loi phan cung hoac he dieu hanh
+      Namespace: AWS/EC2
+      MetricName: StatusCheckFailed
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref UMTJudgeInstance
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 2
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      AlarmActions:
+        - !Ref UMTJudgeAlertTopic
+
+  # 11. Amazon CloudFront — Global Edge HTTPS CDN + AWS Shield Standard
+  UMTJudgeCloudFront:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: UMTJudge Global Edge HTTPS CDN (Origin EC2 ap-southeast-1)
+        Enabled: true
+        HttpVersion: http2and3
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: UMTJudgeEC2Origin
+            DomainName: !GetAtt UMTJudgeInstance.PublicDnsName
+            CustomOriginConfig:
+              HTTPPort: 4000
+              HTTPSPort: 443
+              OriginProtocolPolicy: http-only
+              OriginKeepaliveTimeout: 60
+              OriginReadTimeout: 60
+        DefaultCacheBehavior:
+          TargetOriginId: UMTJudgeEC2Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+            - PUT
+            - POST
+            - PATCH
+            - DELETE
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          # CachingDisabled + AllViewer so dynamic API, Auth headers & Socket.IO WebSockets pass straight through!
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3
+      Tags:
+        - Key: Application
+          Value: UMTJudge
+
+Outputs:
+  PublicIP:
+    Description: Dia chi IP tinh (Elastic IP) cua may chu UMTJudge tren AWS
+    Value: !Ref UMTJudgeEIP
+
+  CloudFrontHTTPSUrl:
+    Description: Ten mien HTTPS toan cau qua Amazon CloudFront (SSL mien phi + AWS Shield)
+    Value: !Sub 'https://${UMTJudgeCloudFront.DomainName}'
+
+  WebURL:
+    Description: Duong dan truy cap UMTJudge qua cong 80 (HTTP)
+    Value: !Sub 'http://${UMTJudgeEIP}'
+
+  DirectPortURL:
+    Description: Duong dan truc tiep cong 4000 (ho tro ket noi tu App Desktop .exe)
+    Value: !Sub 'http://${UMTJudgeEIP}:4000'
+
+  S3BackupBucket:
+    Description: Amazon S3 Bucket luu tru ban sao luu SQLite & Testcases ma hoa AES-256
+    Value: !Ref UMTJudgeBackupBucket
+
+  ECRRepositoryUri:
+    Description: Amazon ECR Private Registry URI
+    Value: !GetAtt UMTJudgeECRRepo.RepositoryUri
+
+  CloudWatchLogGroup:
+    Description: Amazon CloudWatch Log Group cua UMTJudge
+    Value: !Ref UMTJudgeAppLogGroup
+
+  SNSTopicArn:
+    Description: Amazon SNS Topic nhan canh bao CloudWatch
+    Value: !Ref UMTJudgeAlertTopic
+
+  SSHCommand:
+    Description: Lenh SSH vao may chu EC2
+    Value: !Sub 'ssh -i <duong-dan-key.pem> ubuntu@${UMTJudgeEIP}'
+
+  PowerShellDeployCommand:
+    Description: Lenh 1-click tren Windows PowerShell de day code + du lieu SQLite len AWS
+    Value: !Sub '.\deploy\aws\deploy-to-ec2.ps1 -HostIp ${UMTJudgeEIP} -KeyPath <duong-dan-key.pem>'

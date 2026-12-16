@@ -1,0 +1,68 @@
+# ==============================================================================
+# UMTJudge — AWS EC2 Production Stack (SQLite + C++17 Judge + Caddy Reverse Proxy)
+# ==============================================================================
+# Usage on EC2:
+#   docker compose -f deploy/aws/docker-compose.aws.yml up -d --build
+#
+# By default, serves HTTP on port 80 (works immediately via EC2 Public IP).
+# To enable automatic Let's Encrypt HTTPS later, set in .env:
+#   APP_SITE_ADDRESS=judge.yourdomain.com
+# and run: docker compose -f deploy/aws/docker-compose.aws.yml up -d caddy
+# ==============================================================================
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        INSTALL_LIBREOFFICE: ${INSTALL_LIBREOFFICE:-false}
+    container_name: umtjudge_app
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - SCHOOLJUDGE_DB_MODE=${SCHOOLJUDGE_DB_MODE:-sqlite}
+      - APP_DOMAIN=${APP_DOMAIN:-}
+      - APP_URL=${APP_URL:-}
+    volumes:
+      - ../../data:/app/data
+      - ../../storage:/app/storage
+      - ../../uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4000/api/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: umtjudge_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: ["caddy", "reverse-proxy", "--from", "${APP_SITE_ADDRESS:-:80}", "--to", "app:4000"]
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  caddy_data:
+  caddy_config:

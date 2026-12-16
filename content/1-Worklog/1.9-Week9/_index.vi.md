@@ -1,0 +1,30 @@
+---
+title: "Tuần 9: Di Chuyển Dữ Liệu & Đồng Bộ Testcase Local ↔ AWS ↔ S3"
+date: 2026-12-16
+weight: 9
+chapter: false
+pre: " <b> 1.9. </b> "
+---
+
+## Mục tiêu Tuần 9
+- Tìm và sửa triệt để lỗi khác biệt dấu phân cách đường dẫn Windows/Linux khiến testcase bị `(Trống)`.
+- Ngăn ngừa lỗi `SQLITE_CORRUPT` khi chuyển SQLite bằng `wal_checkpoint(TRUNCATE)` và dọn tệp `-wal`/`-shm` cũ.
+- Đạt đồng bộ dữ liệu 100% giữa máy Local, EC2 EBS `gp3` và kho sao lưu Amazon S3.
+
+## Bảng Công Việc Chi Tiết Theo Ngày
+
+| Ngày | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
+|---|---|---|
+| **Ngày 1** | Truy vết lỗi `(Trống)` khi xem testcase trên AWS; phát hiện đường dẫn `\` Windows trong DB | Xác định đúng nguyên nhân gốc tại `problems.cjs` |
+| **Ngày 2** | Vá hàm `resolveTestcasePath` & `setProblemTestCases` trong `problems.cjs` chuẩn hóa `\` → `/` | Sửa triệt để lỗi đọc testcase đa nền tảng |
+| **Ngày 3** | Khắc phục lỗi `EPIPE` khi chạy `g++` sinh output chuẩn và bổ sung đủ test cho Topic-6 & Roadmap | Hoàn tất `225/248` bài tập có `1,475` testcases |
+| **Ngày 4** | Bổ sung checkpoint SQLite sạch và xóa `-wal`/`-shm` thừa trong `deploy-to-ec2.ps1` | Truyền tải DB giữa Windows và Linux an toàn tuyệt đối |
+| **Ngày 5** | Đồng bộ đủ `2,969` file `.inp/.out` lên EC2 và S3; đối chiếu `35u / 248p / 21c / 189s` | Xác nhận đồng bộ 100% Local ↔ EC2 ↔ S3 |
+
+## Ghi Chú Kỹ Thuật & Kết Quả Tuần 9
+- Tìm ra nguyên nhân lỗi testcase hiển thị `(Trống)` trên Linux là dấu `\` của Windows trong DB và chuẩn hóa `\` -> `/` tại `problems.cjs`.
+- Dùng file descriptor stdin cho trình sinh output `PS6_ON_2` để hết lỗi `EPIPE`, đồng thời checkpoint WAL và xóa `-wal`/`-shm` trước khi sync lên AWS.
+
+## Tài liệu tham khảo
+- SQLite Write-Ahead Logging - https://www.sqlite.org/wal.html
+- better-sqlite3 Online Backup API - https://github.com/WiseLibs/better-sqlite3/blob/master/docs/api.md#backupdestination-options---promise

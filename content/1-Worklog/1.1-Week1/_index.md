@@ -1,0 +1,31 @@
+---
+title: "Week 1: AWS Foundations, IAM & Billing Controls"
+date: 2026-12-16
+weight: 1
+chapter: false
+pre: " <b> 1.1. </b> "
+---
+
+## Week 1 Objectives
+- Understand AWS Global Infrastructure and select `ap-southeast-1` (Singapore) for minimal latency from Vietnam.
+- Configure account security baseline: Root MFA, least-privilege IAM concepts, zero static keys policy.
+- Establish cost awareness using AWS Free Tier limits and AWS Pricing Calculator.
+
+## Daily Tasks & Hands-On Activities
+
+| Day | Task & Hands-On Activities | Deliverables / Verification |
+|---|---|---|
+| **Day 1** | Study AWS Regions, Availability Zones, Shared Responsibility Model & UMTJudge latency targets | Latency benchmark target defined (~35–50ms VN→SG) |
+| **Day 2** | Enable MFA, review IAM Users vs Roles, and study EC2 Instance Profiles + IMDSv2 | Security rulebook: zero static AWS keys on server |
+| **Day 3** | Audit UMTJudge workloads (Node 22 + Express 5 + React 19 + Socket.IO + g++12.2) & resource needs | Workload sizing spec: burstable 2 vCPU / 2 GB RAM |
+| **Day 4** | Analyze Always Free Tier coverage across CloudFront, CloudWatch, SNS, SSM, IAM, CloudFormation, Shield | 7 of 12 planned AWS services mapped to $0/mo |
+| **Day 5** | Build initial monthly budget model (`~$25.91/mo` 24/7 vs `~$8.75/mo` scheduled) & review Week 1 notes | Initial cost sheet + Week 1 lab summary verified |
+
+## Key Week 1 Notes & Outcomes
+- Selected `ap-southeast-1` (Singapore) after comparing VN-to-AWS round-trip latency against Tokyo and US regions.
+- Confirmed 7 planned services fit inside Always Free Tier limits, leaving only `t3.small`, 30 GB `gp3`, and 1 Elastic IP billable (~$25.91/mo 24/7).
+
+## References
+- AWS Global Infrastructure - https://aws.amazon.com/about-aws/global-infrastructure/
+- IAM Best Practices - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+- AWS Pricing Calculator - https://calculator.aws/
