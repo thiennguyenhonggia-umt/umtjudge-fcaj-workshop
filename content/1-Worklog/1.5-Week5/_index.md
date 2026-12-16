@@ -1,6 +1,6 @@
 ---
 title: "Week 5: Docker Multi-Stage Build & Amazon ECR Private Registry"
-date: 2026-12-16
+date: 2026-11-13
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "

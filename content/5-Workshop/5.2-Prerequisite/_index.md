@@ -1,6 +1,6 @@
 ---
 title: "Prerequisites"
-date: 2026-12-16
+date: 2026-12-11
 weight: 2
 chapter: false
 pre: " <b> 5.2. </b> "

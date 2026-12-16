@@ -1,6 +1,6 @@
 ---
 title: "Tuần 5: Đóng Gói Docker Multi-Stage & Kho Chứa Amazon ECR"
-date: 2026-12-16
+date: 2026-11-13
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "

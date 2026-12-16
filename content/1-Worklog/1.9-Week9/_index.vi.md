@@ -1,6 +1,6 @@
 ---
 title: "Tuần 9: Di Chuyển Dữ Liệu & Đồng Bộ Testcase Local ↔ AWS ↔ S3"
-date: 2026-12-16
+date: 2026-12-02
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "

@@ -1,6 +1,6 @@
 ---
 title: "Tuần 3: Amazon EC2, EBS gp3 Mã Hóa & Quản Trị Linux"
-date: 2026-12-16
+date: 2026-11-04
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "

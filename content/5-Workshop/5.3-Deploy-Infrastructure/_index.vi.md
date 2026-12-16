@@ -1,6 +1,6 @@
 ---
 title: "Triển khai Hạ tầng (CloudFormation)"
-date: 2026-12-16
+date: 2026-12-12
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "

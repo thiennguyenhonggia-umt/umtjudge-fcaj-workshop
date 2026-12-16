@@ -1,6 +1,6 @@
 ---
 title: "Tuần 7: Amazon CloudFront, AWS Shield Std & Caddy Auto-SSL"
-date: 2026-12-16
+date: 2026-11-23
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "

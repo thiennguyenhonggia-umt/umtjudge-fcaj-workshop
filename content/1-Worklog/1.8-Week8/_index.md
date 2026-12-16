@@ -1,6 +1,6 @@
 ---
 title: "Week 8: CloudWatch Logs, Alarms, SNS & SSM Parameter Store"
-date: 2026-12-16
+date: 2026-11-27
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "

@@ -1,6 +1,6 @@
 ---
 title: "Tuần 6: Hạ Tầng Bằng Mã Với AWS CloudFormation (IaC)"
-date: 2026-12-16
+date: 2026-11-18
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "

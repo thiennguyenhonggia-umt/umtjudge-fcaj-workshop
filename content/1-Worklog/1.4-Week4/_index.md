@@ -1,6 +1,6 @@
 ---
 title: "Week 4: Amazon S3 Encrypted Backups, Versioning & Lifecycle"
-date: 2026-12-16
+date: 2026-11-09
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "

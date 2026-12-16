@@ -1,6 +1,6 @@
 ---
 title: "Tuần 10: Kiểm Chứng 4 Mục Tiêu Chống Gian Lận Trên AWS"
-date: 2026-12-16
+date: 2026-12-07
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "

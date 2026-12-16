@@ -1,6 +1,6 @@
 ---
 title: "Proposal"
-date: 2026-12-16
+date: 2026-11-09
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "

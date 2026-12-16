@@ -1,6 +1,6 @@
 ---
 title: "Deploy App, ECR, CloudFront & S3"
-date: 2026-12-16
+date: 2026-12-13
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "

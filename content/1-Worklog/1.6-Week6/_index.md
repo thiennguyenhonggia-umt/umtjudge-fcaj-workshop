@@ -1,6 +1,6 @@
 ---
 title: "Week 6: Infrastructure as Code with AWS CloudFormation"
-date: 2026-12-16
+date: 2026-11-18
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "

@@ -1,6 +1,6 @@
 ---
 title: "Tuần 11: Rà Soát Well-Architected, E2E 19/19 & Sao Lưu WAL-Safe"
-date: 2026-12-16
+date: 2026-12-11
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "

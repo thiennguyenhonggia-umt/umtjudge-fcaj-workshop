@@ -1,6 +1,6 @@
 ---
 title: "Week 10: Live Anti-Cheat Forensics Verification (4 Objectives)"
-date: 2026-12-16
+date: 2026-12-07
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "

@@ -1,6 +1,6 @@
 ---
 title: "Tuần 2: Amazon VPC, Security Group & Elastic IP"
-date: 2026-12-16
+date: 2026-10-30
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "

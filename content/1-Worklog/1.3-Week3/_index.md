@@ -1,6 +1,6 @@
 ---
 title: "Week 3: Amazon EC2, Encrypted EBS gp3 & Linux Administration"
-date: 2026-12-16
+date: 2026-11-04
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "

@@ -1,6 +1,6 @@
 ---
 title: "Blogs Posted"
-date: 2026-12-16
+date: 2026-12-15
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "

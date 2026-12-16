@@ -1,6 +1,6 @@
 ---
 title: "Báo cáo thực tập"
-date: 2026-12-16
+date: 2026-10-26
 weight: 1
 chapter: false
 ---
@@ -15,6 +15,7 @@ chapter: false
 - **Trường:** Trường Đại học Quản lý và Công nghệ TP.HCM (UMT)
 - **Ngành:** Công nghệ thông tin
 - **Chương trình thực tập:** AWS First Cloud AI Journey (FCAJ)
+- **Thời gian thực tập:** `26/10/2026 - 16/12/2026`
 - **Đề tài triển khai:** **UMTJudge** - Hệ thống Chấm bài C++17 & Giám sát Chống gian lận Thời gian thực trên AWS (`ap-southeast-1`)
 
 ### Liên kết Production & Tài nguyên đính kèm

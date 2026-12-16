@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2026-12-16
+date: 2026-10-26
 weight: 1
 chapter: false
 ---
@@ -15,6 +15,7 @@ chapter: false
 - **University:** University of Management and Technology Ho Chi Minh City (UMT)
 - **Major:** Information Technology / Computer Science
 - **Program:** AWS First Cloud AI Journey (FCAJ)
+- **Internship Duration:** `26/10/2026 - 16/12/2026`
 - **Project:** **UMTJudge** - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS (`ap-southeast-1`)
 
 ### Live Production & Architecture Links

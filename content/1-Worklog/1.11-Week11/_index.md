@@ -1,6 +1,6 @@
 ---
 title: "Week 11: Well-Architected Review, E2E Suite & Atomic Backups"
-date: 2026-12-16
+date: 2026-12-11
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "

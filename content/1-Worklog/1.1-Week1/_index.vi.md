@@ -1,6 +1,6 @@
 ---
 title: "Tuần 1: Nền tảng AWS, IAM & Kiểm soát chi phí"
-date: 2026-12-16
+date: 2026-10-26
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "

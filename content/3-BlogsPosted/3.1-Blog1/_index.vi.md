@@ -1,6 +1,6 @@
 ---
 title: "Spec2IAM: Neuro-Symbolic IAM Compiler & Z3 SMT"
-date: 2026-12-16
+date: 2026-12-15
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
