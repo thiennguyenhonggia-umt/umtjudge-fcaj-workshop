@@ -18,8 +18,7 @@ pre: " <b> 1.11. </b> "
 | **Ngày 1**<br>08/12/2026 | Chạy bộ kiểm thử tự động 19 tình huống thật qua `sslip.io` HTTPS và CloudFront CDN | Đạt `19/19 PASS (100%)` toàn hệ thống |
 | **Ngày 2**<br>09/12/2026 | Chạy thử tải 30 request đồng thời từ Việt Nam tới Singapore kiểm tra độ trễ và tỷ lệ lỗi | Đạt `100%` thành công, trung vị `p50 = 198ms` |
 | **Ngày 3**<br>10/12/2026 | Kiểm tra cron `02:00 UTC` sao lưu `.backup()` nguyên tử lên S3 và Watchdog 5 phút | Đã có 3 bản snapshot SQLite hợp lệ trên S3 |
-| **Ngày 4**<br>11/12/2026 | Định lượng ma trận RTO/RPO (`≤5 phút` container / `~15 phút` host) và kiến trúc scale Multi-AZ | Hoàn chỉnh tài liệu Reliability & Performance |
-| **Ngày 5**<br>12/12/2026 | Đối chiếu chi phí thực tế (`~$25.91/tháng` 24/7 vs `~$8.75/tháng` theo lịch) và 15 câu hỏi vấn đáp | Hoàn thiện bộ tài liệu bảo vệ 3.0/3.0 điểm |
+| **Ngày 4**<br>11/12/2026 | Định lượng ma trận RTO/RPO (`≤5 phút` container / `~15 phút` host) và kiến trúc scale Multi-AZ; đối chiếu chi phí thực tế (`~$25.91/tháng` 24/7 vs `~$8.75/tháng` theo lịch) và 15 câu hỏi vấn đáp | Hoàn chỉnh tài liệu Reliability & Performance; hoàn thiện bộ tài liệu bảo vệ 3.0/3.0 điểm |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 11
 - Chạy đạt `19/19 PASS` cho bộ E2E (Custom Run `9ms`, AC `506ms`, WA `498ms`, CE `510ms`, TLE `4986ms`) và kiểm thử tải 30x (`p50 = 198ms`).

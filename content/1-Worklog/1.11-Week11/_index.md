@@ -18,8 +18,7 @@ pre: " <b> 1.11. </b> "
 | **Day 1**<br>08/12/2026 | Run 19-case automated E2E suite against `https://umtjudge.13-229-194-139.sslip.io` & CloudFront CDN | `19/19 PASS (100%)` across all endpoints |
 | **Day 2**<br>09/12/2026 | Execute 30× concurrent request stress test (VN → Singapore) measuring latency & error rate | `100%` success rate, median latency `p50 = 198ms` |
 | **Day 3**<br>10/12/2026 | Verify daily `02:00 UTC` atomic `.backup()` cron + `--sse AES256` upload to S3 & 5-min watchdog cron | `3` valid `.db` snapshots verified in S3 `backups/` |
-| **Day 4**<br>11/12/2026 | Quantify RTO/RPO matrix (`≤5 min` container / `~15 min` host rebuild) and Multi-AZ scale-out path | Full Reliability & Performance Efficiency matrix completed |
-| **Day 5**<br>12/12/2026 | Audit monthly cost (`~$25.91/mo` 24/7 vs `~$8.75/mo` scheduled) & compile 15 oral defense Q&As | Cost Optimization & Well-Architected report finalized |
+| **Day 4**<br>11/12/2026 | Quantify RTO/RPO matrix (`≤5 min` container / `~15 min` host rebuild) and Multi-AZ scale-out path; audit monthly cost (`~$25.91/mo` 24/7 vs `~$8.75/mo` scheduled) & compile 15 oral defense Q&As | Full Reliability & Performance Efficiency matrix completed; cost Optimization & Well-Architected report finalized |
 
 ## Key Week 11 Notes & Outcomes
 - Achieved 19/19 PASS on the E2E suite (Custom Run `9ms`, AC `506ms`, WA `498ms`, CE `510ms`, TLE `4986ms`) and 30x concurrent load test (`p50 = 198ms`).

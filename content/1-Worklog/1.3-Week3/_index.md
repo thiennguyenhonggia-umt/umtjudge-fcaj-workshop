@@ -17,9 +17,8 @@ pre: " <b> 1.3. </b> "
 |---|---|---|
 | **Day 1**<br>04/11/2026 | Benchmark `t3.micro` vs `t3.small` during parallel `g++` & `npm` builds; decide on `t3.small` + 2 GB swap | Zero OOM crashes under compilation burst |
 | **Day 2**<br>05/11/2026 | Compare EBS `gp2` (90 IOPS at 30 GB) vs `gp3` (3,000 IOPS baseline at ~20% lower unit price) | Selected `30 GB gp3` (`Encrypted: true`) |
-| **Day 3**<br>05/11/2026 | Configure `/opt/umtjudge` directory layout and verify EBS `DeleteOnTermination: false` retention safety | Data volume persists across instance termination |
-| **Day 4**<br>06/11/2026 | Install Docker CE, Buildx & Compose plugin cleanly via UserData on Ubuntu 24.04 LTS | Docker daemon enabled and `ubuntu` group configured |
-| **Day 5**<br>07/11/2026 | Verify IMDSv2 token retrieval (`169.254.169.254/latest/api/token`), AZ `ap-southeast-1a`, and disk/RAM utilization | Live telemetry verified (`884Mi/1.9Gi` RAM, `31%` disk) |
+| **Day 3**<br>06/11/2026 | Configure `/opt/umtjudge` directory layout and verify EBS `DeleteOnTermination: false` retention safety | Data volume persists across instance termination |
+| **Day 4**<br>07/11/2026 | Install Docker CE, Buildx & Compose plugin cleanly via UserData on Ubuntu 24.04 LTS; verify IMDSv2 token retrieval (`169.254.169.254/latest/api/token`), AZ `ap-southeast-1a`, and disk/RAM utilization | Docker daemon enabled and `ubuntu` group configured; live telemetry verified (`884Mi/1.9Gi` RAM, `31%` disk) |
 
 ## Key Week 3 Notes & Outcomes
 - Added a 2 GB `/swapfile` on Ubuntu 24.04 LTS after seeing peak RAM spikes during `npm ci` and parallel `g++ 12.2.0` test runs on `t3.small`.

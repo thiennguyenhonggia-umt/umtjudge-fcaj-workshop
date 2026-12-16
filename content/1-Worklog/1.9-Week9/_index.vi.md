@@ -16,10 +16,9 @@ pre: " <b> 1.9. </b> "
 | Ngày / Thời gian | Nội dung công việc & Thực hành | Kết quả / Kiểm chứng |
 |---|---|---|
 | **Ngày 1**<br>30/11/2026 | Truy vết lỗi `(Trống)` khi xem testcase trên AWS; phát hiện đường dẫn `\` Windows trong DB | Xác định đúng nguyên nhân gốc tại `problems.cjs` |
-| **Ngày 2**<br>30/11/2026 | Vá hàm `resolveTestcasePath` & `setProblemTestCases` trong `problems.cjs` chuẩn hóa `\` → `/` | Sửa triệt để lỗi đọc testcase đa nền tảng |
-| **Ngày 3**<br>01/12/2026 | Khắc phục lỗi `EPIPE` khi chạy `g++` sinh output chuẩn và bổ sung đủ test cho Topic-6 & Roadmap | Hoàn tất `225/248` bài tập có `1,475` testcases |
-| **Ngày 4**<br>02/12/2026 | Bổ sung checkpoint SQLite sạch và xóa `-wal`/`-shm` thừa trong `deploy-to-ec2.ps1` | Truyền tải DB giữa Windows và Linux an toàn tuyệt đối |
-| **Ngày 5**<br>03/12/2026 | Đồng bộ đủ `2,969` file `.inp/.out` lên EC2 và S3; đối chiếu `35u / 248p / 21c / 189s` | Xác nhận đồng bộ 100% Local ↔ EC2 ↔ S3 |
+| **Ngày 2**<br>01/12/2026 | Vá hàm `resolveTestcasePath` & `setProblemTestCases` trong `problems.cjs` chuẩn hóa `\` → `/` | Sửa triệt để lỗi đọc testcase đa nền tảng |
+| **Ngày 3**<br>02/12/2026 | Khắc phục lỗi `EPIPE` khi chạy `g++` sinh output chuẩn và bổ sung đủ test cho Topic-6 & Roadmap | Hoàn tất `225/248` bài tập có `1,475` testcases |
+| **Ngày 4**<br>03/12/2026 | Bổ sung checkpoint SQLite sạch và xóa `-wal`/`-shm` thừa trong `deploy-to-ec2.ps1`; đồng bộ đủ `2,969` file `.inp/.out` lên EC2 và S3; đối chiếu `35u / 248p / 21c / 189s` | Truyền tải DB giữa Windows và Linux an toàn tuyệt đối; xác nhận đồng bộ 100% Local ↔ EC2 ↔ S3 |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 9
 - Tìm ra nguyên nhân lỗi testcase hiển thị `(Trống)` trên Linux là dấu `\` của Windows trong DB và chuẩn hóa `\` -> `/` tại `problems.cjs`.

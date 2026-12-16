@@ -18,8 +18,7 @@ pre: " <b> 1.7. </b> "
 | **Day 1**<br>21/11/2026 | Provision CloudFront `E25KKW7LMYN62D` (`PriceClass_200`, `http2and3`, `redirect-to-https`, `Compress: true`) | Global edge endpoint `di62f176wx93d.cloudfront.net` live |
 | **Day 2**<br>22/11/2026 | Bind AWS Managed Policies `CachingDisabled` + `AllViewer` to preserve `Authorization` headers & WSS upgrades | Verified dynamic login & real-time room sync over CDN |
 | **Day 3**<br>23/11/2026 | Configure Caddy automatic HTTPS (`umtjudge.13-229-194-139.sslip.io`) proxying port 443 → `app:4000` | Valid Let's Encrypt TLS 1.3 cert issued in seconds |
-| **Day 4**<br>24/11/2026 | Verify AWS Shield Standard L3/L4 protection active at CloudFront edge & test HTTPS latency (`51ms` / `182ms`) | Both HTTPS endpoints pass `curl -I` TLS checks |
-| **Day 5**<br>24/11/2026 | Document CloudFront Origin HTTPS hardening plan (ACM + Custom Domain + Managed Prefix List closing port 4000) | Security hardening roadmap recorded |
+| **Day 4**<br>24/11/2026 | Verify AWS Shield Standard L3/L4 protection active at CloudFront edge & test HTTPS latency (`51ms` / `182ms`); document CloudFront Origin HTTPS hardening plan (ACM + Custom Domain + Managed Prefix List closing port 4000) | Both HTTPS endpoints pass `curl -I` TLS checks; security hardening roadmap recorded |
 
 ## Key Week 7 Notes & Outcomes
 - Picked CloudFront managed policies `CachingDisabled` + `AllViewer` so Bearer auth headers, judge results, and Socket.IO WebSockets never hit stale edge caches.

@@ -17,9 +17,8 @@ pre: " <b> 1.3. </b> "
 |---|---|---|
 | **Ngày 1**<br>04/11/2026 | So sánh `t3.micro` và `t3.small` khi biên dịch `g++`; chốt `t3.small` + 2 GB Swap | Loại bỏ hoàn toàn lỗi thiếu RAM (OOM) |
 | **Ngày 2**<br>05/11/2026 | Đối chiếu `gp2` (90 IOPS ở 30 GB) với `gp3` (3,000 IOPS cố định, giá rẻ hơn ~20%) | Chọn `30 GB EBS gp3` bật mã hóa AES-256 |
-| **Ngày 3**<br>05/11/2026 | Tạo cấu trúc `/opt/umtjudge` và cấu hình `DeleteOnTermination: false` | Bảo vệ dữ liệu không mất khi terminate EC2 |
-| **Ngày 4**<br>06/11/2026 | Tự động cài đặt Docker Engine & Compose Plugin bằng UserData trên Ubuntu 24.04 | Docker chạy ổn định ngay khi khởi động |
-| **Ngày 5**<br>07/11/2026 | Kiểm chứng lấy token IMDSv2, xác nhận AZ `ap-southeast-1a`, RAM (`884Mi/1.9Gi`) và đĩa (`31%`) | Xác minh máy chủ sẵn sàng cho Docker workload |
+| **Ngày 3**<br>06/11/2026 | Tạo cấu trúc `/opt/umtjudge` và cấu hình `DeleteOnTermination: false` | Bảo vệ dữ liệu không mất khi terminate EC2 |
+| **Ngày 4**<br>07/11/2026 | Tự động cài đặt Docker Engine & Compose Plugin bằng UserData trên Ubuntu 24.04; kiểm chứng lấy token IMDSv2, xác nhận AZ `ap-southeast-1a`, RAM (`884Mi/1.9Gi`) và đĩa (`31%`) | Docker chạy ổn định ngay khi khởi động; xác minh máy chủ sẵn sàng cho Docker workload |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 3
 - Bổ sung `/swapfile` 2 GB trên Ubuntu 24.04 LTS để tránh thiếu RAM khi chạy `npm ci` và biên dịch `g++ 12.2.0` trên `t3.small`.

@@ -1,6 +1,6 @@
 ---
 title: "Week 5: Docker Multi-Stage Build & Amazon ECR Private Registry"
-date: 2026-11-12
+date: 2026-11-13
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
@@ -15,11 +15,10 @@ pre: " <b> 1.5. </b> "
 
 | Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1**<br>12/11/2026 | Fix `Dockerfile` Stage 1 (`vite.config.*` copy & `--ignore-scripts`) and Stage 2 native `better-sqlite3` build | Multi-stage build passes cleanly on Ubuntu 24.04 |
-| **Day 2**<br>13/11/2026 | Configure `docker-compose.aws.yml` with `umtjudge_app` (:4000) and lightweight `caddy:2-alpine` (~12 MB) | Compose stack passes HTTP `/api/ping` healthcheck |
-| **Day 3**<br>14/11/2026 | Create Amazon ECR repo `umtjudge-app` with `ScanOnPush: true` and `Keep last 5 images` lifecycle policy | Private registry provisioned with bounded cost (~$0.10/mo) |
-| **Day 4**<br>15/11/2026 | Authenticate Docker using IAM Role (`aws ecr get-login-password`) and push `1.9.0` & `latest` | Images pushed & scanned cleanly in ECR Console |
-| **Day 5**<br>16/11/2026 | Document container rollback procedure using previous ECR version digests | Tested instant version switch runbook |
+| **Day 1**<br>13/11/2026 | Fix `Dockerfile` Stage 1 (`vite.config.*` copy & `--ignore-scripts`) and Stage 2 native `better-sqlite3` build | Multi-stage build passes cleanly on Ubuntu 24.04 |
+| **Day 2**<br>14/11/2026 | Configure `docker-compose.aws.yml` with `umtjudge_app` (:4000) and lightweight `caddy:2-alpine` (~12 MB) | Compose stack passes HTTP `/api/ping` healthcheck |
+| **Day 3**<br>15/11/2026 | Create Amazon ECR repo `umtjudge-app` with `ScanOnPush: true` and `Keep last 5 images` lifecycle policy | Private registry provisioned with bounded cost (~$0.10/mo) |
+| **Day 4**<br>16/11/2026 | Authenticate Docker using IAM Role (`aws ecr get-login-password`) and push `1.9.0` & `latest`; document container rollback procedure using previous ECR version digests | Images pushed & scanned cleanly in ECR Console; tested instant version switch runbook |
 
 ## Key Week 5 Notes & Outcomes
 - Fixed `Dockerfile` Stage 1 build failures by changing `vite.config.ts` to `vite.config.*` (`vite.config.mjs`) and skipping native rebuilds in Stage 1 via `--ignore-scripts`.

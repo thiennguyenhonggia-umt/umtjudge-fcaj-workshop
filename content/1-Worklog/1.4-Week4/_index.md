@@ -19,7 +19,7 @@ pre: " <b> 1.4. </b> "
 | **Day 2**<br>09/11/2026 | Enable Server-Side Encryption (`AES256`) and all 4 `PublicAccessBlockConfiguration` flags | Zero public bucket/object exposure verified |
 | **Day 3**<br>10/11/2026 | Configure Versioning + Lifecycle rules (`ExpirationInDays: 30`, `NoncurrentDays: 14`) | Bounded S3 storage growth (<$0.01/mo) |
 | **Day 4**<br>11/11/2026 | Build IAM inline policy scoping S3 access exclusively to the exact backup bucket ARN | Least-privilege S3 write/sync permissions applied |
-| **Day 5**<br>11/11/2026 | Test manual S3 sync (`storage/testcases/` + `uploads/`) and verify encrypted object metadata | 2,969 testcase files backed up cleanly with AES-256 |
+| **Day 5**<br>12/11/2026 | Test manual S3 sync (`storage/testcases/` + `uploads/`) and verify encrypted object metadata | 2,969 testcase files backed up cleanly with AES-256 |
 
 ## Key Week 4 Notes & Outcomes
 - Verified all four S3 Block Public Access settings (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`) stayed enabled.

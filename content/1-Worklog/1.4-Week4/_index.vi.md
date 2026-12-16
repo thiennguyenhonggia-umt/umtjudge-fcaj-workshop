@@ -19,7 +19,7 @@ pre: " <b> 1.4. </b> "
 | **Ngày 2**<br>09/11/2026 | Kích hoạt mã hóa `AES256` mặc định và bật đủ 4 cờ chặn Public Access | Khóa 100% truy cập trái phép từ Internet |
 | **Ngày 3**<br>10/11/2026 | Bật Versioning và cấu hình Lifecycle (30 ngày hết hạn / 14 ngày bản cũ) | Khống chế chi phí S3 ở mức <$0.01/tháng |
 | **Ngày 4**<br>11/11/2026 | Viết IAM Policy giới hạn quyền `s3:PutObject/GetObject/ListBucket` đúng ARN bucket | Đạt chuẩn Least-Privilege cho tác vụ sao lưu |
-| **Ngày 5**<br>11/11/2026 | Chạy thử đồng bộ `storage/testcases/` và `uploads/` lên S3, kiểm tra metadata AES-256 | Xác nhận đồng bộ đủ 2,969 tệp an toàn |
+| **Ngày 5**<br>12/11/2026 | Chạy thử đồng bộ `storage/testcases/` và `uploads/` lên S3, kiểm tra metadata AES-256 | Xác nhận đồng bộ đủ 2,969 tệp an toàn |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 4
 - Kiểm tra đủ 4 thiết lập Block Public Access trên S3 và bật mã hóa mặc định SSE-S3 AES-256 cho mọi object tải lên.
