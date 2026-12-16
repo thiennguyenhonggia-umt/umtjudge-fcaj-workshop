@@ -13,7 +13,7 @@ From the project root on Windows PowerShell, execute [deploy-to-ec2.ps1](/attach
 ```powershell
 .\deploy\aws\deploy-to-ec2.ps1 `
   -HostIp 13.229.194.139 `
-  -KeyPath C:\Users\Thiennguyen\Downloads\umtjudge-key.pem `
+  -KeyPath C:\path\to\umtjudge-key.pem `
   -Domain umtjudge.13-229-194-139.sslip.io
 ```
 

@@ -25,7 +25,7 @@ Cả hai cảnh báo đang giám sát liên tục EC2 và nối trực tiếp t�
 | Hạng mục kiểm thử | Kết quả đo thực tế trên AWS Production |
 |---|---|
 | **HTTPS & Edge Delivery** | Caddy Auto-SSL (51ms) & CloudFront HTTP/3 (182ms), 200 OK TLS 1.3 |
-| **Chấm C++17 Sandbox (g++ 12.2.0)** | Custom Run 9ms | AC (100%) 506ms | WA 498ms | CE 510ms | TLE 4986ms |
+| **Chấm C++17 Sandbox (g++ 12.2.0)** | Custom Run 9ms, AC (100%) 506ms, WA 498ms, CE 510ms, TLE 4986ms |
 | **Mục tiêu 1 - Heartbeat Reboot/Live-USB** | Phát hiện ngắt kết nối & kết nối lại từ phía máy chủ (33ms) |
 | **Mục tiêu 2 - IP Subnet Guard** | Chặn tức thì IP ngoài dải cho phép với mã HTTP 403 IP_NOT_ALLOWED (104ms) |
 | **Mục tiêu 3 - Dán mã, Rời cửa sổ & Đạo văn** | Bắt dán mã >150 ký tự / >15 dòng (117ms) & rời tab thời gian thực + diff 3-gram |

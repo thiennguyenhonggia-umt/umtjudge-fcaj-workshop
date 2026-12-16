@@ -25,7 +25,7 @@ Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (umtjudge-prod
 | Test Category | Verified Result on Live AWS Production |
 |---|---|
 | **HTTPS & Edge Delivery** | Caddy Auto-SSL (51ms) & CloudFront HTTP/3 (182ms), 200 OK TLS 1.3 |
-| **C++17 Sandbox Judge (g++ 12.2.0)** | Custom Run 9ms | AC (100%) 506ms | WA 498ms | CE 510ms | TLE 4986ms |
+| **C++17 Sandbox Judge (g++ 12.2.0)** | Custom Run 9ms, AC (100%) 506ms, WA 498ms, CE 510ms, TLE 4986ms |
 | **Objective 1 - Heartbeat Reboot/Live-USB** | Server-side disconnect & reconnect detected in 33ms |
 | **Objective 2 - IP Subnet Guard** | Unauthorized external IP blocked with HTTP 403 IP_NOT_ALLOWED (104ms) |
 | **Objective 3 - Paste Burst, Blur & Plagiarism** | >150 chars / >15 lines paste burst (117ms) & window blur flagged live + 3-gram diff |
