@@ -27,3 +27,9 @@ pre: " <b> 1.11. </b> "
 ## References
 - AWS Well-Architected Framework - https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
 - AWS Well-Architected Cost Optimization Pillar - https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html
+
+## Execution Evidence
+
+![Atomic SQLite Snapshots in Amazon S3](/images/5-Workshop/04-s3-backups.png)
+
+![AWS Bills Singapore Cost Verification](/images/5-Workshop/12-aws-bills-breakdown.png)

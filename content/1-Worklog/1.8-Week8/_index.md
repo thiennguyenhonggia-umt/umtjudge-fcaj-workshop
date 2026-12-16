@@ -29,3 +29,11 @@ pre: " <b> 1.8. </b> "
 - Amazon CloudWatch Logs - https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
 - Amazon CloudWatch Alarms - https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
 - AWS SSM Parameter Store - https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+
+## Execution Evidence
+
+![CloudWatch Log Group /umtjudge/prod/app Events](/images/5-Workshop/06-cloudwatch-logs.png)
+
+![CloudWatch Alarms in OK State](/images/5-Workshop/07-cloudwatch-alarms.png)
+
+![AWS SSM Parameter Store Parameters](/images/5-Workshop/09-ssm-parameters.png)

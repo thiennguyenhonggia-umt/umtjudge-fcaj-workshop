@@ -18,6 +18,8 @@ To avoid ongoing AWS charges after finishing evaluation or grading, follow these
  - Amazon CloudFront distribution (`E25KKW7LMYN62D`).
  - Amazon ECR repository (`umtjudge-app`), CloudWatch Log Group & Alarms, SNS Topic, SSM Parameters, and IAM Role/Instance Profile.
 
+![CloudFormation Stack umtjudge-prod Ready for Deletion](/images/5-Workshop/01-cloudformation-stack.png)
+
 ### Step 2: Delete Retained Storage Resources (Optional - Only If No Longer Needed)
 Because **UMTJudge** protects exam data against accidental deletion, two storage resources are intentionally retained after stack deletion:
 1. **Detached EBS Volume (`gp3` 30 GB, `DeleteOnTermination: false`):**
@@ -27,3 +29,10 @@ Because **UMTJudge** protects exam data against accidental deletion, two storage
 
 ### Step 3: Verify Zero Ongoing Charges
 Open **AWS Billing and Cost Management → Bills** after 24 hours (same view as Section 5.5's `Bills` breakdown) to verify MTD net balance stays `(USD 0.00)` and no active compute, IPv4, or storage charges remain.
+
+### Visual Reference for Retained Volumes, S3 Bucket & Final Billing Check
+![EBS gp3 Volume to Delete After Evaluation](/images/5-Workshop/17-ebs-gp3-encrypted.png)
+
+![Amazon S3 Backup Bucket to Empty and Delete](/images/5-Workshop/04-s3-backups.png)
+
+![AWS Bills Verification Screen](/images/5-Workshop/12-aws-bills-breakdown.png)

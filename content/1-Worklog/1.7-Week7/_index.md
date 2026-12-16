@@ -28,3 +28,9 @@ pre: " <b> 1.7. </b> "
 - Amazon CloudFront Cache Policies - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html
 - AWS Shield Standard - https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html
 - Caddy Automatic HTTPS - https://caddyserver.com/docs/automatic-https
+
+## Execution Evidence
+
+![Amazon CloudFront Distribution E25KKW7LMYN62D](/images/5-Workshop/03-cloudfront-cdn.png)
+
+![Amazon CloudFront Cache and Origin Behaviors](/images/5-Workshop/21-cloudfront-behaviors.png)

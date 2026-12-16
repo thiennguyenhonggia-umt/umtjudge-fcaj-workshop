@@ -24,6 +24,8 @@ Chờ ~3–5 phút đến khi trạng thái đạt **`CREATE_COMPLETE` / `UPDATE
 
 ![CloudFormation Stack umtjudge-prod UPDATE_COMPLETE](/images/5-Workshop/01-cloudformation-stack.png)
 
+![CloudFormation Stack umtjudge-prod Outputs](/images/5-Workshop/15-cloudformation-outputs.png)
+
 ## Bước 2: Kiểm chứng IAM Role Quyền Tối Thiểu (Zero Static Keys)
 
 Mở **IAM Console → Roles → `umtjudge-prod-ec2-role`**. Xác nhận chính sách `UMTJudgeBackupAndObservabilityPolicy` chỉ cấp đúng quyền tới ARN của S3 backup bucket, CloudWatch Log Group `/umtjudge/prod/app`, SSM `/umtjudge/*` và kho ECR `umtjudge-app` - **tuyệt đối không dùng Access Key tĩnh**:
@@ -43,3 +45,11 @@ Mở **AWS Systems Manager → Parameter Store** (`ap-southeast-1`) xác nhận 
 Mở **Amazon EC2 Console → Instances** xác nhận máy chủ `umtjudge-prod-ec2` (`i-014928a180ca1d165`) đang ở trạng thái **Running**, vượt qua **3/3 status checks**, gắn Elastic IP `13.229.194.139`, IAM Role `umtjudge-prod-ec2-role` và ổ EBS `gp3` 30 GB mã hóa AES-256 (`DeleteOnTermination: false`):
 
 ![EC2 Instance umtjudge-prod-ec2 Running và Elastic IP](/images/5-Workshop/02-ec2-instance.png)
+
+## Bước 5: Kiểm chứng VPC Security Group & Ổ Đĩa EBS `gp3` Mã Hóa (`3,000 IOPS`)
+
+Xác nhận `umtjudge-prod-sg` (`sg-01293f6e29e09e145`) mở đúng các cổng TCP `22, 80, 443, 4000`, và kiểm tra ổ đĩa `30 GiB gp3` (`vol-0ee42edf81552afe4`) đã bật mã hóa AES-256 (`aws/ebs`) cùng hiệu năng cố định `3000 IOPS`:
+
+![VPC Security Group umtjudge-prod-sg Inbound Rules](/images/5-Workshop/16-vpc-security-group.png)
+
+![Amazon EBS gp3 30 GiB Mã hóa AES-256](/images/5-Workshop/17-ebs-gp3-encrypted.png)

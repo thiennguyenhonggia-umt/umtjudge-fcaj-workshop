@@ -29,3 +29,9 @@ pre: " <b> 1.12. </b> "
 - AWS Architecture Icons - https://aws.amazon.com/architecture/icons/
 - FCAJ Workshop & Deductions Rules - https://hcm-rules.awsfcaj.com/scoring/deductions
 - Hugo Static Site Generator - https://gohugo.io/documentation/
+
+## Minh chứng thực hiện
+
+![Sơ đồ kiến trúc chuẩn AWS4 hoàn chỉnh](/images/5-Workshop/architecture.png)
+
+![Bảng Vàng 3D và Biểu đồ phân bố điểm 3D](/images/5-Workshop/demo-06-3d-stats-halloffame.png)

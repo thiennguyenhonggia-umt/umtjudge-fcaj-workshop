@@ -27,3 +27,7 @@ pre: " <b> 1.9. </b> "
 ## Tài liệu tham khảo
 - SQLite Write-Ahead Logging - https://www.sqlite.org/wal.html
 - better-sqlite3 Online Backup API - https://github.com/WiseLibs/better-sqlite3/blob/master/docs/api.md#backupdestination-options---promise
+
+## Minh chứng thực hiện
+
+![Xác minh tệp INP và OUT thật trên AWS](/images/5-Workshop/demo-02-testcase-inp-out.png)

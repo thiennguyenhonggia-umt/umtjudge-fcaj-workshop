@@ -28,3 +28,7 @@ pre: " <b> 1.2. </b> "
 - Amazon VPC Security Groups - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
 - Elastic IP Addresses - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html
 - AWS Managed Prefix Lists - https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html
+
+## Execution Evidence
+
+![VPC Security Group umtjudge-prod-sg Inbound Rules](/images/5-Workshop/16-vpc-security-group.png)

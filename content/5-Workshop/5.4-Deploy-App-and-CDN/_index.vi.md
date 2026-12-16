@@ -45,6 +45,8 @@ Mở **Amazon CloudFront Console → Distributions** kiểm tra bản phân ph�
 
 ![Amazon CloudFront Distribution E25KKW7LMYN62D](/images/5-Workshop/03-cloudfront-cdn.png)
 
+![CloudFront Distribution Behaviors Redirect HTTPS CachingDisabled AllViewer](/images/5-Workshop/21-cloudfront-behaviors.png)
+
 ## Bước 4: Cấu hình Sao lưu S3 Nguyên Tử WAL-Safe (`02:00 UTC` Hàng Ngày)
 
 Trên EC2, `/etc/cron.d/umtjudge-sqlite-backup` đọc động tên bucket từ **SSM Parameter Store**, chạy sao lưu nguyên tử SQLite `.backup()` và đẩy bản mã hóa `--sse AES256` lên **Amazon S3** cùng toàn bộ thư mục `storage/testcases/` (tổng `2,972` đối tượng, `~197.4 MB`):
@@ -55,3 +57,12 @@ Trên EC2, `/etc/cron.d/umtjudge-sqlite-backup` đọc động tên bucket từ 
 
 ### Ảnh chụp AWS Console - Kho sao lưu Amazon S3 (`AES-256` + Versioning)
 ![Amazon S3 Backup Bucket umtjudge-backups](/images/5-Workshop/04-s3-backups.png)
+
+### Ảnh chụp AWS Console - S3 Versioning, SSE-S3 AES-256, Chặn Công Khai (4/4) & Lifecycle 30 Ngày
+![Amazon S3 Bucket Versioning Enabled](/images/5-Workshop/18a-s3-versioning.png)
+
+![Amazon S3 Mã hóa mặc định SSE-S3 AES-256](/images/5-Workshop/18b-s3-default-encryption.png)
+
+![Amazon S3 Block All Public Access 4/4 On](/images/5-Workshop/19-s3-block-public-access.png)
+
+![Amazon S3 Lifecycle Rule ExpireOldBackupsAfter30Days](/images/5-Workshop/20-s3-lifecycle-rule.png)

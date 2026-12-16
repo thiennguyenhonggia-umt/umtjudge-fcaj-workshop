@@ -29,3 +29,11 @@ pre: " <b> 1.4. </b> "
 - Amazon S3 Encryption - https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
 - Amazon S3 Lifecycle - https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
 - Block Public Access - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+
+## Minh chứng thực hiện
+
+![Amazon S3 bật Versioning](/images/5-Workshop/18a-s3-versioning.png)
+
+![Amazon S3 mã hóa mặc định SSE-S3 AES-256](/images/5-Workshop/18b-s3-default-encryption.png)
+
+![Amazon S3 chặn công khai 4/4](/images/5-Workshop/19-s3-block-public-access.png)

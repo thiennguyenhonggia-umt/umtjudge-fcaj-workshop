@@ -27,3 +27,9 @@ pre: " <b> 1.10. </b> "
 ## References
 - Socket.IO Documentation - https://socket.io/docs/v4/
 - GNU GCC C++ Standards - https://gcc.gnu.org/projects/cxx-status.html
+
+## Execution Evidence
+
+![Live Heartbeat Disconnect Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+
+![Live Paste Burst Red Border Alert on AWS](/images/5-Workshop/demo-08-paste-burst-alert.png)

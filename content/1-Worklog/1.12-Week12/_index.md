@@ -29,3 +29,9 @@ pre: " <b> 1.12. </b> "
 - AWS Architecture Icons - https://aws.amazon.com/architecture/icons/
 - FCAJ Workshop & Deductions Rules - https://hcm-rules.awsfcaj.com/scoring/deductions
 - Hugo Static Site Generator - https://gohugo.io/documentation/
+
+## Execution Evidence
+
+![Final UMTJudge AWS4 Architecture Diagram](/images/5-Workshop/architecture.png)
+
+![Hall of Fame 3D and Score Distribution Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)

@@ -24,6 +24,8 @@ Wait ~3–5 minutes until status reaches **`CREATE_COMPLETE` / `UPDATE_COMPLETE`
 
 ![CloudFormation Stack umtjudge-prod UPDATE_COMPLETE](/images/5-Workshop/01-cloudformation-stack.png)
 
+![CloudFormation Stack umtjudge-prod Outputs](/images/5-Workshop/15-cloudformation-outputs.png)
+
 ## Step 2: Verify Least-Privilege IAM Role (Zero Static Credentials)
 
 Open **IAM Console → Roles → `umtjudge-prod-ec2-role`**. Verify that inline policy `UMTJudgeBackupAndObservabilityPolicy` strictly scopes EC2 permissions to the exact S3 bucket ARN, CloudWatch Log Group `/umtjudge/prod/app`, SSM prefix `/umtjudge/*`, and ECR repo `umtjudge-app` - with **zero static AWS keys** stored on the host:
@@ -43,3 +45,11 @@ Open **AWS Systems Manager → Parameter Store** (`ap-southeast-1`) and verify t
 Open **Amazon EC2 Console → Instances** and confirm `umtjudge-prod-ec2` (`i-014928a180ca1d165`) is **Running**, **3/3 status checks passed**, attached to Elastic IP `13.229.194.139`, IAM Role `umtjudge-prod-ec2-role`, and 30 GB AES-256 encrypted EBS `gp3` (`DeleteOnTermination: false`):
 
 ![EC2 Instance umtjudge-prod-ec2 Running with Elastic IP](/images/5-Workshop/02-ec2-instance.png)
+
+## Step 5: Verify VPC Security Group Rules & Encrypted EBS `gp3` (`3,000 IOPS`)
+
+Confirm `umtjudge-prod-sg` (`sg-01293f6e29e09e145`) allows inbound TCP `22, 80, 443, 4000`, and verify the `30 GiB gp3` root volume (`vol-0ee42edf81552afe4`) has AES-256 encryption enabled (`aws/ebs`) and `3000 IOPS`:
+
+![VPC Security Group umtjudge-prod-sg Inbound Rules](/images/5-Workshop/16-vpc-security-group.png)
+
+![Amazon EBS gp3 30 GiB Encrypted Volume](/images/5-Workshop/17-ebs-gp3-encrypted.png)

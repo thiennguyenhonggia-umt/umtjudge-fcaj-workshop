@@ -27,3 +27,9 @@ pre: " <b> 1.6. </b> "
 ## Tài liệu tham khảo
 - AWS CloudFormation User Guide - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
 - Dynamic Ubuntu AMI Parameters - https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
+
+## Minh chứng thực hiện
+
+![Stack CloudFormation umtjudge-prod 14 tài nguyên](/images/5-Workshop/01-cloudformation-stack.png)
+
+![Thông số Outputs của Stack CloudFormation](/images/5-Workshop/15-cloudformation-outputs.png)

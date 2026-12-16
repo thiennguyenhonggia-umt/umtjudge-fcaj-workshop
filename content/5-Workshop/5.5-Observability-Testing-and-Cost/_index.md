@@ -55,6 +55,12 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 3. **Live C++17 Sandbox Grading (`g++ 12.2.0`) & Proctor Queue Monitor:**
 ![Live C++17 Sandbox Judge Queue](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
+7. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (`33ms`):**
+![Server-Side Heartbeat Reboot Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+
+8. **Objective 3A - Paste Burst Alert (`>150` chars / `>15` lines) Triggering Red Burst Border (`29ms`):**
+![Paste Burst Alert on Proctor Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
+
 4. **Real-Time Window Blur (`2/3`) & Paste Burst Alert on Proctor Live Monitor:**
 ![Real-Time Window Blur and Live Monitor Red Border](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
@@ -93,3 +99,6 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 2. **Lifecycle Caps Everywhere:** S3 expires old backups after `30d` (noncurrent `14d`), ECR keeps `5` latest images, CloudWatch Logs retain `14d`.
 3. **Scheduled Start/Stop (60–75% Savings):** Stopping EC2 outside class/exam hours (~80 hrs/month via EventBridge Scheduler) reduces EC2 compute to **`~$2.11/mo`** and total monthly spend to **`~$8.75/month`**.
 4. **AWS Graviton (`t4g.small`) & AWS Budgets:** Migrating to ARM64 saves another ~20% on compute; free **AWS Budgets** alerts at `$15 / $25 / $30` notify `umtjudge-prod-alerts`.
+
+### Lifecycle Cost Control Proof (`ExpireOldBackupsAfter30Days`)
+![Amazon S3 30-Day Lifecycle Cost Control](/images/5-Workshop/20-s3-lifecycle-rule.png)

@@ -45,6 +45,8 @@ Open **Amazon CloudFront Console → Distributions** and verify distribution `E2
 
 ![Amazon CloudFront Distribution E25KKW7LMYN62D](/images/5-Workshop/03-cloudfront-cdn.png)
 
+![CloudFront Distribution Behaviors Redirect HTTPS CachingDisabled AllViewer](/images/5-Workshop/21-cloudfront-behaviors.png)
+
 ## Step 4: Configure Atomic WAL-Safe S3 Backups (`02:00 UTC` Daily)
 
 On EC2, `/etc/cron.d/umtjudge-sqlite-backup` dynamically reads the bucket name from **SSM Parameter Store**, executes an atomic online SQLite `.backup()`, and uploads encrypted snapshots (`--sse AES256`) to **Amazon S3** alongside synced `storage/testcases/` (`2,972` total objects, `~197.4 MB`):
@@ -55,3 +57,12 @@ On EC2, `/etc/cron.d/umtjudge-sqlite-backup` dynamically reads the bucket name f
 
 ### AWS Console Verification - Amazon S3 Encrypted Backups (`AES-256` + Versioning)
 ![Amazon S3 Backup Bucket umtjudge-backups](/images/5-Workshop/04-s3-backups.png)
+
+### AWS Console Verification - S3 Versioning, SSE-S3 AES-256, Block Public Access (4/4) & 30-Day Lifecycle
+![Amazon S3 Bucket Versioning Enabled](/images/5-Workshop/18a-s3-versioning.png)
+
+![Amazon S3 Default Encryption SSE-S3 AES-256](/images/5-Workshop/18b-s3-default-encryption.png)
+
+![Amazon S3 Block All Public Access 4/4 On](/images/5-Workshop/19-s3-block-public-access.png)
+
+![Amazon S3 Lifecycle Rule ExpireOldBackupsAfter30Days](/images/5-Workshop/20-s3-lifecycle-rule.png)

@@ -27,3 +27,9 @@ pre: " <b> 1.6. </b> "
 ## References
 - AWS CloudFormation User Guide - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
 - Dynamic Ubuntu AMI Parameters - https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html
+
+## Execution Evidence
+
+![CloudFormation Stack umtjudge-prod Resources](/images/5-Workshop/01-cloudformation-stack.png)
+
+![CloudFormation Stack Outputs](/images/5-Workshop/15-cloudformation-outputs.png)

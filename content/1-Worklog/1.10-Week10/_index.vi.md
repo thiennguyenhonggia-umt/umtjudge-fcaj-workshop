@@ -27,3 +27,9 @@ pre: " <b> 1.10. </b> "
 ## Tài liệu tham khảo
 - Socket.IO Documentation - https://socket.io/docs/v4/
 - GNU GCC C++ Standards - https://gcc.gnu.org/projects/cxx-status.html
+
+## Minh chứng thực hiện
+
+![Kiểm chứng Heartbeat bắt Reboot trên AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+
+![Cảnh báo dán mã dị thường trên Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)

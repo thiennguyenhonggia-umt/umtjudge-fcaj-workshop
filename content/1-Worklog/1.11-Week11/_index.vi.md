@@ -27,3 +27,9 @@ pre: " <b> 1.11. </b> "
 ## Tài liệu tham khảo
 - AWS Well-Architected Framework - https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
 - AWS Well-Architected Cost Optimization Pillar - https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html
+
+## Minh chứng thực hiện
+
+![Các bản sao lưu SQLite nguyên tử trên S3](/images/5-Workshop/04-s3-backups.png)
+
+![Kiểm chứng chi phí thật trên AWS Bills](/images/5-Workshop/12-aws-bills-breakdown.png)

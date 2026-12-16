@@ -27,3 +27,7 @@ pre: " <b> 1.9. </b> "
 ## References
 - SQLite Write-Ahead Logging - https://www.sqlite.org/wal.html
 - better-sqlite3 Online Backup API - https://github.com/WiseLibs/better-sqlite3/blob/master/docs/api.md#backupdestination-options---promise
+
+## Execution Evidence
+
+![Verified Real INP and OUT Testcase on AWS](/images/5-Workshop/demo-02-testcase-inp-out.png)

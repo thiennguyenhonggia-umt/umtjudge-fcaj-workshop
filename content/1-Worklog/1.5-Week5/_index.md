@@ -27,3 +27,7 @@ pre: " <b> 1.5. </b> "
 ## References
 - Amazon ECR Image Scanning - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
 - Amazon ECR Lifecycle Policies - https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
+
+## Execution Evidence
+
+![Amazon ECR Repository umtjudge-app](/images/5-Workshop/05-ecr-repository.png)

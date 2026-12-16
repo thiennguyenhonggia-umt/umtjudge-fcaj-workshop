@@ -55,6 +55,12 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 3. **Chấm C++17 thật trên AWS `g++ 12.2.0` & hàng đợi Live Monitor (`Đợi: 1`):**
 ![Chấm bài C++17 trực tiếp trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
+7. **Mục tiêu 1 - Server-Side Heartbeat bắt rớt mạng / Reboot & khôi phục kết nối (`33ms`):**
+![Server-Side Heartbeat phát hiện Reboot trên AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
+
+8. **Mục tiêu 3A - Cảnh báo Dán mã dị thường (`>150` ký tự) bật viền đỏ Live Monitor (`29ms`):**
+![Cảnh báo Dán mã dị thường trên Giám thị Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
+
 4. **Bắt tín hiệu Rời cửa sổ (`2/3`) & viền đỏ cảnh báo trên Giám thị Live Monitor:**
 ![Cảnh báo rời cửa sổ và viền đỏ trên Live Monitor](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
@@ -93,3 +99,6 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 2. **Chính sách vòng đời (Lifecycle) triệt để:** S3 tự xóa sau `30 ngày` (phiên bản cũ `14 ngày`), ECR giữ tối đa `5` bản, CloudWatch Logs giữ `14 ngày`.
 3. **Bật/Tắt theo lịch thi (Giảm 60–75%):** Tắt EC2 ngoài giờ học/thi (~80 giờ/tháng qua EventBridge Scheduler) giúp chi phí EC2 chỉ còn **`~$2.11/tháng`**, tổng hệ thống còn **`~$8.75/tháng`**.
 4. **AWS Graviton (`t4g.small`) & AWS Budgets:** Chuyển sang ARM64 tiết kiệm thêm ~20%; đặt **AWS Budgets** miễn phí ở ngưỡng `$15 / $25 / $30` báo về SNS `umtjudge-prod-alerts`.
+
+### Minh chứng Lifecycle Tự Xóa Giảm Phí Lưu Trữ (`ExpireOldBackupsAfter30Days`)
+![Amazon S3 Lifecycle 30 ngày kiểm soát chi phí](/images/5-Workshop/20-s3-lifecycle-rule.png)

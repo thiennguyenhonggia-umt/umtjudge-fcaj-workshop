@@ -28,3 +28,9 @@ pre: " <b> 1.3. </b> "
 - Amazon EC2 t3 Instances - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html
 - Amazon EBS gp3 Volumes - https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
 - Use IMDSv2 - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+
+## Minh chứng thực hiện
+
+![EC2 Instance umtjudge-prod-ec2 đang chạy](/images/5-Workshop/02-ec2-instance.png)
+
+![Ổ đĩa EBS gp3 30 GiB mã hóa AES-256](/images/5-Workshop/17-ebs-gp3-encrypted.png)
