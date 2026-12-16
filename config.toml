@@ -79,5 +79,7 @@ weight = 25
 
 [markup]
   [markup.goldmark]
+    [markup.goldmark.extensions]
+      typographer = false
     [markup.goldmark.renderer]
       unsafe = true

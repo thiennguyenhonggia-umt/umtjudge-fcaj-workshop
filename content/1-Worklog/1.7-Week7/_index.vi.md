@@ -17,12 +17,11 @@ pre: " <b> 1.7. </b> "
 |---|---|---|
 | **Ngày 1**<br>21/11/2026 | Khởi tạo CloudFront E25KKW7LMYN62D (PriceClass_200, http2and3, ép HTTPS, nén Gzip/Brotli) | Tên miền CDN di62f176wx93d.cloudfront.net hoạt động |
 | **Ngày 2**<br>22/11/2026 | Gắn CachingDisabled + AllViewer giữ nguyên header xác thực và WebSocket upgrade | Đăng nhập và phòng thi WSS chạy mượt qua CDN |
-| **Ngày 3**<br>23/11/2026 | Cấu hình Caddy Auto-SSL cho umtjudge.13-229-194-139.sslip.io proxy :443 → app:4000 | Cấp chứng chỉ Let's Encrypt TLS 1.3 hợp lệ |
+| **Ngày 3**<br>23/11/2026 | Cấu hình Caddy Auto-SSL cho umtjudge.13-229-194-139.sslip.io proxy :443 -> app:4000 | Cấp chứng chỉ Let's Encrypt TLS 1.3 hợp lệ |
 | **Ngày 4**<br>24/11/2026 | Kiểm tra lớp bảo vệ AWS Shield Standard và đo độ trễ phản hồi cả 2 URL HTTPS (51ms / 182ms); lập phương án hardening nâng cao (ACM + Managed Prefix List khóa cổng 4000 trên SG) | Cả 2 đường vào HTTPS ổn định và bảo mật; sẵn sàng áp dụng cho kỳ thi quy mô lớn |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 7
-- Chọn cặp chính sách CloudFront CachingDisabled + AllViewer để không bị cache nhầm header Bearer Token và kết nối WebSocket thời gian thực.
-- Cấu hình caddy:2-alpine tự động cấp TLS 1.3 Let's Encrypt cho umtjudge.13-229-194-139.sslip.io song song với đầu vào CloudFront HTTP/3.
+Khi dùng cấu hình cache mặc định, CloudFront làm mất header Bearer Token và ngắt kết nối WebSocket, nên mình chuyển sang cặp Managed Policy CachingDisabled + AllViewer để đi thẳng về EC2. Song song đó, container caddy:2-alpine tự xin chứng chỉ TLS 1.3 Let's Encrypt cho tên miền umtjudge.13-229-194-139.sslip.io để sử dụng dự phòng khi cần.
 
 ## Tài liệu tham khảo
 - Amazon CloudFront Cache Policies - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html

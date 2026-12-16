@@ -17,7 +17,7 @@ pre: " <b> 1.6. </b> "
 |---|---|---|
 | **Day 1**<br>17/11/2026 | Draft parameterized CloudFormation template (KeyName, InstanceType, VolumeSizeGB, SSHAllowedCidr) | Template supports instant cross-region reuse |
 | **Day 2**<br>18/11/2026 | Add Dynamic SSM Parameter LatestUbuntu2404Ami and least-privilege IAM Role + Instance Profile | Zero static credentials & zero stale AMIs |
-| **Day 3**<br>19/11/2026 | Resolve CloudFormation SecurityGroup description apostrophe error (Let's Encrypt → Lets Encrypt) | Template passes cfn validate-template cleanly |
+| **Day 3**<br>19/11/2026 | Resolve CloudFormation SecurityGroup description apostrophe error (Let's Encrypt -> Lets Encrypt) | Template passes cfn validate-template cleanly |
 | **Day 4**<br>20/11/2026 | Deploy stack umtjudge-prod, verify Outputs (PublicIP, CloudFrontHTTPSUrl, S3BackupBucket, ECRRepositoryUri); build 1-click PowerShell script deploy-to-ec2.ps1 (pipe bash via stdin, --env-file fix) | All 14 AWS resources created automatically; reproducible zero-touch deploy verified |
 
 ## Key Week 6 Notes & Outcomes

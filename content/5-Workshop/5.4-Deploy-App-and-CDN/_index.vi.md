@@ -41,7 +41,7 @@ docker push "$REPO:1.9.0" && docker push "$REPO:latest"
 
 ## Bước 3: Kiểm chứng Amazon CloudFront CDN & AWS Shield Standard
 
-Mở **Amazon CloudFront Console → Distributions** kiểm tra bản phân phối E25KKW7LMYN62D (di62f176wx93d.cloudfront.net) đang **Enabled**, bật **HTTP/2 & HTTP/3**, **TLS 1.3** (redirect-to-https), bảo vệ DDoS **AWS Shield Standard** và dùng chính sách CachingDisabled + AllViewer cho phép REST API xác thực & Socket.IO WebSocket hoạt động mượt mà theo thời gian thực:
+Mở **Amazon CloudFront Console -> Distributions** kiểm tra bản phân phối E25KKW7LMYN62D (di62f176wx93d.cloudfront.net) đang **Enabled**, bật **HTTP/2 & HTTP/3**, **TLS 1.3** (redirect-to-https), bảo vệ DDoS **AWS Shield Standard** và dùng chính sách CachingDisabled + AllViewer cho phép REST API xác thực & Socket.IO WebSocket hoạt động mượt mà theo thời gian thực:
 
 ![Amazon CloudFront Distribution E25KKW7LMYN62D](/images/5-Workshop/03-cloudfront-cdn.png)
 

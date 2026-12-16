@@ -21,10 +21,10 @@ chapter: false
 ### Liên kết Production & Tài nguyên đính kèm
 - **Tên miền HTTPS chính (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **CDN biên toàn cầu (Amazon CloudFront HTTP/2 & HTTP/3 + AWS Shield Std):** https://di62f176wx93d.cloudfront.net
-- **Tải tệp nguồn hạ tầng:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) · [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
+- **Tải tệp nguồn hạ tầng:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 
 ### Nội dung báo cáo
-1. [Nhật ký công việc (Worklog Tuần 1 – Tuần 12)](1-Worklog/)
+1. [Nhật ký công việc (Worklog Tuần 1 - Tuần 12)](1-Worklog/)
 2. [Đề xuất dự án (Proposal - UMTJudge trên AWS)](2-Proposal/)
 3. [Bài viết kỹ thuật (Blogs)](3-BlogsPosted/)
 4. [Sự kiện đã tham gia (Events)](4-EventParticipated/)

@@ -41,7 +41,7 @@ docker push "$REPO:1.9.0" && docker push "$REPO:latest"
 
 ## Step 3: Verify Amazon CloudFront Global Edge CDN & AWS Shield Standard
 
-Open **Amazon CloudFront Console → Distributions** and verify distribution E25KKW7LMYN62D (di62f176wx93d.cloudfront.net) is **Enabled**, supporting **HTTP/2 & HTTP/3**, **TLS 1.3** (redirect-to-https), **AWS Shield Standard** DDoS protection, and managed policies CachingDisabled + AllViewer so authenticated REST API and Socket.IO WebSocket streams operate cleanly in real time:
+Open **Amazon CloudFront Console -> Distributions** and verify distribution E25KKW7LMYN62D (di62f176wx93d.cloudfront.net) is **Enabled**, supporting **HTTP/2 & HTTP/3**, **TLS 1.3** (redirect-to-https), **AWS Shield Standard** DDoS protection, and managed policies CachingDisabled + AllViewer so authenticated REST API and Socket.IO WebSocket streams operate cleanly in real time:
 
 ![Amazon CloudFront Distribution E25KKW7LMYN62D](/images/5-Workshop/03-cloudfront-cdn.png)
 

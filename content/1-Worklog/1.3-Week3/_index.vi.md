@@ -21,8 +21,7 @@ pre: " <b> 1.3. </b> "
 | **Ngày 4**<br>07/11/2026 | Tự động cài đặt Docker Engine & Compose Plugin bằng UserData trên Ubuntu 24.04; kiểm chứng lấy token IMDSv2, xác nhận AZ ap-southeast-1a, RAM (884Mi/1.9Gi) và đĩa (31%) | Docker chạy ổn định ngay khi khởi động; xác minh máy chủ sẵn sàng cho Docker workload |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 3
-- Bổ sung /swapfile 2 GB trên Ubuntu 24.04 LTS để tránh thiếu RAM khi chạy npm ci và biên dịch g++ 12.2.0 trên t3.small.
-- Bật Encrypted: true và DeleteOnTermination: false trên ổ gp3 30 GB (giữ cố định 3,000 IOPS thay vì 90 IOPS của gp2).
+Lúc đầu chạy npm ci và biên dịch g++ 12.2.0 liên tiếp trên máy t3.small 2 GB RAM khá dễ chạm ngưỡng, nên mình tạo thêm /swapfile 2 GB trên Ubuntu 24.04 LTS để ổn định hơn. Ổ EBS gp3 30 GB được bật cả Encrypted: true và DeleteOnTermination: false nhằm giữ dữ liệu DB/testcase an toàn và giữ mức 3,000 IOPS ổn định.
 
 ## Tài liệu tham khảo
 - Amazon EC2 t3 Instances - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html

@@ -22,8 +22,7 @@ pre: " <b> 1.12. </b> "
 | **Ngày 5**<br>16/12/2026 | Bổ sung đủ 3 sự kiện thực tế kèm 11 ảnh tham dự, sửa thẻ tiêu đề &lt;h1&gt; bị lặp trên trang con và kiểm tra toàn bộ link live | Toàn bộ các trang, ảnh và video đều chạy ổn định trên GitHub Pages |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 12
-- Gỡ bỏ các trang mẫu mặc định của theme, nhúng đủ 22 ảnh AWS Console, 8 ảnh chụp demo thực tế và trình phát video 4p22, đồng thời sửa tương thích hugo-theme-learn cho Hugo v0.172.3.
-- Cập nhật đủ 3 sự kiện đã tham gia cùng 11 ảnh thật và kiểm tra lại toàn bộ liên kết giữa bản tiếng Việt và tiếng Anh trên GitHub Pages.
+Tuần cuối tập trung hoàn thiện phần trình bày: gỡ các tệp mẫu mặc định của theme, nhúng đủ 22 ảnh AWS Console, 8 ảnh chụp demo cùng video 4p22 và cập nhật template hugo-theme-learn để chạy trên Hugo v0.172.3. Cả 3 sự kiện thực tế (11 ảnh tham dự) và toàn bộ link hai ngôn ngữ đều đã kiểm tra lại trên GitHub Pages.
 
 ## Tài liệu tham khảo
 - AWS Architecture Icons - https://aws.amazon.com/architecture/icons/

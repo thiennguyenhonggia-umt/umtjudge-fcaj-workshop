@@ -21,8 +21,7 @@ pre: " <b> 1.5. </b> "
 | **Ngày 4**<br>16/11/2026 | Đăng nhập ECR bằng IAM Role (không Access Key) và đẩy tag 1.9.0 + latest; ghi chép quy trình rollback về phiên bản image cũ từ ECR khi cần | Image lưu trữ và kiểm tra CVE thành công trên ECR; sẵn sàng phục hồi phiên bản trong vài phút |
 
 ## Ghi Chú Kỹ Thuật & Kết Quả Tuần 5
-- Khắc phục lỗi build Dockerfile Tầng 1 do tệp cấu hình là vite.config.mjs (sửa thành vite.config.\*) và thêm --ignore-scripts ở Tầng 1.
-- Giữ nguyên biên dịch native better-sqlite3 tại Tầng 2 (g++ + python3) và đẩy tag 1.9.0 lên kho ECR có bật ScanOnPush: true.
+Bản build Docker đầu tiên gặp lỗi ở Tầng 1 do repo dùng vite.config.mjs chứ không phải .ts, nên mình sửa Dockerfile copy theo mẫu vite.config.\* và thêm --ignore-scripts để bỏ qua bước biên dịch native sớm. Sang Tầng 2 vẫn giữ nguyên g++ và python3 để build better-sqlite3 trực tiếp trên Linux trước khi đẩy tag 1.9.0 lên ECR có bật ScanOnPush: true.
 
 ## Tài liệu tham khảo
 - Amazon ECR Image Scanning - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html

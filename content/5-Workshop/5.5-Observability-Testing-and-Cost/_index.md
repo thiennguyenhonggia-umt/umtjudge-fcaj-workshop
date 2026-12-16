@@ -13,7 +13,7 @@ Every 5 minutes, /usr/local/bin/umtjudge-cw-ship.sh probes /api/ping, collects m
 
 ![CloudWatch Log Group /umtjudge/prod/app Live Log Events](/images/5-Workshop/06-cloudwatch-logs.png)
 
-### Amazon CloudWatch Alarms (HighCPU & StatusCheckFailed) → Amazon SNS
+### Amazon CloudWatch Alarms (HighCPU & StatusCheckFailed) -> Amazon SNS
 Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (umtjudge-prod-alerts)** upon breach:
 
 ![Amazon CloudWatch Alarms in OK State](/images/5-Workshop/07-cloudwatch-alarms.png)
@@ -25,13 +25,13 @@ Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (umtjudge-prod
 | Test Category | Verified Result on Live AWS Production |
 |---|---|
 | **HTTPS & Edge Delivery** | Caddy Auto-SSL (51ms) & CloudFront HTTP/3 (182ms), 200 OK TLS 1.3 |
-| **C++17 Sandbox Judge (g++ 12.2.0)** | Custom Run 9ms · AC (100%) 506ms · WA 498ms · CE 510ms · TLE 4986ms |
+| **C++17 Sandbox Judge (g++ 12.2.0)** | Custom Run 9ms | AC (100%) 506ms | WA 498ms | CE 510ms | TLE 4986ms |
 | **Objective 1 - Heartbeat Reboot/Live-USB** | Server-side disconnect & reconnect detected in 33ms |
 | **Objective 2 - IP Subnet Guard** | Unauthorized external IP blocked with HTTP 403 IP_NOT_ALLOWED (104ms) |
 | **Objective 3 - Paste Burst, Blur & Plagiarism** | >150 chars / >15 lines paste burst (117ms) & window blur flagged live + 3-gram diff |
 | **Objective 4 - 0s Exam Lock & Gate Closure** | Instant 0s lock (29ms) + submission gate returns HTTP 403 |
-| **Concurrency Load Test (VN → SG)** | 30 concurrent requests → **100% success**, median latency **p50 = 198ms** |
-| **Data Parity (Local ↔ EC2 ↔ S3)** | 35 users · 248 problems (225 with 1,475 real testcases / 2,969 files) · 21 contests · 189 submissions |
+| **Concurrency Load Test (VN -> SG)** | 30 concurrent requests -> **100% success**, median latency **p50 = 198ms** |
+| **Data Parity (Local / EC2 / S3)** | 35 users, 248 problems (225 with 1,475 real testcases / 2,969 files), 21 contests, 189 submissions |
 
 ## 3. Live Production & Video Demo Proof
 
@@ -43,7 +43,7 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 - **Live HTTPS Domain:** https://umtjudge.13-229-194-139.sslip.io
 - **Live CloudFront CDN:** https://di62f176wx93d.cloudfront.net
-- **Full Split-Screen Demo Video (04:22, 14 scenarios, Student | Teacher live on AWS):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (1604×720, 25 fps, H.264, 12.15 MB).
+- **Full Split-Screen Demo Video (04:22, 14 scenarios, Student | Teacher live on AWS):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (1604x720, 25 fps, H.264, 12.15 MB).
 
 ### Full Live AWS Production Demo Video (04:22, 14 Scenarios)
 
@@ -102,9 +102,9 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 | **Total (24/7 On-Demand)** | | | **~$25.91 / month** |
 
 ### Active & Planned Cost Optimization Controls
-1. **Right-Sized t3.small + EBS gp3:** Avoids over-provisioning (m5.large costs $70+/mo) while gp3 provides 33× higher baseline IOPS than gp2 at 30 GB for ~20% lower cost.
+1. **Right-Sized t3.small + EBS gp3:** Avoids over-provisioning (m5.large costs $70+/mo) while gp3 provides 33x higher baseline IOPS than gp2 at 30 GB for ~20% lower cost.
 2. **Lifecycle Caps Everywhere:** S3 expires old backups after 30d (noncurrent 14d), ECR keeps 5 latest images, CloudWatch Logs retain 14d.
-3. **Scheduled Start/Stop (60–75% Savings):** Stopping EC2 outside class/exam hours (~80 hrs/month via EventBridge Scheduler) reduces EC2 compute to **~$2.11/mo** and total monthly spend to **~$8.75/month**.
+3. **Scheduled Start/Stop (60-75% Savings):** Stopping EC2 outside class/exam hours (~80 hrs/month via EventBridge Scheduler) reduces EC2 compute to **~$2.11/mo** and total monthly spend to **~$8.75/month**.
 4. **AWS Graviton (t4g.small) & AWS Budgets:** Migrating to ARM64 saves another ~20% on compute; free **AWS Budgets** alerts at $15 / $25 / $30 notify umtjudge-prod-alerts.
 
 ### Lifecycle Cost Control Proof (ExpireOldBackupsAfter30Days)

@@ -20,7 +20,7 @@ Phần Worklog ghi lại quá trình học tập, thực hành lab AWS, dựng h
 | [Tuần 6](1.6-Week6/) | 17/11/2026 - 20/11/2026 | Hạ tầng bằng mã (AWS CloudFormation) | Viết cloudformation-ec2.yaml dựng tự động 14 tài nguyên thuộc 12 dịch vụ AWS |
 | [Tuần 7](1.7-Week7/) | 21/11/2026 - 24/11/2026 | Amazon CloudFront, AWS Shield Std & Caddy Auto-SSL | Cấu hình TLS 1.3, HTTP/2 & HTTP/3, truyền tải WebSocket/REST không cache nhầm |
 | [Tuần 8](1.8-Week8/) | 25/11/2026 - 29/11/2026 | Giám sát CloudWatch Logs, Alarms, SNS & SSM | Luồng log /umtjudge/prod/app, cảnh báo HighCPU/StatusCheckFailed, SSM Parameter Store |
-| [Tuần 9](1.9-Week9/) | 30/11/2026 - 03/12/2026 | Di chuyển dữ liệu & Đồng bộ Testcase đa nền tảng | Sửa lỗi đường dẫn \\ → / Linux, đồng bộ 225 bài / 2,969 file testcases lên EC2 & S3 |
+| [Tuần 9](1.9-Week9/) | 30/11/2026 - 03/12/2026 | Di chuyển dữ liệu & Đồng bộ Testcase đa nền tảng | Sửa lỗi đường dẫn \\ -> / Linux, đồng bộ 225 bài / 2,969 file testcases lên EC2 & S3 |
 | [Tuần 10](1.10-Week10/) | 04/12/2026 - 07/12/2026 | Kiểm chứng 4 Mục tiêu Chống gian lận trên AWS | Chạy thật Heartbeat (33ms), IP Guard (403), Paste/Blur, Khóa 0s & Đóng cổng 403 |
-| [Tuần 11](1.11-Week11/) | 08/12/2026 - 11/12/2026 | Rà soát Well-Architected, E2E 19/19 & Tải 30× | Đạt 19/19 E2E PASS, tải 30× VN→SG (p50=198ms), cron sao lưu SQLite WAL-safe |
+| [Tuần 11](1.11-Week11/) | 08/12/2026 - 11/12/2026 | Rà soát Well-Architected, E2E 19/19 & Tải 30x | Đạt 19/19 E2E PASS, tải 30x VN->SG (p50=198ms), cron sao lưu SQLite WAL-safe |
 | [Tuần 12](1.12-Week12/) | 12/12/2026 - 16/12/2026 | Hoàn thiện Sơ đồ AWS4, Quay Demo & Workshop | Hoàn thiện sơ đồ .xml, quay video demo 4p22 thực tế, xuất bản Workshop song ngữ |

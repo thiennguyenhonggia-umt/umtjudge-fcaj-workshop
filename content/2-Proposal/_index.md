@@ -10,7 +10,7 @@ pre: " <b> 2. </b> "
 
 ## 1. Executive Summary
 
-**UMTJudge** is a cloud-native online programming assessment and live exam forensics platform built for university programming exams. Deployed on **Amazon Web Services (ap-southeast-1 Singapore)** via **AWS CloudFormation**, it combines **12 AWS services (14 managed resources)** for real-time C++17 code compilation and grading (GNU g++ 12.2.0), WebSocket-based live proctoring, automated anti-cheat tracking across four objectives, end-to-end TLS 1.3 encryption, and atomic off-host encrypted backups - operating at **~$25.91/month** (reducible to **~$8.75/month** when scheduled only for lab/exam hours).
+**UMTJudge** is a cloud-native online programming assessment and live exam forensics platform built for university programming exams. Deployed on **Amazon Web Services (ap-southeast-1 Singapore)** via **AWS CloudFormation**, it combines **12 AWS services (14 managed resources)** for real-time C++17 code compilation and grading (GNU g++ 12.2.0), WebSocket-based live proctoring, automated anti-cheat tracking across four objectives, TLS 1.3 edge-to-origin encryption, and atomic off-host encrypted backups - operating at **~$25.91/month** (reducible to **~$8.75/month** when scheduled only for lab/exam hours).
 
 ## 2. Problem Statement & Proposed Solution
 
@@ -47,12 +47,12 @@ UMTJudge moves exam proctoring from *Post-mortem Host Forensics* to **Live Serve
 | 9 | **Amazon S3** | Versioned, AES-256 encrypted off-host backups (Block Public Access 4/4, Retain, 30-day lifecycle). |
 | 10 | **Amazon ECR** | Private Docker registry (umtjudge-app:1.9.0, ScanOnPush: true, keep last 5 images). |
 | 11 | **Amazon CloudWatch** | Centralized logs /umtjudge/prod/app (14-day retention) + Alarms (HighCPU, StatusCheckFailed). |
-| 12 | **Amazon SNS & CloudFormation** | Incident alerts topic (umtjudge-prod-alerts) + Declarative IaC (umtjudge-prod - 14 resources). |
+| 12 | **Amazon SNS & CloudFormation** | Incident alerts topic (umtjudge-prod-alerts) + Infrastructure as Code (umtjudge-prod - 14 resources). |
 
 ## 4. Implementation Roadmap & Timeline
-1. **Phase 1 (Weeks 1–4) - Cloud Foundations & Storage Design:** IAM least-privilege policies, VPC/SG rules, encrypted EBS gp3, versioned S3 backup bucket.
-2. **Phase 2 (Weeks 5–8) - Containerization, IaC & Edge Delivery:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
-3. **Phase 3 (Weeks 9–12) - Data Parity, Anti-Cheat Validation & Operations:** Cross-platform testcase hydration (225 problems / 1,475 tests), 19/19 E2E verification, 30× load testing, Well-Architected review, live demo & Workshop documentation.
+1. **Phase 1 (Weeks 1-4) - Cloud Foundations & Storage Design:** IAM least-privilege policies, VPC/SG rules, encrypted EBS gp3, versioned S3 backup bucket.
+2. **Phase 2 (Weeks 5-8) - Containerization, IaC & Edge Delivery:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
+3. **Phase 3 (Weeks 9-12) - Data Parity, Anti-Cheat Validation & Operations:** Cross-platform testcase hydration (225 problems / 1,475 tests), 19/19 E2E verification, 30x load testing, Well-Architected review, live demo & Workshop documentation.
 
 ## 5. Budget & Cost Estimation (ap-southeast-1 Singapore)
 
@@ -69,8 +69,8 @@ Estimated using official on-demand rates on the [AWS Pricing Calculator](https:/
 | **CloudWatch + SNS + SSM + IAM + CloudFormation + Shield Std** | 1 Log Group (14d), 2 Alarms, 1 SNS Topic, 2 SSM Params | $0.00 (Free Tier) | **$0.00** |
 | **Total (24/7 On-Demand)** | | | **~$25.91 / month** |
 
-### Cost Optimization Strategy (60–75% Savings)
-- **Scheduled Start/Stop (Lab/Exam Hours Only):** Running EC2 ~80 hrs/month (4h/day × 20 days) via EventBridge Scheduler cuts EC2 cost from $19.27 to **~$2.11/month** (total system cost **~$8.75/month**).
+### Cost Optimization Strategy (60-75% Savings)
+- **Scheduled Start/Stop (Lab/Exam Hours Only):** Running EC2 ~80 hrs/month (4h/day x 20 days) via EventBridge Scheduler cuts EC2 cost from $19.27 to **~$2.11/month** (total system cost **~$8.75/month**).
 - **AWS Graviton ARM64 (t4g.small):** ~20% cheaper compute (~$0.0211/hr) with better energy efficiency.
 - **AWS Budgets:** Free budget alerts ($15 / $25 / $30) routed to SNS umtjudge-prod-alerts.
 
@@ -86,11 +86,11 @@ Estimated using official on-demand rates on the [AWS Pricing Calculator](https:/
 | Risk | Impact | Likelihood | Mitigation Strategy |
 |---|---|---|---|
 | SQLite corruption during live backup | High | Medium | Daily 02:00 UTC cron uses atomic WAL-safe better-sqlite3 .backup() before S3 upload (--sse AES256). |
-| Container hang during exam | High | Low | Docker restart: unless-stopped + 5-min /api/ping Health Watchdog auto-restarts containers (RTO ≤ 5 min). |
+| Container hang during exam | High | Low | Docker restart: unless-stopped + 5-min /api/ping Health Watchdog auto-restarts containers (RTO <= 5 min). |
 | Single-AZ EC2 failure | High | Low | EBS DeleteOnTermination: false + S3 Multi-AZ versioned backups + CloudFormation rebuild (RTO ~15 min). |
-| Unauthorized SSH or direct port 4000 access | Medium | Medium | Key-only SSH (.pem); production hardening roadmap replaces :22 with SSM Session Manager and restricts Origin to CloudFront HTTPS :443 + Managed Prefix List. |
+| Unauthorized SSH or direct port 4000 access | Medium | Medium | Key-only SSH (.pem); next security improvements replace :22 with SSM Session Manager and restrict Origin to CloudFront HTTPS :443 + Managed Prefix List. |
 
 ## 7. Expected & Verified Outcomes
 - **19/19 automated E2E tests PASS (100%)** over live AWS HTTPS & CloudFront (C++17 AC 506ms, Custom Run 9ms, all 4 anti-cheat objectives verified).
-- **30× concurrent VN→SG load test:** 100% success rate with p50 = 198ms.
+- **30x concurrent VN->SG load test:** 100% success rate with p50 = 198ms.
 - **100% data parity** across Local, EC2 EBS, and Amazon S3 (225/248 problems hydrated with 1,475 non-empty testcases).

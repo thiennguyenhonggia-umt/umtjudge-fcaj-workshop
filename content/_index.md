@@ -21,10 +21,10 @@ chapter: false
 ### Live Production & Architecture Links
 - **Primary HTTPS Domain (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3 + AWS Shield Std):** https://di62f176wx93d.cloudfront.net
-- **Download Architecture Source:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) · [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
+- **Download Architecture Source:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml)
 
 ### Report Contents
-1. [Worklog (Weeks 1 – 12)](1-Worklog/)
+1. [Worklog (Weeks 1 - 12)](1-Worklog/)
 2. [Proposal - UMTJudge AWS Cloud Production](2-Proposal/)
 3. [Blogs Posted](3-BlogsPosted/)
 4. [Events Participated](4-EventParticipated/)

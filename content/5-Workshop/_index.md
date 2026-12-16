@@ -14,7 +14,7 @@ In this hands-on workshop, you will build, deploy, observe, and validate **UMTJu
 
 - **Live Production HTTPS (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3):** https://di62f176wx93d.cloudfront.net
-- **Architecture Source & IaC Templates:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) · [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) · [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) · [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
+- **Architecture Source & IaC Templates:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) | [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) | [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
 
 ![UMTJudge AWS Cloud Production Architecture](/images/5-Workshop/architecture.png)
 

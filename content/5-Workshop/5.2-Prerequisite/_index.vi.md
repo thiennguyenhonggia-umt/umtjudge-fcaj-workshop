@@ -20,7 +20,7 @@ Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Producti
 
 ## 3. Tạo EC2 Key Pair (nếu chưa có)
 1. Mở **Amazon EC2 Console** tại vùng **ap-southeast-1 (Singapore)**.
-2. Vào **Network & Security → Key Pairs → Create key pair**.
+2. Vào **Network & Security -> Key Pairs -> Create key pair**.
 3. Đặt tên umtjudge-key, chọn **RSA** và định dạng **.pem**, tải về và bảo quản an toàn (không đẩy lên Git).
 
 ### Ảnh chụp AWS Console - EC2 Key Pair (umtjudge-key)

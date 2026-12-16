@@ -20,7 +20,7 @@ All exact production templates used in this workshop are attached below:
 
 ## 3. Create EC2 Key Pair (If Not Already Created)
 1. Open the **Amazon EC2 Console** in region **ap-southeast-1 (Singapore)**.
-2. Navigate to **Network & Security → Key Pairs → Create key pair**.
+2. Navigate to **Network & Security -> Key Pairs -> Create key pair**.
 3. Name it umtjudge-key, select **RSA** and **.pem**, then download and store it securely (chmod 600 on Linux/macOS or restricted NTFS permissions on Windows).
 
 ### AWS Console Verification - EC2 Key Pair (umtjudge-key)

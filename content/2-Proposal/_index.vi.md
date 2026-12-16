@@ -50,9 +50,9 @@ Chuyển từ *kiểm tra máy trạm sau khi thi xong* sang **Giám sát mạng
 | 12 | **Amazon SNS & CloudFormation** | Chủ đề cảnh báo sự cố (umtjudge-prod-alerts) và IaC khởi tạo đồng bộ toàn bộ 14 tài nguyên (umtjudge-prod). |
 
 ## 4. Lộ trình & Mốc triển khai
-1. **Giai đoạn 1 (Tuần 1–4) - Nền tảng Cloud & Lưu trữ:** Thiết lập phân quyền tối thiểu IAM, mạng VPC/SG, EBS gp3 mã hóa, S3 Versioning & Lifecycle.
-2. **Giai đoạn 2 (Tuần 5–8) - Container hóa, IaC & Phân phối biên:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
-3. **Giai đoạn 3 (Tuần 9–12) - Đồng bộ dữ liệu, Kiểm thử & Vận hành:** Đồng bộ 225 bài / 1,475 testcases, chạy kiểm thử E2E 19/19, thử tải 30×, rà soát Well-Architected, quay demo & xuất bản Workshop.
+1. **Giai đoạn 1 (Tuần 1-4) - Nền tảng Cloud & Lưu trữ:** Thiết lập phân quyền tối thiểu IAM, mạng VPC/SG, EBS gp3 mã hóa, S3 Versioning & Lifecycle.
+2. **Giai đoạn 2 (Tuần 5-8) - Container hóa, IaC & Phân phối biên:** Multi-stage Docker + ECR, CloudFormation umtjudge-prod, CloudFront CDN, Caddy Auto-SSL, CloudWatch/SNS/SSM.
+3. **Giai đoạn 3 (Tuần 9-12) - Đồng bộ dữ liệu, Kiểm thử & Vận hành:** Đồng bộ 225 bài / 1,475 testcases, chạy kiểm thử E2E 19/19, thử tải 30x, rà soát Well-Architected, quay demo & xuất bản Workshop.
 
 ## 5. Dự toán ngân sách & Tối ưu chi phí (ap-southeast-1 Singapore)
 
@@ -69,8 +69,8 @@ Dự toán theo đơn giá On-Demand chính thức trên [AWS Pricing Calculator
 | **CloudWatch + SNS + SSM + IAM + CloudFormation + Shield Std** | 1 Log Group (14d), 2 Alarms, 1 SNS Topic, 2 SSM Params | $0.00 (Free Tier) | **$0.00** |
 | **Tổng chi phí vận hành 24/7** | | | **~$25.91 / tháng** *(~650,000 VNĐ)* |
 
-### Chiến lược tối ưu chi phí (Tiết kiệm 60–75%)
-- **Bật/Tắt theo lịch học & thi (Scheduled Start/Stop):** Chỉ bật EC2 ~80 giờ/tháng (4 giờ/ngày × 20 ngày) bằng EventBridge Scheduler giúp giảm chi phí EC2 từ $19.27 xuống **~$2.11/tháng** (tổng hệ thống còn **~$8.75/tháng**).
+### Chiến lược tối ưu chi phí (Tiết kiệm 60-75%)
+- **Bật/Tắt theo lịch học & thi (Scheduled Start/Stop):** Chỉ bật EC2 ~80 giờ/tháng (4 giờ/ngày x 20 ngày) bằng EventBridge Scheduler giúp giảm chi phí EC2 từ $19.27 xuống **~$2.11/tháng** (tổng hệ thống còn **~$8.75/tháng**).
 - **Chuyển sang AWS Graviton ARM64 (t4g.small):** Giảm ~20% chi phí compute (~$0.0211/giờ) và tiết kiệm điện năng hơn.
 - **AWS Budgets:** Đặt cảnh báo ngân sách miễn phí ($15 / $25 / $30) gửi về SNS umtjudge-prod-alerts.
 
@@ -86,11 +86,11 @@ Dự toán theo đơn giá On-Demand chính thức trên [AWS Pricing Calculator
 | Rủi ro | Mức độ | Khả năng | Phương án giảm thiểu |
 |---|---|---|---|
 | Hỏng CSDL SQLite khi sao lưu lúc đang thi | Cao | Trung bình | Cron 02:00 UTC dùng API .backup() nguyên tử (WAL-safe) của better-sqlite3 trước khi đẩy S3 (--sse AES256). |
-| Treo container ứng dụng giữa giờ thi | Cao | Thấp | Docker restart: unless-stopped + Cron Watchdog /api/ping 5 phút tự khởi động lại (RTO ≤ 5 phút). |
+| Treo container ứng dụng giữa giờ thi | Cao | Thấp | Docker restart: unless-stopped + Cron Watchdog /api/ping 5 phút tự khởi động lại (RTO <= 5 phút). |
 | Sự cố EC2 hoặc mất AZ ap-southeast-1a | Cao | Thấp | EBS DeleteOnTermination: false + S3 Multi-AZ Versioning + dựng lại qua CloudFormation (RTO ~15 phút). |
 | Quét brute-force SSH :22 hoặc truy cập thẳng :4000 | Trung bình | Trung bình | Tắt SSH mật khẩu (chỉ dùng .pem); lộ trình hardening production chuyển sang SSM Session Manager và khóa SG chỉ nhận CloudFront HTTPS :443 + Managed Prefix List. |
 
 ## 7. Kết quả kỳ vọng & Đã kiểm chứng
 - **19/19 bài kiểm thử tự động E2E PASS (100%)** trên AWS HTTPS & CloudFront (C++17 AC 506ms, Custom Run 9ms, đủ 4 mục tiêu chống gian lận).
-- **Kiểm thử chịu tải 30× đồng thời VN→SG:** Đạt 100% thành công, độ trễ trung vị p50 = 198ms.
+- **Kiểm thử chịu tải 30x đồng thời VN->SG:** Đạt 100% thành công, độ trễ trung vị p50 = 198ms.
 - **Đồng bộ dữ liệu 100%** giữa Local, EC2 EBS và Amazon S3 (225/248 bài tập có 1,475 testcases chính thức).

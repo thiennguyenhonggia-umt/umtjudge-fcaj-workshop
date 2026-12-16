@@ -21,8 +21,7 @@ pre: " <b> 1.5. </b> "
 | **Day 4**<br>16/11/2026 | Authenticate Docker using IAM Role (aws ecr get-login-password) and push 1.9.0 & latest; document container rollback procedure using previous ECR version digests | Images pushed & scanned cleanly in ECR Console; tested instant version switch runbook |
 
 ## Key Week 5 Notes & Outcomes
-- Fixed Dockerfile Stage 1 build failures by changing vite.config.ts to vite.config.\* (vite.config.mjs) and skipping native rebuilds in Stage 1 via --ignore-scripts.
-- Kept Stage 2 native better-sqlite3 build intact and pushed tagged image 1.9.0 to private Amazon ECR with ScanOnPush: true.
+The first Docker build broke in Stage 1 because Vite uses vite.config.mjs instead of .ts and native modules tried compiling too early, so changing the copy pattern to vite.config.\* and adding --ignore-scripts resolved it. Stage 2 kept the full g++ and python3 toolchain so better-sqlite3 compiled natively before pushing image tag 1.9.0 to Amazon ECR with ScanOnPush enabled.
 
 ## References
 - Amazon ECR Image Scanning - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html

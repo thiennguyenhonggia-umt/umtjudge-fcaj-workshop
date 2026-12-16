@@ -21,8 +21,7 @@ pre: " <b> 1.3. </b> "
 | **Day 4**<br>07/11/2026 | Install Docker CE, Buildx & Compose plugin cleanly via UserData on Ubuntu 24.04 LTS; verify IMDSv2 token retrieval (169.254.169.254/latest/api/token), AZ ap-southeast-1a, and disk/RAM utilization | Docker daemon enabled and ubuntu group configured; live telemetry verified (884Mi/1.9Gi RAM, 31% disk) |
 
 ## Key Week 3 Notes & Outcomes
-- Added a 2 GB /swapfile on Ubuntu 24.04 LTS after seeing peak RAM spikes during npm ci and parallel g++ 12.2.0 test runs on t3.small.
-- Enabled Encrypted: true and DeleteOnTermination: false on the 30 GB gp3 volume (3,000 baseline IOPS vs gp2's 90 IOPS).
+Adding a 2 GB /swapfile on Ubuntu 24.04 LTS stopped memory spikes from crashing npm ci and parallel g++ 12.2.0 builds on the 2 GB t3.small host. At the storage layer, turning on Encrypted: true and DeleteOnTermination: false on the 30 GB gp3 volume keeps database and testcase files safe while holding 3,000 baseline IOPS.
 
 ## References
 - Amazon EC2 t3 Instances - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html

@@ -14,7 +14,7 @@ Trong bài Workshop thực hành này, bạn sẽ từng bước dựng hạ t�
 
 - **Link Production HTTPS (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Link Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3):** https://di62f176wx93d.cloudfront.net
-- **Tệp nguồn đính kèm:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) · [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) · [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) · [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
+- **Tệp nguồn đính kèm:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml) | [cloudformation-ec2.yaml](/attachments/cloudformation-ec2.yaml) | [docker-compose.aws.yml](/attachments/docker-compose.aws.yml) | [deploy-to-ec2.ps1](/attachments/deploy-to-ec2.ps1)
 
 ![Kiến trúc Production AWS của UMTJudge](/images/5-Workshop/architecture.png)
 

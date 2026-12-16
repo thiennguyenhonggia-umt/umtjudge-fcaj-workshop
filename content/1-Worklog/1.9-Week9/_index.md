@@ -16,13 +16,12 @@ pre: " <b> 1.9. </b> "
 | Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
 | **Day 1**<br>30/11/2026 | Debug (Trống) testcase modal on AWS; identify Windows \\ path strings in test_cases.input_path | Root cause localized in problems.cjs |
-| **Day 2**<br>01/12/2026 | Patch resolveTestcasePath & setProblemTestCases in server/database/repos/problems.cjs to normalize \\ → / | Cross-platform path handling fixed cleanly |
+| **Day 2**<br>01/12/2026 | Patch resolveTestcasePath & setProblemTestCases in server/database/repos/problems.cjs to normalize \\ -> / | Cross-platform path handling fixed cleanly |
 | **Day 3**<br>02/12/2026 | Fix PS6_ON_2 generator EPIPE issue via file descriptor stdin and hydrate 19 Topic-6 + 106 Roadmap problems | 225/248 problems hydrated with 1,475 testcases |
 | **Day 4**<br>03/12/2026 | Implement clean SQLite PRAGMA wal_checkpoint(TRUNCATE) & -wal/-shm cleanup in deploy-to-ec2.ps1; sync all 2,969 .inp/.out files to EC2 EBS and S3; verify 35u / 248p / 21c / 189s parity | Zero DB corruption across transfers verified; 100% parity confirmed (2,972 S3 objects, ~197.4 MB) |
 
 ## Key Week 9 Notes & Outcomes
-- Root-caused empty testcases on Linux ((Trống)) to Windows \\ separators in schooljudge.db and normalized \\ -> / in server/database/repos/problems.cjs.
-- Used file descriptor fs.openSync stdin for PS6_ON_2 output generation to eliminate EPIPE errors and truncated/cleaned -wal/-shm files on transfer.
+Seeing (Trống) in the Linux testcase modal came down to Windows \\ path separators stored inside schooljudge.db, fixed by normalizing \\ -> / in server/database/repos/problems.cjs. For problem PS6_ON_2, passing stdin via fs.openSync stopped recurring EPIPE failures, and checkpointing plus removing -wal/-shm files kept the SQLite transfer clean.
 
 ## References
 - SQLite Write-Ahead Logging - https://www.sqlite.org/wal.html

@@ -4,7 +4,7 @@
 - **Student ID (MSSV):** `2605700265`
 - **Email:** `thien.2605700265@st.umt.edu.vn`
 - **University:** University of Management and Technology Ho Chi Minh City (UMT)
-- **AWS Region & Stack:** `ap-southeast-1` (Singapore) - CloudFormation Stack `umtjudge-prod` (14 managed resources across 12 AWS services)
+- **AWS Region & Stack:** ap-southeast-1 (Singapore) - CloudFormation Stack umtjudge-prod (14 managed resources across 12 AWS services)
 
 ---
 
@@ -29,13 +29,13 @@
 ## Report & Workshop Structure (Bilingual EN / VI)
 
 1. **Personal Information:** Student profile & live project links
-2. **Worklog (`1-Worklog/`):** 12 weekly technical worklogs with daily task tables & AWS references
-3. **Proposal (`2-Proposal/`):** Problem statement, architecture, timeline, budget & cost estimation (`~$25.91/mo` 24/7 or `~$8.75/mo` scheduled), risk matrix
-4. **Blogs Posted (`3-BlogsPosted/`):** Published **Spec2IAM** Neuro-Symbolic AWS IAM compiler article on AWS Study Group ([Facebook post](https://www.facebook.com/share/p/1Dy41dSrWA/))
-5. **Events (`4-EventParticipated/`):** FCAJ workshops & seminars
-6. **Workshop (`5-Workshop/`):** Step-by-step CloudFormation, Docker/ECR, CloudFront/Caddy, S3 WAL backups, CloudWatch/SNS proofs (10 AWS Console screenshots), 19/19 E2E validation, cost optimization & clean-up guide
-7. **Self-Evaluation (`6-Self-evaluation/`):** 8-criteria self-assessment
-8. **Sharing & Feedback (`7-Feedback/`):** Internship reflections & program suggestions
+2. **Worklog (1-Worklog/):** 12 weekly technical worklogs with daily task tables and AWS references
+3. **Proposal (2-Proposal/):** Problem statement, architecture, timeline, budget & cost estimation (~$25.91/mo 24/7 or ~$8.75/mo scheduled), risk matrix
+4. **Blogs Posted (3-BlogsPosted/):** Published **Spec2IAM** Neuro-Symbolic AWS IAM compiler article on AWS Study Group ([Facebook post](https://www.facebook.com/share/p/1Dy41dSrWA/))
+5. **Events (4-EventParticipated/):** FCAJ Community Day (31/10/2026), AWS Cloud & AI Day Watch Party HCMC (29/09/2026), and FCAJ x FPTU: Cloud Mastery 1 (14/11/2026) with 11 event photos
+6. **Workshop (5-Workshop/):** Step-by-step CloudFormation, Docker/ECR, CloudFront/Caddy, S3 WAL backups, CloudWatch/SNS proofs (22 AWS Console screenshots + 8 live demo captures + inline 4m22s video), 19/19 E2E validation, cost optimization & clean-up guide
+7. **Self-Evaluation (6-Self-evaluation/):** 8-criteria self-assessment
+8. **Sharing & Feedback (7-Feedback/):** Internship reflections & program suggestions
 
 ---
 

@@ -22,8 +22,7 @@ pre: " <b> 1.12. </b> "
 | **Day 5**<br>16/12/2026 | Complete all 3 real FCAJ/AWS event logs with personal check-in photos, fix heading hierarchy (H1=1), verify all live GitHub Pages links | All 60+ Workshop pages and assets live on GitHub Pages |
 
 ## Key Week 12 Notes & Outcomes
-- Cleaned out unused theme boilerplate, added 22 AWS Console screenshots + 8 live demo captures + inline 4m22s demo video, linked the Spec2IAM Facebook post, and updated hugo-theme-learn templates for Hugo v0.172.3.
-- Documented all 3 attended events (11 personal/session photos) and verified all internal links, images, and language switchers on GitHub Pages.
+Finished cleaning unused theme boilerplate, embedded 22 AWS Console screenshots + 8 live demo captures + the 4m22s video player directly in Section 5.5, and updated hugo-theme-learn templates for Hugo v0.172.3. All 3 attended events (11 photos), internal links, and bilingual switches now load cleanly on GitHub Pages.
 
 ## References
 - AWS Architecture Icons - https://aws.amazon.com/architecture/icons/

@@ -29,7 +29,7 @@ pre: " <b> 4.3. </b> "
 #### 1. Personal Check-in at AWS Vietnam Office (Bitexco Financial Tower)
 ![Personal check-in at FCAJ x FPTU: Cloud Mastery 1 on Nov 14, 2026](/images/4-EventParticipated/event3-checkin.jpg)
 
-#### 2. Multi-AZ AWS Architecture & Cost Governance Session
+#### 2. Multi-AZ AWS Architecture & Cost Controls Slide
 ![AWS Architecture diagram presented at FCAJ x FPTU: Cloud Mastery 1](/images/4-EventParticipated/event3-aws-architecture.jpg)
 
 #### 3. Agent Authentication Model (Inbound Auth & Outbound Auth)
