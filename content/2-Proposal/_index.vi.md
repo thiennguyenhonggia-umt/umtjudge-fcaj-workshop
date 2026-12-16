@@ -74,6 +74,14 @@ Dự toán theo đơn giá On-Demand chính thức trên [AWS Pricing Calculator
 - **Chuyển sang AWS Graviton ARM64 (`t4g.small`):** Giảm ~20% chi phí compute (`~$0.0211/giờ`) và tiết kiệm điện năng hơn.
 - **AWS Budgets:** Đặt cảnh báo ngân sách miễn phí (`$15 / $25 / $30`) gửi về SNS `umtjudge-prod-alerts`.
 
+### Minh chứng AWS Billing thực tế (Tài khoản `049986643022`, 16/12/2026)
+- **Số dư thực phát sinh đầu tháng đến hiện tại (MTD):** `(USD 0.00)` sau khi khấu trừ Free Tier / Credits; **Dự báo cả tháng hiện tại (Forecast):** `USD 6.56`.
+- **Đối chiếu đơn giá thật trên hóa đơn vùng `ap-southeast-1` (Singapore):** `EC2 t3.small` đúng `$0.0264/giờ` (`3 Hrs = USD 0.08`) và `EBS gp3` đúng `$0.096/GB-tháng` (`0.121 GB-Month = USD 0.01`), tổng trước khấu trừ `USD 0.09`; các dịch vụ `CloudFront`, `S3`, `ECR`, `CloudWatch`, `SNS`, `VPC`, `CloudFormation` đều ghi nhận ròng `USD 0.00`.
+
+![AWS Billing Dashboard Home - Tài khoản 049986643022](/images/2-Proposal/11-aws-billing-home.png)
+
+![AWS Bills Chi tiết dịch vụ Singapore t3.small và EBS gp3](/images/2-Proposal/12-aws-bills-breakdown.png)
+
 ## 6. Đánh giá rủi ro & Phương án giảm thiểu
 | Rủi ro | Mức độ | Khả năng | Phương án giảm thiểu |
 |---|---|---|---|

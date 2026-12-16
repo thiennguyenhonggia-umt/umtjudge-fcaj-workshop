@@ -26,4 +26,4 @@ Because **UMTJudge** protects exam data against accidental deletion, two storage
  - Go to **Amazon S3 Console**, select the bucket, click **Empty** (confirm deleting all object versions), then click **Delete**.
 
 ### Step 3: Verify Zero Ongoing Charges
-Open **AWS Billing and Cost Management → Bills** after 24 hours to verify no active compute, IPv4, or storage charges remain.
+Open **AWS Billing and Cost Management → Bills** after 24 hours (same view as Section 5.5's `Bills` breakdown) to verify MTD net balance stays `(USD 0.00)` and no active compute, IPv4, or storage charges remain.

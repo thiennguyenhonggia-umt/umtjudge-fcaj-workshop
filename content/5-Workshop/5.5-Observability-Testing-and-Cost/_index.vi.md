@@ -45,7 +45,37 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 - **Link CloudFront CDN Live:** https://di62f176wx93d.cloudfront.net
 - **Video Demo màn hình đôi chi tiết (`04:22`, 14 phân cảnh Học sinh | Giáo viên trên AWS thật):** `reports/Demo_UMTJudge_AWS_Full_5p.mp4` (`1604×720`, `25 fps`, H.264, `12.15 MB`).
 
+### Ảnh minh chứng chạy thật trên AWS Production (Thí sinh CloudFront | Giám thị EC2)
+1. **Đăng nhập đồng thời qua CloudFront CDN (`182ms`) và EC2 Caddy Auto-SSL (`51ms`):**
+![Đăng nhập CloudFront và EC2 HTTPS trên AWS](/images/5-Workshop/demo-01-cdn-https-login.png)
+
+2. **Kiểm chứng `.inp / .out` thật của `test01` (đồng bộ EBS + S3):**
+![Nội dung Test Case INP và OUT trên AWS](/images/5-Workshop/demo-02-testcase-inp-out.png)
+
+3. **Chấm C++17 thật trên AWS `g++ 12.2.0` & hàng đợi Live Monitor (`Đợi: 1`):**
+![Chấm bài C++17 trực tiếp trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
+
+4. **Bắt tín hiệu Rời cửa sổ (`2/3`) & viền đỏ cảnh báo trên Giám thị Live Monitor:**
+![Cảnh báo rời cửa sổ và viền đỏ trên Live Monitor](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
+
+5. **Đóng cổng nộp bài `0 giây` (`HTTP 403`) & banner Yêu cầu mở khóa (`Cứu hộ 1`):**
+![Cổng nộp bài đóng HTTP 403 và Yêu cầu mở khóa](/images/5-Workshop/demo-05-gate403-unlock.png)
+
+6. **Bảng Vàng 3D (Hall of Fame) & Biểu đồ phân bố điểm 3D Isometric (`141` bài chính thức):**
+![Bảng Vàng 3D và Biểu đồ thống kê 3D trên AWS](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+
 ## 4. Dự toán & Tối ưu Chi phí (`ap-southeast-1` Singapore)
+
+### Minh chứng AWS Billing & Free Tier thực tế trên Console (16/12/2026)
+- **AWS Billing Dashboard (`049986643022`):** Số dư ròng đầu tháng đến hiện tại `(USD 0.00)`, dự báo cả tháng hiện tại `USD 6.56`, tổng `21` dịch vụ đang hoạt động.
+- **Chi tiết hóa đơn (`ap-southeast-1` Singapore):** Khớp chính xác đơn giá dự toán: `EC2 t3.small` `$0.0264/giờ` (`3 Hrs = USD 0.08`) và `EBS gp3` `$0.096/GB-tháng` (`0.121 GB-Month = USD 0.01`, ròng `(USD 0.00)` sau khấu trừ Free Tier/Credit); `CloudFront`, `CloudWatch`, `SNS`, `VPC`, `S3`, `ECR` và `CloudFormation` đều đạt ròng `USD 0.00`.
+- **AWS Free Tier Usage:** `16` gói Free Tier đang sử dụng, **`0 / 16`** dịch vụ chạm hoặc vượt ngưỡng (`Amazon SNS 1.10%` hiện tại / `2.13%` dự báo, `CloudWatch Alarms 0.15%`, `KMS 0.10%`).
+
+![AWS Billing Dashboard Home - Tài khoản 049986643022](/images/5-Workshop/11-aws-billing-home.png)
+
+![AWS Bills Chi tiết từng dịch vụ Singapore t3.small và EBS gp3](/images/5-Workshop/12-aws-bills-breakdown.png)
+
+![AWS Free Tier Usage - 0/16 dịch vụ vượt ngưỡng](/images/5-Workshop/13-aws-freetier-usage.png)
 
 | Dịch vụ AWS | Quy cách tài nguyên | Đơn giá tham chiếu | Chi phí ước tính / tháng (24/7) |
 |---|---|---|---:|

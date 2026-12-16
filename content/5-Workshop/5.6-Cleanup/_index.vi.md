@@ -26,4 +26,4 @@ Do **UMTJudge** bật cơ chế chống mất dữ liệu thi khi xóa nhầm st
  - Vào **Amazon S3 Console**, chọn bucket → nhấn **Empty** (xóa toàn bộ phiên bản Versioning) → sau đó nhấn **Delete**.
 
 ### Bước 3: Xác nhận không còn phát sinh phí
-Kiểm tra mục **AWS Billing and Cost Management → Bills** sau 24 giờ để đảm bảo không còn tài nguyên EC2, IPv4 hay EBS đang tính phí.
+Kiểm tra mục **AWS Billing and Cost Management → Bills** sau 24 giờ (tại màn hình `Bills` như đã kiểm chứng ở mục 5.5) để đảm bảo không còn tài nguyên EC2, IPv4 hay EBS đang tính phí.

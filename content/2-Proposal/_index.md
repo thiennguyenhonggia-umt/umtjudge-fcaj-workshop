@@ -74,6 +74,14 @@ Estimated using official on-demand rates on the [AWS Pricing Calculator](https:/
 - **AWS Graviton ARM64 (`t4g.small`):** ~20% cheaper compute (`~$0.0211/hr`) with better energy efficiency.
 - **AWS Budgets:** Free budget alerts (`$15 / $25 / $30`) routed to SNS `umtjudge-prod-alerts`.
 
+### Actual AWS Billing Console Evidence (Account `049986643022`, Dec 16, 2026)
+- **Current Month-to-Date (MTD) Net Balance:** `(USD 0.00)` (offset by AWS Free Tier / Credits; **Forecasted month total:** `USD 6.56`).
+- **Verified Region Rates (`ap-southeast-1` Singapore Bill Breakdown):** `t3.small` billed at `$0.0264 / hr` (`3 Hrs = USD 0.08`) and EBS `gp3` billed at `$0.096 / GB-month` (`0.121 GB-Month = USD 0.01`), total `USD 0.09` before credits. `CloudFront`, `S3`, `ECR`, `CloudWatch`, `SNS`, `VPC`, and `CloudFormation` all show `USD 0.00` net.
+
+![AWS Billing Dashboard Home - Account 049986643022](/images/2-Proposal/11-aws-billing-home.png)
+
+![AWS Bills Charges by Service - Singapore t3.small & EBS gp3](/images/2-Proposal/12-aws-bills-breakdown.png)
+
 ## 6. Risk Assessment & Mitigation
 | Risk | Impact | Likelihood | Mitigation Strategy |
 |---|---|---|---|

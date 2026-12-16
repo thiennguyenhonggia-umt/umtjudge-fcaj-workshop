@@ -45,7 +45,37 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 - **Live CloudFront CDN:** https://di62f176wx93d.cloudfront.net
 - **Full Split-Screen Demo Video (`04:22`, 14 scenarios, Student | Teacher live on AWS):** `reports/Demo_UMTJudge_AWS_Full_5p.mp4` (`1604×720`, `25 fps`, H.264, `12.15 MB`).
 
+### Live Production Demo Captures (Student CloudFront | Proctor EC2)
+1. **CloudFront Edge (`182ms`) & EC2 Caddy Auto-SSL (`51ms`) Dual Login:**
+![CloudFront and EC2 HTTPS Dual Login](/images/5-Workshop/demo-01-cdn-https-login.png)
+
+2. **Verified `.inp / .out` Testcase Parity (`test01` across EC2 EBS & S3):**
+![Live AWS Testcase INP and OUT Modal](/images/5-Workshop/demo-02-testcase-inp-out.png)
+
+3. **Live C++17 Sandbox Grading (`g++ 12.2.0`) & Proctor Queue Monitor:**
+![Live C++17 Sandbox Judge Queue](/images/5-Workshop/demo-03-cpp17-judge-live.png)
+
+4. **Real-Time Window Blur (`2/3`) & Paste Burst Alert on Proctor Live Monitor:**
+![Real-Time Window Blur and Live Monitor Red Border](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
+
+5. **Zero-Second Submission Gate Closure (`HTTP 403`) & Unlock Rescue Request:**
+![Submission Gate HTTP 403 and Unlock Rescue Banner](/images/5-Workshop/demo-05-gate403-unlock.png)
+
+6. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (`141` Official Submissions):**
+![Hall of Fame 3D Stage and 3D Score Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
+
 ## 4. Cost Estimation & Optimization (`ap-southeast-1` Singapore)
+
+### Actual AWS Billing & Free Tier Console Verification (Dec 16, 2026)
+- **AWS Billing Dashboard (`049986643022`):** Current Month-to-Date net balance `(USD 0.00)`, Current month's total forecast `USD 6.56`, `21` active services.
+- **Bills Breakdown (`ap-southeast-1` Singapore):** Exact verified unit charges match our estimate: `t3.small` `$0.0264/hr` (`3 Hrs = USD 0.08`) and EBS `gp3` `$0.096/GB-mo` (`0.121 GB-Month = USD 0.01`, net `(USD 0.00)` after credit/Free Tier offset); `CloudFront`, `CloudWatch`, `SNS`, `VPC`, `S3`, `ECR`, and `CloudFormation` all show `USD 0.00` net.
+- **AWS Free Tier Usage:** `16 service offers in use`, **`0 of 16`** at or above usage limits (`Amazon SNS 1.10%` current / `2.13%` forecasted, `Amazon CloudWatch Alarms 0.15%`, `KMS 0.10%`).
+
+![AWS Billing Dashboard Home - Account 049986643022](/images/5-Workshop/11-aws-billing-home.png)
+
+![AWS Bills Charges by Service - Singapore t3.small & EBS gp3](/images/5-Workshop/12-aws-bills-breakdown.png)
+
+![AWS Free Tier Usage Summary - 0 of 16 Limits Exceeded](/images/5-Workshop/13-aws-freetier-usage.png)
 
 | AWS Service | Resource Specification | Unit Rate | Est. Monthly Cost (24/7) |
 |---|---|---|---:|
