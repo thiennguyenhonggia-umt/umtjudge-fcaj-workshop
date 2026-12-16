@@ -12,10 +12,10 @@ pre: " <b> 4.1. </b> "
 - **Địa điểm:** Văn phòng AWS Việt Nam, Tòa nhà Bitexco Financial Tower, TP. Hồ Chí Minh
 - **Vai trò:** Người tham dự (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
 
-### Nội dung & Kiến thức thu hoạch
-- Tham dự trực tiếp sự kiện **FCAJ Community Day** tại văn phòng AWS Việt Nam (Bitexco Financial Tower) cùng các mentor và cộng đồng thực tập sinh FCAJ.
-- Theo dõi phần hướng dẫn thực hành cách trình bày sơ đồ kiến trúc AWS chuẩn bằng bộ biểu tượng dịch vụ chính thức, tách bạch rõ các lớp mạng, tính toán, lưu trữ và bảo mật.
-- Trao đổi trực tiếp về mô hình triển khai thực tế và phân quyền IAM tối thiểu, giúp mình áp dụng ngay vào bản thiết kế kiến trúc và template CloudFormation cho hệ thống **UMTJudge**.
+### Ghi nhận thực tế từ buổi tham dự
+Đây là buổi offline đầu tiên mình tham gia tại văn phòng AWS Việt Nam. Mình có mặt từ khoảng 9 giờ sáng để quét vé QR check-in rồi cùng các bạn sinh viên FCAJ nghe phần hướng dẫn thiết kế kiến trúc.
+
+Điểm hữu ích nhất với mình là cách diễn giả sắp xếp sơ đồ trên Draw.io: gom nhóm mạng, máy chủ, lưu trữ và bảo mật thành từng khung rõ ràng, tránh vẽ lẫn icon phần mềm cài thêm vào chung nhóm dịch vụ AWS. Cuối giờ trao đổi nhanh với mentor, mình cũng chốt luôn phương án dùng IAM Instance Profile trên EC2 thay vì lưu Access Key trong file `.env`.
 
 ### Ảnh Check-in & Minh Chứng Tham Dự
 

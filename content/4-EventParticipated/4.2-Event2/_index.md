@@ -12,10 +12,10 @@ pre: " <b> 4.2. </b> "
 - **Location:** Amazon Web Services Vietnam, 26th Floor, Bitexco Financial Tower, 2 Hai Trieu Street, Ben Nghe Ward, District 1, Ho Chi Minh City
 - **Role:** Attendee (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
 
-### Event Overview & Key Takeaways
-- Attended the full-day **AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City** hosted at the AWS Vietnam Office (26th floor, 2 Hai Trieu Street, District 1).
-- Followed live technical keynotes and architecture sessions covering practical cloud modernization, generative AI workloads on AWS, and operational best practices.
-- Connected with FCAJ community peers and AWS mentors during the lounge breaks and closing Q&A, taking back concrete ideas on IAM security, observability, and cost control for both **UMTJudge** and **Spec2IAM**.
+### Full-Day Watch Party Notes
+My registration was confirmed by email beforehand, so I spent the whole day (`8:00 AM - 5:00 PM`) at the 26th-floor AWS Vietnam lounge and main room following the live feed from AWS Cloud and AI Day Hanoi. It got fairly crowded by mid-morning while everyone queued for badges, and the informal breaks were a good chance to meet other students building cloud and AI projects.
+
+Watching the afternoon architecture talks alongside Q&A at the end reminded me to keep `t3.small` resource limits, billing alerts, and CloudFront HTTPS forwarding simple before thinking about scaling out **UMTJudge** or **Spec2IAM** later.
 
 ### Check-in & Event Proof Photos
 

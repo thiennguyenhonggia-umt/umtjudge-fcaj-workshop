@@ -12,10 +12,9 @@ pre: " <b> 4.3. </b> "
 - **Location:** AWS Vietnam Office, Bitexco Financial Tower, Ho Chi Minh City
 - **Role:** Attendee (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
 
-### Event Overview & Key Takeaways
-- Attended **FPT x FCAJ : MASTERY CLOUD** on November 14, 2026 at the AWS Vietnam Office (Bitexco Financial Tower) with the FCAJ community and technical speakers.
-- Studied a production Multi-AZ AWS architecture for AI agents combining `Amazon ECR`, `ALB`, `NAT Gateway`, `Amazon ECS` (`Strands Agent`), `Amazon Bedrock`, `Amazon DynamoDB`, and `Amazon CloudWatch`, paired with dedicated `AWS IAM`, `AWS Secrets Manager`, `AWS Cost Explorer`, and `AWS Budgets` governance blocks.
-- Learned the universal 5-step authorization model separating **Inbound Auth** (`JWT` / `IAM` validation before reaching an agent) from **Outbound Auth** (scoped access to external tools and gateways), which directly strengthened how I think about least-privilege boundaries in **UMTJudge** and **Spec2IAM**.
+### Technical Highlights from the Slides
+1. **Multi-AZ Agent Stack:** The speaker walked through a diagram placing `Amazon ECS` (`Strands Agent`) behind an `ALB` and `NAT Gateway` across two Availability Zones, backed by `Amazon ECR`, `Amazon Bedrock`, `DynamoDB`, and `CloudWatch`. Putting `AWS IAM`, `AWS Secrets Manager`, `Cost Explorer`, and `AWS Budgets` on the right side of the same diagram showed clearly how security and billing checks should sit next to the workload from day one.
+2. **5-Step Agent Authorization:** The session also broke down AI agent security into two separate gates: **Inbound Auth** (verifying caller `JWT` or `IAM` credentials before hitting the agent) and **Outbound Auth** (restricting which external tools or API gateways the agent can call). That mental model matched closely with the least-privilege policy verification work I had been exploring in **Spec2IAM** and RBAC isolation in **UMTJudge**.
 
 ### Check-in & Event Proof Photos
 

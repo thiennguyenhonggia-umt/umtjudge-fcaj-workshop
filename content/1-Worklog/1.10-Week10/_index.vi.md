@@ -7,7 +7,7 @@ pre: " <b> 1.10. </b> "
 ---
 
 ## Mục tiêu Tuần 10
-- Kiểm chứng đủ 4 mục tiêu nghiên cứu cốt lõi chạy thực tế qua HTTPS & WSS trên AWS EC2 + CloudFront.
+- Kiểm chứng đủ 4 mục tiêu chống gian lận chính chạy thực tế qua HTTPS & WSS trên AWS EC2 + CloudFront.
 - Xác nhận đồng bộ cảnh báo thời gian thực trên Live Monitor của Giám thị và cô lập Hidden Testcase.
 - Kiểm thử toàn bộ trạng thái chấm C++17 (`AC`, `WA`, `CE`, `TLE`) ngay trên container Production.
 

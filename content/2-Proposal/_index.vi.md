@@ -10,7 +10,7 @@ pre: " <b> 2. </b> "
 
 ## 1. Tóm tắt điều hành (Executive Summary)
 
-**UMTJudge** là nền tảng tổ chức thi lập trình và điều tra số chống gian lận thời gian thực (Live Exam Forensics) dành cho các môn học lập trình bậc đại học. Hệ thống được triển khai chuẩn hóa trên **Amazon Web Services (`ap-southeast-1` Singapore)** bằng **AWS CloudFormation (IaC)**, tích hợp **12 dịch vụ AWS (14 tài nguyên được quản lý)** giúp biên dịch & chấm bài C++17 tự động (`GNU g++ 12.2.0`), giám sát phòng thi qua WebSocket, đáp ứng đủ 4 mục tiêu chống gian lận cốt lõi, mã hóa TLS 1.3 và sao lưu mã hóa ngoài máy chủ - với chi phí vận hành chỉ **~$25.91/tháng** (có thể tối ưu xuống **~$8.75/tháng** khi bật tắt theo lịch thi).
+**UMTJudge** là nền tảng tổ chức thi lập trình và giám sát chống gian lận thời gian thực (Live Exam Forensics) dành cho các môn học lập trình bậc đại học. Hệ thống được triển khai trên **Amazon Web Services (`ap-southeast-1` Singapore)** bằng **AWS CloudFormation (IaC)**, kết hợp **12 dịch vụ AWS (14 tài nguyên được quản lý)** giúp biên dịch & chấm bài C++17 tự động (`GNU g++ 12.2.0`), giám sát phòng thi qua WebSocket, đáp ứng đủ 4 mục tiêu chống gian lận chính, mã hóa TLS 1.3 và sao lưu mã hóa ngoài máy chủ - với chi phí vận hành khoảng **~$25.91/tháng** (có thể giảm xuống **~$8.75/tháng** khi bật tắt theo lịch thi).
 
 ## 2. Tuyên bố vấn đề & Giải pháp đề xuất
 
@@ -21,7 +21,7 @@ pre: " <b> 2. </b> "
 4. **Thu bài thủ công chậm & Hạ tầng cục bộ thiếu ổn định:** Thu bài thủ công tốn tới 90 phút/ca thi; máy chủ cài rời rạc thiếu HTTPS tự động, thiếu sao lưu mã hóa, thiếu giám sát tập trung và khó tái dựng khi gặp sự cố.
 
 ### Giải pháp UMTJudge trên AWS
-Chuyển dịch từ *Khám nghiệm máy trạm sau thi* sang **Điều tra số mạng thời gian thực từ máy chủ (Live Server-Side Network Forensics)** kết hợp **C++17 Sandbox Judge**:
+Chuyển từ *kiểm tra máy trạm sau khi thi xong* sang **Giám sát mạng thời gian thực từ máy chủ (Live Server-Side Network Forensics)** kết hợp **C++17 Sandbox Judge**:
 - **Mục tiêu 1 - Server-side Heartbeat:** Phát hiện 100% hành vi ngắt kết nối / Reboot / Live-USB (`33ms`).
 - **Mục tiêu 2 - IP Subnet Guard:** Chặn tức thì kết nối 4G/mạng ngoài bằng `HTTP 403 IP_NOT_ALLOWED`.
 - **Mục tiêu 3 - Giám sát Dán mã, Rời cửa sổ & Quét đạo văn 3-gram:** Bật cảnh báo viền đỏ trực tiếp trên Live Monitor khi dán `> 15 dòng / > 150 ký tự` hoặc chuyển tab, kèm công cụ so sánh đạo văn 2 bên.

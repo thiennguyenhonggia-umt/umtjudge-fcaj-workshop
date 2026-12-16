@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 ## Nhật Ký Công Việc 12 Tuần (Worklog)
 
-Phần Worklog ghi lại chi tiết quá trình học tập, thực hành lab AWS, thiết kế kiến trúc, triển khai Production và kiểm thử dự án **UMTJudge** xuyên suốt chương trình First Cloud AI Journey.
+Phần Worklog ghi lại quá trình học tập, thực hành lab AWS, dựng hạ tầng, triển khai Production và kiểm thử dự án **UMTJudge** trong suốt 12 tuần của chương trình First Cloud AI Journey.
 
 | Tuần | Thời gian | Trọng tâm công việc | Kết quả đạt được |
 |---|---|---|---|
@@ -23,4 +23,4 @@ Phần Worklog ghi lại chi tiết quá trình học tập, thực hành lab AW
 | [Tuần 9](1.9-Week9/) | 30/11/2026 - 03/12/2026 | Di chuyển dữ liệu & Đồng bộ Testcase đa nền tảng | Sửa lỗi đường dẫn `\` → `/` Linux, đồng bộ 225 bài / 2,969 file testcases lên EC2 & S3 |
 | [Tuần 10](1.10-Week10/) | 04/12/2026 - 07/12/2026 | Kiểm chứng 4 Mục tiêu Chống gian lận trên AWS | Chạy thật Heartbeat (`33ms`), IP Guard (`403`), Paste/Blur, Khóa `0s` & Đóng cổng `403` |
 | [Tuần 11](1.11-Week11/) | 08/12/2026 - 11/12/2026 | Rà soát Well-Architected, E2E 19/19 & Tải 30× | Đạt 19/19 E2E PASS, tải 30× VN→SG (`p50=198ms`), cron sao lưu SQLite WAL-safe |
-| [Tuần 12](1.12-Week12/) | 12/12/2026 - 16/12/2026 | Hoàn thiện Sơ đồ AWS4, Quay Demo & Workshop | Chuẩn hóa sơ đồ `.xml`, quay video demo 4p22 thực tế, hoàn thiện Workshop song ngữ |
+| [Tuần 12](1.12-Week12/) | 12/12/2026 - 16/12/2026 | Hoàn thiện Sơ đồ AWS4, Quay Demo & Workshop | Hoàn thiện sơ đồ `.xml`, quay video demo 4p22 thực tế, xuất bản Workshop song ngữ |

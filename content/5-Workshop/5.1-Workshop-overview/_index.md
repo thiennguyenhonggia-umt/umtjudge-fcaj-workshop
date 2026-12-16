@@ -16,7 +16,7 @@ pre: " <b> 5.1. </b> "
 3. **C++17 Sandbox Judge & Live Forensics:** Inside **Amazon EC2 (`t3.small`)**, `umtjudge-app` (Node 22 + Express 5 + React 19) enqueues C++17 submissions for `GNU g++ 12.2.0`, runs Socket.IO WSS live rooms + the 4-Objective Anti-Cheat Engine, and persists SQLite WAL + 2,969 testcase files to AES-256 encrypted **Amazon EBS `gp3`**.
 4. **Zero-Static-Key Identity, Config, Registry & Backups:** EC2 assumes **AWS IAM Role (`umtjudge-prod-ec2-role`)** via IMDSv2 to read `/umtjudge/prod/backup-bucket` from **SSM Parameter Store**, push versioned container images (`1.9.0`) to **Amazon ECR**, and upload daily `02:00 UTC` atomic SQLite `.backup()` snapshots to versioned **Amazon S3** (`--sse AES256`).
 5. **Observability & Incident Alerting:** A 5-minute cron ships live container health & logs (write-only IAM) to **Amazon CloudWatch Logs** (`/umtjudge/prod/app`, 14-day retention). **CloudWatch Alarms** (`HighCPU > 80%`, `StatusCheckFailed > 0`) trigger **Amazon SNS** (`umtjudge-prod-alerts`).
-6. **Declarative IaC:** **AWS CloudFormation** (`umtjudge-prod`) provisions all 14 resources reproducibly.
+6. **Declarative IaC:** **AWS CloudFormation** (`umtjudge-prod`) creates and updates all 14 resources from a single template.
 
 ## 2. AWS Well-Architected Framework Alignment
 

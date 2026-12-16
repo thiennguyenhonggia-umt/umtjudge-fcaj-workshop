@@ -103,7 +103,7 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 ### Các biện pháp tối ưu chi phí đã áp dụng & đề xuất
 1. **Chọn đúng cấu hình `t3.small` + `EBS gp3`:** Tránh cấp phát thừa (`m5.large` tốn `$70+/tháng`), trong khi `gp3` đạt `3,000 IOPS` (gấp `33×` so với `gp2` ở mức 30 GB) mà rẻ hơn ~20%.
-2. **Chính sách vòng đời (Lifecycle) triệt để:** S3 tự xóa sau `30 ngày` (phiên bản cũ `14 ngày`), ECR giữ tối đa `5` bản, CloudWatch Logs giữ `14 ngày`.
+2. **Tự động dọn dữ liệu cũ bằng Lifecycle:** S3 tự xóa sau `30 ngày` (phiên bản cũ `14 ngày`), ECR giữ tối đa `5` bản, CloudWatch Logs giữ `14 ngày`.
 3. **Bật/Tắt theo lịch thi (Giảm 60–75%):** Tắt EC2 ngoài giờ học/thi (~80 giờ/tháng qua EventBridge Scheduler) giúp chi phí EC2 chỉ còn **`~$2.11/tháng`**, tổng hệ thống còn **`~$8.75/tháng`**.
 4. **AWS Graviton (`t4g.small`) & AWS Budgets:** Chuyển sang ARM64 tiết kiệm thêm ~20%; đặt **AWS Budgets** miễn phí ở ngưỡng `$15 / $25 / $30` báo về SNS `umtjudge-prod-alerts`.
 

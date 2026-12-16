@@ -10,18 +10,18 @@ pre: " <b> 2. </b> "
 
 ## 1. Executive Summary
 
-**UMTJudge** is a cloud-native online programming assessment and live exam forensics platform engineered for university computer science examinations. Deployed reproducibly on **Amazon Web Services (`ap-southeast-1` Singapore)** via **AWS CloudFormation**, the platform integrates **12 AWS services (14 managed resources)** to deliver real-time C++17 code compilation and grading (`GNU g++ 12.2.0`), WebSocket-based live proctoring, automated anti-cheat forensics across four research objectives, end-to-end TLS 1.3 encryption, and atomic off-host encrypted backups - all operating at **~$25.91/month** (reducible to **~$8.75/month** with scheduled exam-hour operation).
+**UMTJudge** is a cloud-native online programming assessment and live exam forensics platform built for university programming exams. Deployed on **Amazon Web Services (`ap-southeast-1` Singapore)** via **AWS CloudFormation**, it combines **12 AWS services (14 managed resources)** for real-time C++17 code compilation and grading (`GNU g++ 12.2.0`), WebSocket-based live proctoring, automated anti-cheat tracking across four objectives, end-to-end TLS 1.3 encryption, and atomic off-host encrypted backups - operating at **~$25.91/month** (reducible to **~$8.75/month** when scheduled only for lab/exam hours).
 
 ## 2. Problem Statement & Proposed Solution
 
-### Current Pain Points
+### Problems in Existing Lab Exams
 1. **Reboot & Live-USB Bypass:** Host-based exam clients can be bypassed when examinees reboot lab machines into Live-USB environments or drop network connections temporarily.
 2. **4G/5G External Network Cheating:** Without server-enforced IP subnet guards, students switch to personal hotspots to access external resources or AI assistants.
 3. **Undetected Paste Bursts & Plagiarism:** Traditional judges only inspect final outputs and miss large clipboard pastes (`> 15 lines` / `> 150 chars`), repeated window blur events, or cross-student code copying.
 4. **Manual Exam Collection & Fragile Infrastructure:** Manually collecting submissions across labs takes up to 90 minutes, while local single-machine setups lack HTTPS, off-host backups, centralized logs, and reproducible deployment.
 
 ### Proposed Solution
-UMTJudge transitions exam security from *Post-mortem Host Forensics* to **Live Server-Side Network Forensics** paired with an automated **C++17 Sandbox Judge**:
+UMTJudge moves exam proctoring from *Post-mortem Host Forensics* to **Live Server-Side Network Forensics** paired with an automated **C++17 Sandbox Judge**:
 - **Objective 1 - Server-Side Heartbeat:** Detects 100% of unexpected disconnects/reboots (`33ms` telemetry).
 - **Objective 2 - IP Subnet Guard:** Immediately blocks unauthorized external IPs with `HTTP 403 IP_NOT_ALLOWED`.
 - **Objective 3 - Live Paste, Window Blur & 3-Gram Plagiarism:** Flags abnormal clipboard bursts and tab switches in real time on the Proctor Live Monitor, plus side-by-side 3-gram Jaccard plagiarism diffing.

@@ -12,10 +12,10 @@ pre: " <b> 4.1. </b> "
 - **Location:** AWS Vietnam Office, Bitexco Financial Tower, Ho Chi Minh City
 - **Role:** Attendee (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
 
-### Event Overview & Key Takeaways
-- Attended the in-person **FCAJ Community Day** at the AWS Vietnam Office (Bitexco Financial Tower) alongside FCAJ mentors and fellow interns.
-- Followed the hands-on walkthrough on structuring clean AWS architecture diagrams with standard AWS service icons and separating network, compute, storage, and security layers.
-- Discussed practical cloud deployment patterns and IAM least-privilege boundaries, which directly guided the architecture layout and IaC structure I built for **UMTJudge**.
+### Notes from the Session
+It was my first in-person morning session at the AWS Vietnam office. I arrived around 9:00 AM, checked in with the QR pass, and sat through the walkthrough with other FCAJ students.
+
+What helped me most was seeing how the speaker laid out AWS architecture diagrams in Draw.io by grouping network, compute, storage, and IAM security into separate boxes rather than mixing EC2 containers with AWS service icons. Talking with mentors after the slide demo also convinced me not to hardcode AWS access keys inside `.env` files on EC2 and use an IAM Instance Profile instead.
 
 ### Check-in & Event Proof Photos
 

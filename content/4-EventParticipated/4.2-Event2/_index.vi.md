@@ -12,10 +12,10 @@ pre: " <b> 4.2. </b> "
 - **Địa điểm:** Văn phòng Amazon Web Services Việt Nam, Tầng 26, Tòa nhà Bitexco Financial Tower, số 2 Hải Triều, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
 - **Vai trò:** Người tham dự (Nguyễn Hồng Gia Thiên - MSSV: `2605700265`)
 
-### Nội dung & Kiến thức thu hoạch
-- Tham dự trọn ngày sự kiện **AWS Cloud and AI Day Hanoi - Watch Party: TP. Hồ Chí Minh** tại văn phòng AWS Việt Nam (tầng 26, số 2 Hải Triều, Quận 1).
-- Theo dõi các bài keynote và phiên chia sẻ kỹ thuật về hiện đại hóa hạ tầng đám mây, ứng dụng AI tạo sinh trên AWS và các nguyên tắc vận hành hệ thống tin cậy.
-- Giao lưu cùng cộng đồng FCAJ và các mentor trong giờ nghỉ cũng như phần hỏi đáp cuối buổi, đúc kết nhiều kinh nghiệm thực tế về bảo mật IAM, giám sát hệ thống và tối ưu chi phí cho hai dự án **UMTJudge** và **Spec2IAM**.
+### Trải nghiệm cả ngày tại Watch Party
+Sau khi nhận email duyệt đăng ký, mình tham gia trọn buổi từ 8 giờ sáng tới 5 giờ chiều tại sảnh tầng 26 văn phòng AWS Việt Nam để theo dõi cầu truyền hình sự kiện AWS Cloud and AI Day từ Hà Nội. Buổi sáng khá đông các bạn xếp hàng lấy thẻ tên viết tay trước giờ khai mạc, nhờ vậy giờ giải lao mình cũng kịp làm quen và hỏi chuyện vài nhóm đang làm đề tài cloud và AI khác.
+
+Các phiên chia sẻ buổi chiều và phần hỏi đáp cuối ngày nhắc mình nhiều về việc kiểm soát chi phí ngay từ đầu trên `t3.small` và theo dõi hóa đơn Free Tier, thay vì mở nhiều dịch vụ dư thừa khi triển khai **UMTJudge** và **Spec2IAM**.
 
 ### Ảnh Check-in & Minh Chứng Tham Dự
 
