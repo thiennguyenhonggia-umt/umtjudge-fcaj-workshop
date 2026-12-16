@@ -37,6 +37,12 @@ url = "https://di62f176wx93d.cloudfront.net"
 weight = 15
 
 [[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> Source Code (GitHub)"
+identifier = "UMTJudge Source Code"
+url = "https://github.com/thiennguyenhonggia-umt/umtjudge-aws"
+weight = 18
+
+[[Languages.en.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
 identifier = "AWS Study Group"
 url = "https://awsstudygroup.com"
@@ -64,6 +70,12 @@ name = "<i class='fas fa-bolt'></i> CloudFront Edge CDN"
 identifier = "UMTJudge CloudFront"
 url = "https://di62f176wx93d.cloudfront.net"
 weight = 15
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> Mã nguồn (GitHub)"
+identifier = "UMTJudge Source Code"
+url = "https://github.com/thiennguyenhonggia-umt/umtjudge-aws"
+weight = 18
 
 [[Languages.vi.menu.shortcuts]]
 name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
