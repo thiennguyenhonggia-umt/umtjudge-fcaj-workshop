@@ -13,5 +13,5 @@ pre: " <b> 4. </b> "
 {{% /notice %}}
 
 1. [Event 1 - FCAJ Community Day (Oct 31, 2026, Bitexco Financial Tower)](4.1-Event1/)
-2. [Event 2 - AWS Cloud Architecture & Well-Architected Workshop](4.2-Event2/)
+2. [Event 2 - AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City (Sep 29, 2026, AWS Vietnam 26th Floor)](4.2-Event2/)
 3. [Event 3 - AWS Security, Cost Optimization & Production Readiness Session](4.3-Event3/)
