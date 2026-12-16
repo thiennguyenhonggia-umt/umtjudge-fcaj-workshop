@@ -1,5 +1,5 @@
 # ==============================================================================
-# UMTJudge — AWS EC2 Production Stack (SQLite + C++17 Judge + Caddy Reverse Proxy)
+# UMTJudge - AWS EC2 Production Stack (SQLite + C++17 Judge + Caddy Reverse Proxy)
 # ==============================================================================
 # Usage on EC2:
 #   docker compose -f deploy/aws/docker-compose.aws.yml up -d --build

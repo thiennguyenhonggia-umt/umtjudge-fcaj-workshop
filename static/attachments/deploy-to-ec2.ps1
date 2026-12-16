@@ -3,13 +3,13 @@
     Trien khai 1 lenh du an UMTJudge (Code + Du lieu SQLite/Testcases/Uploads) tu Windows len AWS EC2.
 .EXAMPLE
     # Lan dau trien khai (mang theo toan bo du lieu SQLite, testcases, uploads):
-    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.212.xx.xx -KeyPath C:\Users\Thiennguyen\Downloads\umtjudge.pem
+    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.229.xx.xx -KeyPath C:\path\to\umtjudge-key.pem
 
     # Cac lan cap nhat code sau (GIU NGUYEN du lieu dang chay tren AWS):
-    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.212.xx.xx -KeyPath C:\Users\Thiennguyen\Downloads\umtjudge.pem -SkipData
+    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.229.xx.xx -KeyPath C:\path\to\umtjudge-key.pem -SkipData
 
     # Khi co ten mien va muon bat tu dong HTTPS Let's Encrypt:
-    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.212.xx.xx -KeyPath C:\Users\Thiennguyen\Downloads\umtjudge.pem -SkipData -Domain judge.yourdomain.com
+    .\deploy\aws\deploy-to-ec2.ps1 -HostIp 13.229.xx.xx -KeyPath C:\path\to\umtjudge-key.pem -SkipData -Domain judge.yourdomain.com
 #>
 
 param(
@@ -91,14 +91,11 @@ try {
             --exclude="release" `
             --exclude="reports" `
             --exclude=".git" `
-            --exclude=".agents" `
             --exclude="data" `
             --exclude="storage" `
             --exclude="uploads" `
             --exclude="backups" `
             --exclude="logs" `
-            --exclude="HO_SO_KHKT" `
-            --exclude="ECC" `
             --exclude="native-judge/target" `
             --exclude="*.mp4" `
             --exclude="*.exe" `
