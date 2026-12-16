@@ -12,6 +12,6 @@ pre: " <b> 4. </b> "
 **Personalization Checklist:** Replace the placeholder dates, event titles, and personal check-in photos below with the **3+ AWS / FCAJ events** you personally attended (with clearly visible check-in photos as required by the FCAJ rubric).
 {{% /notice %}}
 
-1. [Event 1 - AWS First Cloud AI Journey Kick-off & Orientation](4.1-Event1/)
+1. [Event 1 - FCAJ Community Day (Oct 31, 2026, Bitexco Financial Tower)](4.1-Event1/)
 2. [Event 2 - AWS Cloud Architecture & Well-Architected Workshop](4.2-Event2/)
 3. [Event 3 - AWS Security, Cost Optimization & Production Readiness Session](4.3-Event3/)

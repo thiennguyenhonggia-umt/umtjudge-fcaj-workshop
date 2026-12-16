@@ -12,6 +12,6 @@ pre: " <b> 4. </b> "
 **Lưu ý cá nhân hóa:** Theo quy định FCAJ, bạn cần cập nhật tên sự kiện, ngày tham gia thực tế và **chèn ảnh check-in cá nhân rõ mặt** cho tối thiểu **3 sự kiện** bạn đã trực tiếp tham gia bên dưới.
 {{% /notice %}}
 
-1. [Sự kiện 1 - Khai giảng & Định hướng AWS First Cloud AI Journey](4.1-Event1/)
+1. [Sự kiện 1 - FCAJ Community Day (31/10/2026, Bitexco Financial Tower)](4.1-Event1/)
 2. [Sự kiện 2 - Workshop Thiết kế Kiến trúc AWS & Well-Architected Framework](4.2-Event2/)
 3. [Sự kiện 3 - Hội thảo Bảo mật, Tối ưu chi phí & Vận hành Production trên AWS](4.3-Event3/)
