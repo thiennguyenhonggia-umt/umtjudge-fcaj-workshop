@@ -43,7 +43,14 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 - **Tên miền HTTPS Live 24/7:** https://umtjudge.13-229-194-139.sslip.io
 - **Link CloudFront CDN Live:** https://di62f176wx93d.cloudfront.net
-- **Video Demo màn hình đôi chi tiết (`04:22`, 14 phân cảnh Học sinh | Giáo viên trên AWS thật):** `reports/Demo_UMTJudge_AWS_Full_5p.mp4` (`1604×720`, `25 fps`, H.264, `12.15 MB`).
+- **Video Demo màn hình đôi chi tiết (`04:22`, 14 phân cảnh Học sinh | Giáo viên trên AWS thật):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (`1604×720`, `25 fps`, H.264, `12.15 MB`).
+
+### Video Demo Trực Tiếp Trên AWS Production (`04:22`, 14 Phân Cảnh)
+
+<video controls preload="metadata" playsinline poster="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/images/5-Workshop/demo-01-cdn-https-login.png" style="width:100%;max-width:960px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.2);background:#000;">
+  <source src="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4" type="video/mp4">
+  Trình duyệt không hỗ trợ phát video HTML5 trực tiếp. <a href="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4">Tải trực tiếp tệp MP4 demo</a>.
+</video>
 
 ### Ảnh minh chứng chạy thật trên AWS Production (Thí sinh CloudFront | Giám thị EC2)
 1. **Đăng nhập đồng thời qua CloudFront CDN (`182ms`) và EC2 Caddy Auto-SSL (`51ms`):**
@@ -55,19 +62,19 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 3. **Chấm C++17 thật trên AWS `g++ 12.2.0` & hàng đợi Live Monitor (`Đợi: 1`):**
 ![Chấm bài C++17 trực tiếp trên AWS](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-7. **Mục tiêu 1 - Server-Side Heartbeat bắt rớt mạng / Reboot & khôi phục kết nối (`33ms`):**
+4. **Mục tiêu 1 - Server-Side Heartbeat bắt rớt mạng / Reboot & khôi phục kết nối (`33ms`):**
 ![Server-Side Heartbeat phát hiện Reboot trên AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-8. **Mục tiêu 3A - Cảnh báo Dán mã dị thường (`>150` ký tự) bật viền đỏ Live Monitor (`29ms`):**
+5. **Mục tiêu 3A - Cảnh báo Dán mã dị thường (`>150` ký tự) bật viền đỏ Live Monitor (`29ms`):**
 ![Cảnh báo Dán mã dị thường trên Giám thị Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-4. **Bắt tín hiệu Rời cửa sổ (`2/3`) & viền đỏ cảnh báo trên Giám thị Live Monitor:**
+6. **Bắt tín hiệu Rời cửa sổ (`2/3`) & viền đỏ cảnh báo trên Giám thị Live Monitor:**
 ![Cảnh báo rời cửa sổ và viền đỏ trên Live Monitor](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-5. **Đóng cổng nộp bài `0 giây` (`HTTP 403`) & banner Yêu cầu mở khóa (`Cứu hộ 1`):**
+7. **Đóng cổng nộp bài `0 giây` (`HTTP 403`) & banner Yêu cầu mở khóa (`Cứu hộ 1`):**
 ![Cổng nộp bài đóng HTTP 403 và Yêu cầu mở khóa](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-6. **Bảng Vàng 3D (Hall of Fame) & Biểu đồ phân bố điểm 3D Isometric (`141` bài chính thức):**
+8. **Bảng Vàng 3D (Hall of Fame) & Biểu đồ phân bố điểm 3D Isometric (`141` bài chính thức):**
 ![Bảng Vàng 3D và Biểu đồ thống kê 3D trên AWS](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
 ## 4. Dự toán & Tối ưu Chi phí (`ap-southeast-1` Singapore)

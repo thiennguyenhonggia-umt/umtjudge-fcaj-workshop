@@ -43,7 +43,14 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 - **Live HTTPS Domain:** https://umtjudge.13-229-194-139.sslip.io
 - **Live CloudFront CDN:** https://di62f176wx93d.cloudfront.net
-- **Full Split-Screen Demo Video (`04:22`, 14 scenarios, Student | Teacher live on AWS):** `reports/Demo_UMTJudge_AWS_Full_5p.mp4` (`1604×720`, `25 fps`, H.264, `12.15 MB`).
+- **Full Split-Screen Demo Video (`04:22`, 14 scenarios, Student | Teacher live on AWS):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (`1604×720`, `25 fps`, H.264, `12.15 MB`).
+
+### Full Live AWS Production Demo Video (`04:22`, 14 Scenarios)
+
+<video controls preload="metadata" playsinline poster="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/images/5-Workshop/demo-01-cdn-https-login.png" style="width:100%;max-width:960px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.2);background:#000;">
+  <source src="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4" type="video/mp4">
+  Your browser does not support inline HTML5 video. <a href="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4">Download the MP4 demo video directly</a>.
+</video>
 
 ### Live Production Demo Captures (Student CloudFront | Proctor EC2)
 1. **CloudFront Edge (`182ms`) & EC2 Caddy Auto-SSL (`51ms`) Dual Login:**
@@ -55,19 +62,19 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 3. **Live C++17 Sandbox Grading (`g++ 12.2.0`) & Proctor Queue Monitor:**
 ![Live C++17 Sandbox Judge Queue](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-7. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (`33ms`):**
+4. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (`33ms`):**
 ![Server-Side Heartbeat Reboot Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-8. **Objective 3A - Paste Burst Alert (`>150` chars / `>15` lines) Triggering Red Burst Border (`29ms`):**
+5. **Objective 3A - Paste Burst Alert (`>150` chars / `>15` lines) Triggering Red Burst Border (`29ms`):**
 ![Paste Burst Alert on Proctor Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-4. **Real-Time Window Blur (`2/3`) & Paste Burst Alert on Proctor Live Monitor:**
+6. **Real-Time Window Blur (`2/3`) & Paste Burst Alert on Proctor Live Monitor:**
 ![Real-Time Window Blur and Live Monitor Red Border](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-5. **Zero-Second Submission Gate Closure (`HTTP 403`) & Unlock Rescue Request:**
+7. **Zero-Second Submission Gate Closure (`HTTP 403`) & Unlock Rescue Request:**
 ![Submission Gate HTTP 403 and Unlock Rescue Banner](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-6. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (`141` Official Submissions):**
+8. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (`141` Official Submissions):**
 ![Hall of Fame 3D Stage and 3D Score Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
 ## 4. Cost Estimation & Optimization (`ap-southeast-1` Singapore)
