@@ -7,9 +7,9 @@ pre: " <b> 5.2. </b> "
 ---
 
 ## 1. Required AWS Account & Local Tools
-- An active **AWS Account** with permissions to create CloudFormation stacks in **`ap-southeast-1` (Singapore)**.
-- An existing EC2 Key Pair created in `ap-southeast-1` (e.g., `umtjudge-key.pem`).
-- Local workstation with **OpenSSH (`ssh`, `scp`)**, **PowerShell 5.1+** (or Bash), **Git**, and **tar**.
+- An active **AWS Account** with permissions to create CloudFormation stacks in **ap-southeast-1 (Singapore)**.
+- An existing EC2 Key Pair created in ap-southeast-1 (e.g., umtjudge-key.pem).
+- Local workstation with **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (or Bash), **Git**, and **tar**.
 
 ## 2. Downloadable Workshop Attachments
 All exact production templates used in this workshop are attached below:
@@ -19,9 +19,9 @@ All exact production templates used in this workshop are attached below:
 - **Editable Draw.io AWS4 Architecture XML:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml)
 
 ## 3. Create EC2 Key Pair (If Not Already Created)
-1. Open the **Amazon EC2 Console** in region **`ap-southeast-1` (Singapore)**.
+1. Open the **Amazon EC2 Console** in region **ap-southeast-1 (Singapore)**.
 2. Navigate to **Network & Security → Key Pairs → Create key pair**.
-3. Name it `umtjudge-key`, select **RSA** and **`.pem`**, then download and store it securely (`chmod 600` on Linux/macOS or restricted NTFS permissions on Windows).
+3. Name it umtjudge-key, select **RSA** and **.pem**, then download and store it securely (chmod 600 on Linux/macOS or restricted NTFS permissions on Windows).
 
-### AWS Console Verification - EC2 Key Pair (`umtjudge-key`)
+### AWS Console Verification - EC2 Key Pair (umtjudge-key)
 ![EC2 Key Pair umtjudge-key in ap-southeast-1](/images/5-Workshop/14-ec2-keypair.png)

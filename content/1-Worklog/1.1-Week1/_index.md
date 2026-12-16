@@ -7,7 +7,7 @@ pre: " <b> 1.1. </b> "
 ---
 
 ## Week 1 Objectives
-- Understand AWS Global Infrastructure and select `ap-southeast-1` (Singapore) for minimal latency from Vietnam.
+- Understand AWS Global Infrastructure and select ap-southeast-1 (Singapore) for minimal latency from Vietnam.
 - Configure account security baseline: Root MFA, least-privilege IAM concepts, zero static keys policy.
 - Establish cost awareness using AWS Free Tier limits and AWS Pricing Calculator.
 
@@ -19,11 +19,11 @@ pre: " <b> 1.1. </b> "
 | **Day 2**<br>27/10/2026 | Enable MFA, review IAM Users vs Roles, and study EC2 Instance Profiles + IMDSv2 | Security rulebook: zero static AWS keys on server |
 | **Day 3**<br>28/10/2026 | Audit UMTJudge workloads (Node 22 + Express 5 + React 19 + Socket.IO + g++12.2) & resource needs | Workload sizing spec: burstable 2 vCPU / 2 GB RAM |
 | **Day 4**<br>29/10/2026 | Analyze Always Free Tier coverage across CloudFront, CloudWatch, SNS, SSM, IAM, CloudFormation, Shield | 7 of 12 planned AWS services mapped to $0/mo |
-| **Day 5**<br>30/10/2026 | Build initial monthly budget model (`~$25.91/mo` 24/7 vs `~$8.75/mo` scheduled) & review Week 1 notes | Initial cost sheet + Week 1 lab summary verified |
+| **Day 5**<br>30/10/2026 | Build initial monthly budget model (~$25.91/mo 24/7 vs ~$8.75/mo scheduled) & review Week 1 notes | Initial cost sheet + Week 1 lab summary verified |
 
 ## Key Week 1 Notes & Outcomes
-- Selected `ap-southeast-1` (Singapore) after comparing VN-to-AWS round-trip latency against Tokyo and US regions.
-- Confirmed 7 planned services fit inside Always Free Tier limits, leaving only `t3.small`, 30 GB `gp3`, and 1 Elastic IP billable (~$25.91/mo 24/7).
+- Selected ap-southeast-1 (Singapore) after comparing VN-to-AWS round-trip latency against Tokyo and US regions.
+- Confirmed 7 planned services fit inside Always Free Tier limits, leaving only t3.small, 30 GB gp3, and 1 Elastic IP billable (~$25.91/mo 24/7).
 
 ## References
 - AWS Global Infrastructure - https://aws.amazon.com/about-aws/global-infrastructure/

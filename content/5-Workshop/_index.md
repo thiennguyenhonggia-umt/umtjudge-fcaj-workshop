@@ -10,7 +10,7 @@ pre: " <b> 5. </b> "
 
 #### Overview
 
-In this hands-on workshop, you will build, deploy, observe, and validate **UMTJudge** - a production-grade online programming examination and live anti-cheat forensics platform running on **12 AWS services (14 CloudFormation-managed resources)** in `ap-southeast-1` (Singapore).
+In this hands-on workshop, you will build, deploy, observe, and validate **UMTJudge** - a production-grade online programming examination and live anti-cheat forensics platform running on **12 AWS services (14 CloudFormation-managed resources)** in ap-southeast-1 (Singapore).
 
 - **Live Production HTTPS (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3):** https://di62f176wx93d.cloudfront.net

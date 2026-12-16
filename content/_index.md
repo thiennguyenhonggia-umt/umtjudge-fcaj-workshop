@@ -9,14 +9,14 @@ chapter: false
 
 ### Student Information
 - **Full Name:** Nguyễn Hồng Gia Thiên
-- **Student ID (MSSV):** `2605700265`
-- **Phone:** `0828687708`
-- **Email:** `thien.2605700265@st.umt.edu.vn`
+- **Student ID (MSSV):** 2605700265
+- **Phone:** 0828687708
+- **Email:** thien.2605700265@st.umt.edu.vn
 - **University:** University of Management and Technology Ho Chi Minh City (UMT)
 - **Major:** Information Technology / Computer Science
 - **Program:** AWS First Cloud AI Journey (FCAJ)
-- **Internship Duration:** `26/10/2026 - 16/12/2026`
-- **Project:** **UMTJudge** - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS (`ap-southeast-1`)
+- **Internship Duration:** 26/10/2026 - 16/12/2026
+- **Project:** **UMTJudge** - Cloud-Native Real-Time Exam Forensics & C++17 Sandbox Judge on AWS (ap-southeast-1)
 
 ### Live Production & Architecture Links
 - **Primary HTTPS Domain (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io

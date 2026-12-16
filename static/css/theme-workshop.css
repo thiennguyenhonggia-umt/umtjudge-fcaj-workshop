@@ -254,7 +254,7 @@ div.notices.info p {
   border: none !important;
   padding: 0 !important;
   white-space: normal !important;
-  font-weight: 500;
+  font-weight: inherit !important;
 }
 
 :not(pre) > code + span.copy-to-clipboard,

@@ -7,22 +7,22 @@ pre: " <b> 1.5. </b> "
 ---
 
 ## Week 5 Objectives
-- Package frontend + backend + C++17 sandbox compiler cleanly using a multi-stage `Dockerfile`.
-- Create private Amazon ECR repository `umtjudge-app` with `ScanOnPush: true` CVE scanning.
-- Establish image version tagging (`1.9.0`, `latest`) and keep-5 lifecycle policy for instant rollback.
+- Package frontend + backend + C++17 sandbox compiler cleanly using a multi-stage Dockerfile.
+- Create private Amazon ECR repository umtjudge-app with ScanOnPush: true CVE scanning.
+- Establish image version tagging (1.9.0, latest) and keep-5 lifecycle policy for instant rollback.
 
 ## Daily Tasks & Hands-On Activities
 
 | Day / Date | Task & Hands-On Activities | Deliverables / Verification |
 |---|---|---|
-| **Day 1**<br>13/11/2026 | Fix `Dockerfile` Stage 1 (`vite.config.*` copy & `--ignore-scripts`) and Stage 2 native `better-sqlite3` build | Multi-stage build passes cleanly on Ubuntu 24.04 |
-| **Day 2**<br>14/11/2026 | Configure `docker-compose.aws.yml` with `umtjudge_app` (:4000) and lightweight `caddy:2-alpine` (~12 MB) | Compose stack passes HTTP `/api/ping` healthcheck |
-| **Day 3**<br>15/11/2026 | Create Amazon ECR repo `umtjudge-app` with `ScanOnPush: true` and `Keep last 5 images` lifecycle policy | Private registry provisioned with bounded cost (~$0.10/mo) |
-| **Day 4**<br>16/11/2026 | Authenticate Docker using IAM Role (`aws ecr get-login-password`) and push `1.9.0` & `latest`; document container rollback procedure using previous ECR version digests | Images pushed & scanned cleanly in ECR Console; tested instant version switch runbook |
+| **Day 1**<br>13/11/2026 | Fix Dockerfile Stage 1 (vite.config.\* copy & --ignore-scripts) and Stage 2 native better-sqlite3 build | Multi-stage build passes cleanly on Ubuntu 24.04 |
+| **Day 2**<br>14/11/2026 | Configure docker-compose.aws.yml with umtjudge_app (:4000) and lightweight caddy:2-alpine (~12 MB) | Compose stack passes HTTP /api/ping healthcheck |
+| **Day 3**<br>15/11/2026 | Create Amazon ECR repo umtjudge-app with ScanOnPush: true and Keep last 5 images lifecycle policy | Private registry provisioned with bounded cost (~$0.10/mo) |
+| **Day 4**<br>16/11/2026 | Authenticate Docker using IAM Role (aws ecr get-login-password) and push 1.9.0 & latest; document container rollback procedure using previous ECR version digests | Images pushed & scanned cleanly in ECR Console; tested instant version switch runbook |
 
 ## Key Week 5 Notes & Outcomes
-- Fixed `Dockerfile` Stage 1 build failures by changing `vite.config.ts` to `vite.config.*` (`vite.config.mjs`) and skipping native rebuilds in Stage 1 via `--ignore-scripts`.
-- Kept Stage 2 native `better-sqlite3` build intact and pushed tagged image `1.9.0` to private Amazon ECR with `ScanOnPush: true`.
+- Fixed Dockerfile Stage 1 build failures by changing vite.config.ts to vite.config.\* (vite.config.mjs) and skipping native rebuilds in Stage 1 via --ignore-scripts.
+- Kept Stage 2 native better-sqlite3 build intact and pushed tagged image 1.9.0 to private Amazon ECR with ScanOnPush: true.
 
 ## References
 - Amazon ECR Image Scanning - https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html

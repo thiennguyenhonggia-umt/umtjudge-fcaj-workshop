@@ -8,30 +8,30 @@ pre: " <b> 5.5. </b> "
 
 ## 1. Centralized Logging, Alarms & Self-Healing Verification
 
-### Amazon CloudWatch Logs (`/umtjudge/prod/app`, 14-Day Retention)
-Every 5 minutes, `/usr/local/bin/umtjudge-cw-ship.sh` probes `/api/ping`, collects memory/disk/load telemetry + recent container logs, and ships them using EC2's **write-only** `logs:PutLogEvents` permission (verified: `logs:GetLogEvents` returns `AccessDeniedException`, preventing host-side audit tampering):
+### Amazon CloudWatch Logs (/umtjudge/prod/app, 14-Day Retention)
+Every 5 minutes, /usr/local/bin/umtjudge-cw-ship.sh probes /api/ping, collects memory/disk/load telemetry + recent container logs, and ships them using EC2's **write-only** logs:PutLogEvents permission (verified: logs:GetLogEvents returns AccessDeniedException, preventing host-side audit tampering):
 
 ![CloudWatch Log Group /umtjudge/prod/app Live Log Events](/images/5-Workshop/06-cloudwatch-logs.png)
 
-### Amazon CloudWatch Alarms (`HighCPU` & `StatusCheckFailed`) → Amazon SNS
-Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (`umtjudge-prod-alerts`)** upon breach:
+### Amazon CloudWatch Alarms (HighCPU & StatusCheckFailed) → Amazon SNS
+Both alarms actively evaluate EC2 metrics and notify **Amazon SNS (umtjudge-prod-alerts)** upon breach:
 
 ![Amazon CloudWatch Alarms in OK State](/images/5-Workshop/07-cloudwatch-alarms.png)
 
 ![Amazon SNS Topic umtjudge-prod-alerts](/images/5-Workshop/08-sns-topic.png)
 
-## 2. Automated E2E Testing & Load Validation (`19/19 PASS`)
+## 2. Automated E2E Testing & Load Validation (19/19 PASS)
 
 | Test Category | Verified Result on Live AWS Production |
 |---|---|
-| **HTTPS & Edge Delivery** | Caddy Auto-SSL (`51ms`) & CloudFront HTTP/3 (`182ms`), `200 OK` TLS 1.3 |
-| **C++17 Sandbox Judge (`g++ 12.2.0`)** | Custom Run `9ms` · `AC (100%)` `506ms` · `WA` `498ms` · `CE` `510ms` · `TLE` `4986ms` |
-| **Objective 1 - Heartbeat Reboot/Live-USB** | Server-side disconnect & reconnect detected in `33ms` |
-| **Objective 2 - IP Subnet Guard** | Unauthorized external IP blocked with `HTTP 403 IP_NOT_ALLOWED` (`104ms`) |
-| **Objective 3 - Paste Burst, Blur & Plagiarism** | `>150` chars / `>15` lines paste burst (`117ms`) & window blur flagged live + 3-gram diff |
-| **Objective 4 - 0s Exam Lock & Gate Closure** | Instant `0s` lock (`29ms`) + submission gate returns `HTTP 403` |
-| **Concurrency Load Test (VN → SG)** | `30` concurrent requests → **`100%` success**, median latency **`p50 = 198ms`** |
-| **Data Parity (Local ↔ EC2 ↔ S3)** | `35` users · `248` problems (`225` with `1,475` real testcases / `2,969` files) · `21` contests · `189` submissions |
+| **HTTPS & Edge Delivery** | Caddy Auto-SSL (51ms) & CloudFront HTTP/3 (182ms), 200 OK TLS 1.3 |
+| **C++17 Sandbox Judge (g++ 12.2.0)** | Custom Run 9ms · AC (100%) 506ms · WA 498ms · CE 510ms · TLE 4986ms |
+| **Objective 1 - Heartbeat Reboot/Live-USB** | Server-side disconnect & reconnect detected in 33ms |
+| **Objective 2 - IP Subnet Guard** | Unauthorized external IP blocked with HTTP 403 IP_NOT_ALLOWED (104ms) |
+| **Objective 3 - Paste Burst, Blur & Plagiarism** | >150 chars / >15 lines paste burst (117ms) & window blur flagged live + 3-gram diff |
+| **Objective 4 - 0s Exam Lock & Gate Closure** | Instant 0s lock (29ms) + submission gate returns HTTP 403 |
+| **Concurrency Load Test (VN → SG)** | 30 concurrent requests → **100% success**, median latency **p50 = 198ms** |
+| **Data Parity (Local ↔ EC2 ↔ S3)** | 35 users · 248 problems (225 with 1,475 real testcases / 2,969 files) · 21 contests · 189 submissions |
 
 ## 3. Live Production & Video Demo Proof
 
@@ -43,9 +43,9 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 - **Live HTTPS Domain:** https://umtjudge.13-229-194-139.sslip.io
 - **Live CloudFront CDN:** https://di62f176wx93d.cloudfront.net
-- **Full Split-Screen Demo Video (`04:22`, 14 scenarios, Student | Teacher live on AWS):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (`1604×720`, `25 fps`, H.264, `12.15 MB`).
+- **Full Split-Screen Demo Video (04:22, 14 scenarios, Student | Teacher live on AWS):** [Demo_UMTJudge_AWS_Full_5p.mp4](/videos/Demo_UMTJudge_AWS_Full_5p.mp4) (1604×720, 25 fps, H.264, 12.15 MB).
 
-### Full Live AWS Production Demo Video (`04:22`, 14 Scenarios)
+### Full Live AWS Production Demo Video (04:22, 14 Scenarios)
 
 <video controls preload="metadata" playsinline poster="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/images/5-Workshop/demo-01-cdn-https-login.png" style="width:100%;max-width:960px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.2);background:#000;">
   <source src="https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/videos/Demo_UMTJudge_AWS_Full_5p.mp4" type="video/mp4">
@@ -53,36 +53,36 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 </video>
 
 ### Live Production Demo Captures (Student CloudFront | Proctor EC2)
-1. **CloudFront Edge (`182ms`) & EC2 Caddy Auto-SSL (`51ms`) Dual Login:**
+1. **CloudFront Edge (182ms) & EC2 Caddy Auto-SSL (51ms) Dual Login:**
 ![CloudFront and EC2 HTTPS Dual Login](/images/5-Workshop/demo-01-cdn-https-login.png)
 
-2. **Verified `.inp / .out` Testcase Parity (`test01` across EC2 EBS & S3):**
+2. **Verified .inp / .out Testcase Parity (test01 across EC2 EBS & S3):**
 ![Live AWS Testcase INP and OUT Modal](/images/5-Workshop/demo-02-testcase-inp-out.png)
 
-3. **Live C++17 Sandbox Grading (`g++ 12.2.0`) & Proctor Queue Monitor:**
+3. **Live C++17 Sandbox Grading (g++ 12.2.0) & Proctor Queue Monitor:**
 ![Live C++17 Sandbox Judge Queue](/images/5-Workshop/demo-03-cpp17-judge-live.png)
 
-4. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (`33ms`):**
+4. **Objective 1 - Server-Side Heartbeat Detecting Disconnect / Reboot & Reconnect (33ms):**
 ![Server-Side Heartbeat Reboot Detection on AWS](/images/5-Workshop/demo-07-heartbeat-reboot.png)
 
-5. **Objective 3A - Paste Burst Alert (`>150` chars / `>15` lines) Triggering Red Burst Border (`29ms`):**
+5. **Objective 3A - Paste Burst Alert (>150 chars / >15 lines) Triggering Red Burst Border (29ms):**
 ![Paste Burst Alert on Proctor Live Monitor](/images/5-Workshop/demo-08-paste-burst-alert.png)
 
-6. **Real-Time Window Blur (`2/3`) & Paste Burst Alert on Proctor Live Monitor:**
+6. **Real-Time Window Blur (2/3) & Paste Burst Alert on Proctor Live Monitor:**
 ![Real-Time Window Blur and Live Monitor Red Border](/images/5-Workshop/demo-04-anticheat-tab-paste.png)
 
-7. **Zero-Second Submission Gate Closure (`HTTP 403`) & Unlock Rescue Request:**
+7. **Zero-Second Submission Gate Closure (HTTP 403) & Unlock Rescue Request:**
 ![Submission Gate HTTP 403 and Unlock Rescue Banner](/images/5-Workshop/demo-05-gate403-unlock.png)
 
-8. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (`141` Official Submissions):**
+8. **Hall of Fame 3D Stage & 3D Isometric Score Analytics (141 Official Submissions):**
 ![Hall of Fame 3D Stage and 3D Score Analytics](/images/5-Workshop/demo-06-3d-stats-halloffame.png)
 
-## 4. Cost Estimation & Optimization (`ap-southeast-1` Singapore)
+## 4. Cost Estimation & Optimization (ap-southeast-1 Singapore)
 
 ### Actual AWS Billing & Free Tier Console Verification (Dec 16, 2026)
-- **AWS Billing Dashboard (`049986643022`):** Current Month-to-Date net balance `(USD 0.00)`, Current month's total forecast `USD 6.56`, `21` active services.
-- **Bills Breakdown (`ap-southeast-1` Singapore):** Exact verified unit charges match our estimate: `t3.small` `$0.0264/hr` (`3 Hrs = USD 0.08`) and EBS `gp3` `$0.096/GB-mo` (`0.121 GB-Month = USD 0.01`, net `(USD 0.00)` after credit/Free Tier offset); `CloudFront`, `CloudWatch`, `SNS`, `VPC`, `S3`, `ECR`, and `CloudFormation` all show `USD 0.00` net.
-- **AWS Free Tier Usage:** `16 service offers in use`, **`0 of 16`** at or above usage limits (`Amazon SNS 1.10%` current / `2.13%` forecasted, `Amazon CloudWatch Alarms 0.15%`, `KMS 0.10%`).
+- **AWS Billing Dashboard (049986643022):** Current Month-to-Date net balance (USD 0.00), Current month's total forecast USD 6.56, 21 active services.
+- **Bills Breakdown (ap-southeast-1 Singapore):** Exact verified unit charges match our estimate: t3.small $0.0264/hr (3 Hrs = USD 0.08) and EBS gp3 $0.096/GB-mo (0.121 GB-Month = USD 0.01, net (USD 0.00) after credit/Free Tier offset); CloudFront, CloudWatch, SNS, VPC, S3, ECR, and CloudFormation all show USD 0.00 net.
+- **AWS Free Tier Usage:** 16 service offers in use, **0 of 16** at or above usage limits (Amazon SNS 1.10% current / 2.13% forecasted, Amazon CloudWatch Alarms 0.15%, KMS 0.10%).
 
 ![AWS Billing Dashboard Home - Account 049986643022](/images/5-Workshop/11-aws-billing-home.png)
 
@@ -92,20 +92,20 @@ curl -s https://di62f176wx93d.cloudfront.net/api/ping
 
 | AWS Service | Resource Specification | Unit Rate | Est. Monthly Cost (24/7) |
 |---|---|---|---:|
-| **Amazon EC2** | `t3.small` (2 vCPU, 2 GB RAM, 730 hrs/mo) | ~$0.0264 / hr | **$19.27** |
-| **Amazon EBS** | `gp3` 30 GB (3,000 IOPS, 125 MB/s) | $0.096 / GB-mo | **$2.88** |
+| **Amazon EC2** | t3.small (2 vCPU, 2 GB RAM, 730 hrs/mo) | ~$0.0264 / hr | **$19.27** |
+| **Amazon EBS** | gp3 30 GB (3,000 IOPS, 125 MB/s) | $0.096 / GB-mo | **$2.88** |
 | **Elastic IP (Public IPv4)** | 1 attached IPv4 (730 hrs/mo) | $0.005 / hr | **$3.65** |
-| **Amazon S3** | ~0.20 GB (`2,972` objects, 30d lifecycle) | $0.025 / GB-mo | **$0.01** |
+| **Amazon S3** | ~0.20 GB (2,972 objects, 30d lifecycle) | $0.025 / GB-mo | **$0.01** |
 | **Amazon ECR** | < 1 GB (Keep 5 images lifecycle) | $0.10 / GB-mo | **$0.10** |
-| **Amazon CloudFront** | `PriceClass_200` (Always Free Tier: 1 TB + 10M req) | $0.00 | **$0.00** |
-| **CloudWatch + SNS + SSM + IAM + CloudFormation + Shield Std** | 1 Log Group (`14d`), 2 Alarms, 1 SNS Topic, 2 SSM Params | $0.00 (Free Tier) | **$0.00** |
+| **Amazon CloudFront** | PriceClass_200 (Always Free Tier: 1 TB + 10M req) | $0.00 | **$0.00** |
+| **CloudWatch + SNS + SSM + IAM + CloudFormation + Shield Std** | 1 Log Group (14d), 2 Alarms, 1 SNS Topic, 2 SSM Params | $0.00 (Free Tier) | **$0.00** |
 | **Total (24/7 On-Demand)** | | | **~$25.91 / month** |
 
 ### Active & Planned Cost Optimization Controls
-1. **Right-Sized `t3.small` + `EBS gp3`:** Avoids over-provisioning (`m5.large` costs `$70+/mo`) while `gp3` provides `33×` higher baseline IOPS than `gp2` at 30 GB for ~20% lower cost.
-2. **Lifecycle Caps Everywhere:** S3 expires old backups after `30d` (noncurrent `14d`), ECR keeps `5` latest images, CloudWatch Logs retain `14d`.
-3. **Scheduled Start/Stop (60–75% Savings):** Stopping EC2 outside class/exam hours (~80 hrs/month via EventBridge Scheduler) reduces EC2 compute to **`~$2.11/mo`** and total monthly spend to **`~$8.75/month`**.
-4. **AWS Graviton (`t4g.small`) & AWS Budgets:** Migrating to ARM64 saves another ~20% on compute; free **AWS Budgets** alerts at `$15 / $25 / $30` notify `umtjudge-prod-alerts`.
+1. **Right-Sized t3.small + EBS gp3:** Avoids over-provisioning (m5.large costs $70+/mo) while gp3 provides 33× higher baseline IOPS than gp2 at 30 GB for ~20% lower cost.
+2. **Lifecycle Caps Everywhere:** S3 expires old backups after 30d (noncurrent 14d), ECR keeps 5 latest images, CloudWatch Logs retain 14d.
+3. **Scheduled Start/Stop (60–75% Savings):** Stopping EC2 outside class/exam hours (~80 hrs/month via EventBridge Scheduler) reduces EC2 compute to **~$2.11/mo** and total monthly spend to **~$8.75/month**.
+4. **AWS Graviton (t4g.small) & AWS Budgets:** Migrating to ARM64 saves another ~20% on compute; free **AWS Budgets** alerts at $15 / $25 / $30 notify umtjudge-prod-alerts.
 
-### Lifecycle Cost Control Proof (`ExpireOldBackupsAfter30Days`)
+### Lifecycle Cost Control Proof (ExpireOldBackupsAfter30Days)
 ![Amazon S3 30-Day Lifecycle Cost Control](/images/5-Workshop/20-s3-lifecycle-rule.png)

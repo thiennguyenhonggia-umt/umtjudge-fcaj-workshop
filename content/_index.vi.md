@@ -9,14 +9,14 @@ chapter: false
 
 ### Thông tin sinh viên
 - **Họ và tên:** Nguyễn Hồng Gia Thiên
-- **Mã số sinh viên (MSSV):** `2605700265`
-- **Số điện thoại:** `0828687708`
-- **Email:** `thien.2605700265@st.umt.edu.vn`
+- **Mã số sinh viên (MSSV):** 2605700265
+- **Số điện thoại:** 0828687708
+- **Email:** thien.2605700265@st.umt.edu.vn
 - **Trường:** Trường Đại học Quản lý và Công nghệ TP.HCM (UMT)
 - **Ngành:** Công nghệ thông tin
 - **Chương trình thực tập:** AWS First Cloud AI Journey (FCAJ)
-- **Thời gian thực tập:** `26/10/2026 - 16/12/2026`
-- **Đề tài triển khai:** **UMTJudge** - Hệ thống Chấm bài C++17 & Giám sát Chống gian lận Thời gian thực trên AWS (`ap-southeast-1`)
+- **Thời gian thực tập:** 26/10/2026 - 16/12/2026
+- **Đề tài triển khai:** **UMTJudge** - Hệ thống Chấm bài C++17 & Giám sát Chống gian lận Thời gian thực trên AWS (ap-southeast-1)
 
 ### Liên kết Production & Tài nguyên đính kèm
 - **Tên miền HTTPS chính (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io

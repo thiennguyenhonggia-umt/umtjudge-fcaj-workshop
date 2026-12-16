@@ -7,9 +7,9 @@ pre: " <b> 5.2. </b> "
 ---
 
 ## 1. Tài khoản AWS & Công cụ cần có
-- Một **tài khoản AWS** có quyền khởi tạo stack CloudFormation tại vùng **`ap-southeast-1` (Singapore)**.
-- Một cặp khóa **EC2 Key Pair** tạo sẵn tại `ap-southeast-1` (ví dụ: `umtjudge-key.pem`).
-- Máy cá nhân có sẵn **OpenSSH (`ssh`, `scp`)**, **PowerShell 5.1+** (hoặc Bash), **Git** và **tar**.
+- Một **tài khoản AWS** có quyền khởi tạo stack CloudFormation tại vùng **ap-southeast-1 (Singapore)**.
+- Một cặp khóa **EC2 Key Pair** tạo sẵn tại ap-southeast-1 (ví dụ: umtjudge-key.pem).
+- Máy cá nhân có sẵn **OpenSSH (ssh, scp)**, **PowerShell 5.1+** (hoặc Bash), **Git** và **tar**.
 
 ## 2. Tệp cấu hình đính kèm của Workshop
 Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Production:
@@ -19,9 +19,9 @@ Toàn bộ tệp mã nguồn hạ tầng đang chạy thực tế trên Producti
 - **Sơ đồ kiến trúc nguồn Draw.io XML:** [UMTJudge_AWS_Architecture.xml](/attachments/UMTJudge_AWS_Architecture.xml)
 
 ## 3. Tạo EC2 Key Pair (nếu chưa có)
-1. Mở **Amazon EC2 Console** tại vùng **`ap-southeast-1` (Singapore)**.
+1. Mở **Amazon EC2 Console** tại vùng **ap-southeast-1 (Singapore)**.
 2. Vào **Network & Security → Key Pairs → Create key pair**.
-3. Đặt tên `umtjudge-key`, chọn **RSA** và định dạng **`.pem`**, tải về và bảo quản an toàn (không đẩy lên Git).
+3. Đặt tên umtjudge-key, chọn **RSA** và định dạng **.pem**, tải về và bảo quản an toàn (không đẩy lên Git).
 
-### Ảnh chụp AWS Console - EC2 Key Pair (`umtjudge-key`)
+### Ảnh chụp AWS Console - EC2 Key Pair (umtjudge-key)
 ![EC2 Key Pair umtjudge-key tại ap-southeast-1](/images/5-Workshop/14-ec2-keypair.png)

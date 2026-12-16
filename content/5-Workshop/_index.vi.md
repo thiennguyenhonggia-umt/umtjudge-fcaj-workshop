@@ -10,7 +10,7 @@ pre: " <b> 5. </b> "
 
 #### Tổng quan
 
-Trong bài Workshop thực hành này, bạn sẽ từng bước dựng hạ tầng, triển khai container, cấu hình CDN/HTTPS, kích hoạt giám sát & sao lưu mã hóa và kiểm thử hoàn chỉnh **UMTJudge** trên **12 dịch vụ AWS (14 tài nguyên quản lý bằng CloudFormation)** tại vùng `ap-southeast-1` (Singapore).
+Trong bài Workshop thực hành này, bạn sẽ từng bước dựng hạ tầng, triển khai container, cấu hình CDN/HTTPS, kích hoạt giám sát & sao lưu mã hóa và kiểm thử hoàn chỉnh **UMTJudge** trên **12 dịch vụ AWS (14 tài nguyên quản lý bằng CloudFormation)** tại vùng ap-southeast-1 (Singapore).
 
 - **Link Production HTTPS (Caddy Auto-SSL + WSS):** https://umtjudge.13-229-194-139.sslip.io
 - **Link Global Edge CDN (Amazon CloudFront HTTP/2 & HTTP/3):** https://di62f176wx93d.cloudfront.net
