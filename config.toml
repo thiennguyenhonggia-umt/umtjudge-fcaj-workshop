@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://thiennguyenhonggia-umt.github.io/umtjudge-fcaj-workshop/"
 relativeURLs = true
 canonifyURLs = false
 defaultContentLanguage = "en"
